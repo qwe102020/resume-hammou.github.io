@@ -511,8 +511,7 @@
   --input-disabled-border-color: transparent !important;
   --input-hover-border-color: black !important;
   --link-outline: none !important;
-}</style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+}</style><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1E293B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -539,8 +538,8 @@
 	} catch (e) {}
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HMstudio Voice", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "softwareVersion": "1.6.3", "browserRequirements": "Requires a modern browser with WebAssembly", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "On-device voice to text, video captions and text to speech."}</script>
-<style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HMstudio Voice", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "softwareVersion": "1.6.4", "browserRequirements": "Requires a modern browser with WebAssembly", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "On-device voice to text, video captions and text to speech."}</script>
+<style nonce="6C4TaI0AS8BbJHWf6v2LfQ==">
 :root {
 	--accent: #0D9488; --accent-strong: #0F766E; --accent-soft: #F0FDFA; --accent-border: #99F6E4;
 	--slate: #1E293B; --bg: #F9FAFB; --surface: #FFFFFF; --surface-2: #F3F4F6; --surface-3: #E5E7EB;
@@ -744,13 +743,7 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 @keyframes tin { from { opacity: 0; transform: translateY(6px); } }
 .footer { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; color: var(--text-4); font-size: 12px; text-align: center; }
 
-/* ---------- v1.1: YouTube, speakers, dubbing, dialogs ---------- */
-.yt-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
-.yt-row .input { flex: 1; min-width: 0; }
-.yt-ico { width: 24px; height: 24px; flex-shrink: 0; }
-.stage .yt-row { width: min(520px, 80vw); margin: 14px auto 0; }
-.stage .yt-row .input { background: rgba(15, 23, 42, .75); border-color: rgba(255, 255, 255, .2); color: #F1F5F9; }
-.yt-rights { font-size: 11px; margin: 0; }
+/* ---------- v1.1: speakers, dubbing, dialogs ---------- */
 .tb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
 .spk-legend { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
 .spk-legend label { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
@@ -842,6 +835,10 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 			<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7.5" fill="#1E293B"></rect><rect x="7" y="12" width="2.6" height="8" rx="1.3" fill="#fff"></rect><rect x="11.4" y="8.5" width="2.6" height="15" rx="1.3" fill="#2DD4BF"></rect><rect x="15.8" y="11" width="2.6" height="10" rx="1.3" fill="#fff"></rect><rect x="20.2" y="7" width="2.6" height="18" rx="1.3" fill="#2DD4BF"></rect><rect x="24.6" y="12.5" width="2.6" height="7" rx="1.3" fill="#fff"></rect></svg>
 			<span>HMstudio <small>Voice</small></span>
 		</button>
+		<a href="https://hammou.net/" class="linkbtn" id="homeLink" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;" aria-label="Back to hammou.net home page">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5"></path><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"></path></svg>
+			<span data-i18n="homeLink">Home</span>
+		</a>
 		<nav class="tabs" role="tablist" aria-label="Workspace">
 			<button type="button" class="tab-btn" role="tab" id="tabbtn-scribe" data-tab="scribe" aria-selected="true" aria-controls="tab-scribe">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg>
@@ -898,7 +895,7 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 					<button type="button" class="mic" id="mic-btn" aria-pressed="false">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg>
 					</button>
-					<div style="flex:1;min-width:0" class="stack">
+					<div style="flex: 1 1 0%; min-width: 0px;" class="stack">
 						<div class="row between"><b id="mic-label" data-i18n="micStart">Start dictation</b><span id="mic-time" class="mono muted">0:00</span></div>
 						<div class="meter"><i id="mic-meter"></i></div>
 						<p class="hint" id="mic-hint" data-i18n="micHint">Speak naturally — text appears after each pause.</p>
@@ -911,19 +908,13 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 						<select id="asr-task"><option value="transcribe" data-i18n="taskTranscribe">Same language</option><option value="translate" data-i18n="taskTranslate">Translate → English</option></select>
 					</label>
 				</div>
-				<label class="check"><span><span data-i18n="asrClean">🎚 Remove music &amp; noise first</span><span class="hint" style="display:block;font-weight:500" data-i18n="asrCleanHint">Isolates the voice before transcribing files — more accurate with music or noise, but slower.</span></span><input type="checkbox" id="asr-clean"></label>
+				<label class="check"><span><span data-i18n="asrClean">🎚 Remove music &amp; noise first</span><span class="hint" style="display: block; font-weight: 500;" data-i18n="asrCleanHint">Isolates the voice before transcribing files — more accurate with music or noise, but slower.</span></span><input type="checkbox" id="asr-clean"></label>
 				<div class="drop" id="scribe-drop" role="button" tabindex="0">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
 					<b data-i18n="dropAudio">Drop audio or video files</b>
 					<span class="hint" data-i18n="dropAudioHint">MP3 · WAV · M4A · OGG · MP4 · MOV · WEBM — several at once</span>
 					<input type="file" id="scribe-file" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.opus,.flac,.aac,.mp4,.mov,.webm,.mkv" multiple="" hidden="">
 				</div>
-				<div class="yt-row" data-stop="">
-					<svg class="yt-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"></path><path fill="#fff" d="m9.7 15.1 5.9-3.1-5.9-3.1z"></path></svg>
-					<input class="input" id="yt-scribe" type="url" inputmode="url" dir="ltr" autocomplete="off" data-i18n-ph="ytPlaceholder" placeholder="Paste a YouTube link">
-					<button type="button" class="btn" id="yt-scribe-go" data-i18n="ytGo">Fetch</button>
-				</div>
-				<p class="hint yt-rights" data-i18n="ytRights">Only for videos you own or have permission to use.</p>
 			</div>
 			<div class="card card-pad stack" id="queue-card" hidden="">
 				<div class="row between"><h3 class="h3" data-i18n="queue">Queue</h3><button type="button" class="btn sm" id="zip-all" data-i18n="exportZip">Export all (ZIP)</button></div>
@@ -962,8 +953,8 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 					<button type="button" class="btn sm" id="tx-gemini"><span data-i18n="gmBtn">✨ Check with Gemini</span></button>
 					<button type="button" class="btn sm" id="tx-gm-undo" hidden=""><span data-i18n="gmUndo">↩ Undo Gemini</span></button>
 					<button type="button" class="btn sm" id="tx-sync"><span data-i18n="syncBtn">⏱ Sync</span></button>
-					<span style="flex:1"></span>
-					<label class="check" style="gap:6px"><input type="checkbox" id="tx-times" checked=""><span data-i18n="timestamps">Timestamps</span></label>
+					<span style="flex: 1 1 0%;"></span>
+					<label class="check" style="gap: 6px;"><input type="checkbox" id="tx-times" checked=""><span data-i18n="timestamps">Timestamps</span></label>
 				</div>
 <div class="sync-row" id="tx-sync-row" hidden="">
 					<div class="row">
@@ -996,14 +987,8 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 					<div class="drop" id="cap-drop" role="button" tabindex="0">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>
 						<b data-i18n="dropVideo">Drop a video</b>
-						<span class="hint" style="color:#94A3B8" data-i18n="dropVideoHint">MP4 · MOV · WEBM — captions are generated on your device</span>
+						<span class="hint" style="color: rgb(148, 163, 184);" data-i18n="dropVideoHint">MP4 · MOV · WEBM — captions are generated on your device</span>
 						<input type="file" id="cap-file" accept="video/*,.mp4,.mov,.webm,.mkv" hidden="">
-						<div class="yt-row" data-stop="">
-					<svg class="yt-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"></path><path fill="#fff" d="m9.7 15.1 5.9-3.1-5.9-3.1z"></path></svg>
-					<input class="input" id="yt-cap" type="url" inputmode="url" dir="ltr" autocomplete="off" data-i18n-ph="ytPlaceholder" placeholder="Paste a YouTube link">
-					<button type="button" class="btn" id="yt-cap-go" data-i18n="ytGo">Fetch</button>
-				</div>
-						<span class="hint yt-rights" style="color:#94A3B8" data-i18n="ytRights">Only for videos you own or have permission to use.</span>
 					</div>
 				</div>
 				<video id="cap-video" playsinline="" preload="auto" hidden=""></video>
@@ -1013,19 +998,18 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 					<input type="range" id="cap-seek" min="0" max="1000" value="0" aria-label="Seek">
 					<span class="mono muted" id="cap-dur">0:00</span>
 				</div>
-				<div class="row" style="margin-top:12px" id="cap-actions" hidden="">
+				<div class="row" style="margin-top: 12px;" id="cap-actions" hidden="">
 					<button type="button" class="btn primary" id="cap-gen"><span data-i18n="genCaptions">Generate captions</span></button>
-					<label class="field" style="flex-direction:row;align-items:center;gap:8px"><span data-i18n="spokenLang">Spoken language</span><select id="cap-lang" class="sel"></select></label>
+					<label class="field" style="flex-direction: row; align-items: center; gap: 8px;"><span data-i18n="spokenLang">Spoken language</span><select id="cap-lang" class="sel"></select></label>
 					<button type="button" class="btn" id="cap-import" data-i18n="importSrt">Import SRT/VTT</button>
-					<button type="button" class="btn" id="cap-ytsubs" hidden=""></button>
 					<button type="button" class="btn" id="cap-separate"><span data-i18n="sepBtn">🎚 Voice / music</span></button>
-					<label class="check" style="gap:6px"><input type="checkbox" id="cap-clean"><span data-i18n="capClean">🎚 Clean voice first</span></label>
+					<label class="check" style="gap: 6px;"><input type="checkbox" id="cap-clean"><span data-i18n="capClean">🎚 Clean voice first</span></label>
 					<input type="file" id="cap-srt-file" accept=".srt,.vtt,text/vtt" hidden="">
-					<span style="flex:1"></span>
+					<span style="flex: 1 1 0%;"></span>
 					<button type="button" class="btn" id="cap-new" data-i18n="newVideo">New video</button>
 				</div>
-				<div class="prog" id="cap-prog" style="margin-top:12px" hidden=""><i></i></div>
-				<p class="hint" id="cap-status" style="margin-top:6px"></p>
+				<div class="prog" id="cap-prog" style="margin-top: 12px;" hidden=""><i></i></div>
+				<p class="hint" id="cap-status" style="margin-top: 6px;"></p>
 			</div>
 			<div class="card" id="cap-cues-card" hidden="">
 				<div class="tx-head"><div class="row"><b class="h2" data-i18n="captionsList">Captions</b><select class="sel" id="cap-track" aria-label="Track"></select></div>
@@ -1132,7 +1116,7 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 			</label>
 			<div class="two">
 				<label class="field"><span data-i18n="exAudio">Audio</span><select id="ex-audio"><option value="orig" data-i18n="exAudioOrig">Original</option><option value="dub" data-i18n="exAudioDub">Dub</option></select></label>
-				<label class="check" style="align-self:end;height:38px"><span data-i18n="exBurn">Burn captions</span><input type="checkbox" id="ex-burn" checked=""></label>
+				<label class="check" style="align-self: end; height: 38px;"><span data-i18n="exBurn">Burn captions</span><input type="checkbox" id="ex-burn" checked=""></label>
 			</div>
 			<button type="button" class="btn dark block" id="cap-export" disabled="" data-i18n="burnExport">Export video</button>
 			<p class="hint" data-i18n="burnHint">Recording runs at playback speed — keep this tab visible.</p>
@@ -1171,7 +1155,7 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 			<label class="check" id="v-hd-row"><span data-i18n="kokoroHd">HD quality on GPU (larger download)</span><input type="checkbox" id="v-hd"></label>
 			<p class="note info" id="v-engine-note"></p>
 			<div class="row">
-				<button type="button" class="btn primary" id="v-play" style="flex:1"><span data-i18n="generate">Generate &amp; play</span></button>
+				<button type="button" class="btn primary" id="v-play" style="flex: 1 1 0%;"><span data-i18n="generate">Generate &amp; play</span></button>
 				<button type="button" class="btn" id="v-stop" disabled="" data-i18n="stop">Stop</button>
 			</div>
 			<div class="prog" id="v-prog" hidden=""><i></i></div>
@@ -1194,14 +1178,14 @@ html[dir="rtl"] .segrow.playing { box-shadow: inset -3px 0 0 var(--accent); }
 		<h3 id="dl-title"></h3>
 		<p class="hint" id="dl-sub"></p>
 		<div class="prog"><i id="dl-bar"></i></div>
-		<div class="row between"><span class="mono muted" id="dl-num"></span><span class="row" style="gap:6px"><button type="button" class="btn sm primary" id="dl-alt" hidden=""></button><button type="button" class="btn sm" id="dl-cancel" hidden="" data-i18n="cancel">Cancel</button></span></div>
+		<div class="row between"><span class="mono muted" id="dl-num"></span><span class="row" style="gap: 6px;"><button type="button" class="btn sm primary" id="dl-alt" hidden=""></button><button type="button" class="btn sm" id="dl-cancel" hidden="" data-i18n="cancel">Cancel</button></span></div>
 	</div>
 </div>
 <div class="overlay" id="dlg" hidden="">
 	<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
 		<div class="row between"><h3 id="dlg-title"></h3><button type="button" class="icon-btn" id="dlg-x" aria-label="Close">✕</button></div>
-		<div id="dlg-body" class="stack" style="margin-top:10px"></div>
-		<div class="row" id="dlg-actions" style="justify-content:flex-end;margin-top:16px"></div>
+		<div id="dlg-body" class="stack" style="margin-top: 10px;"></div>
+		<div class="row" id="dlg-actions" style="justify-content: flex-end; margin-top: 16px;"></div>
 	</div>
 </div>
 <div class="toast-host" id="toasts" aria-live="polite"></div>
@@ -2448,33 +2432,6 @@ function safeFileName(name, ext) {
  * ================================================================ */
 
 /* ---------- YouTube links ---------- */
-function parseYouTubeUrl(input) {
-	let s = String(input || "").trim();
-	if (!s) return null;
-	if (/^[\w-]{11}$/.test(s)) return { id: s, url: `https://www.youtube.com/watch?v=${s}` };
-	if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
-	let u;
-	try { u = new URL(s); } catch { return null; }
-	const host = u.hostname.toLowerCase().replace(/^(www|m|music)\./, "");
-	let id = null;
-	if (host === "youtu.be") id = u.pathname.split("/")[1];
-	else if (host === "youtube.com" || host === "youtube-nocookie.com") {
-		if (u.pathname === "/watch") id = u.searchParams.get("v");
-		else {
-			const m = u.pathname.match(/^\/(shorts|embed|live|v|e)\/([\w-]{11})/);
-			if (m) id = m[2];
-		}
-	}
-	if (!id || !/^[\w-]{11}$/.test(id)) return null;
-	const t = u.searchParams.get("t") || u.searchParams.get("start");
-	return { id, url: `https://www.youtube.com/watch?v=${id}`, start: t ? parseYtTime(t) : 0 };
-}
-function parseYtTime(t) {
-	if (/^\d+$/.test(t)) return +t;
-	const m = String(t).match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
-	return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
-}
-
 /* ---------- translation routing ---------- */
 const NLLB_CODES = {
 	ar: "arb_Arab", en: "eng_Latn", fr: "fra_Latn", pt: "por_Latn", es: "spa_Latn", de: "deu_Latn", it: "ita_Latn", tr: "tur_Latn",
@@ -3623,7 +3580,7 @@ const I18N = {
 en: {
 	videoUnsupported: "Your browser can't play this video. Try MP4 (H.264) or WEBM.",
 	metaTitle: "Voice to text, video captions & text to speech in your browser",
-	tabScribe: "Voice to text", tabCaptions: "Video to text", tabVoice: "Text to voice", install: "Install app",
+	homeLink: "Home", tabScribe: "Voice to text", tabCaptions: "Video to text", tabVoice: "Text to voice", install: "Install app",
 	themeDark: "Switch to dark mode", themeLight: "Switch to light mode",
 	speechModel: "Speech model", modelAuto: "Auto", modelTiny: "Tiny · fastest", modelBase: "Base · balanced", modelSmall: "Small · accurate", modelTurbo: "Turbo · best (GPU)",
 	m_tiny: "Whisper Tiny", m_base: "Whisper Base", m_small: "Whisper Small", m_turbo: "Whisper Turbo",
@@ -3676,7 +3633,7 @@ en: {
 ar: {
 	videoUnsupported: "متصفحك لا يستطيع تشغيل هذا الفيديو. جرّب MP4 (H.264) أو WEBM.",
 	metaTitle: "تحويل الصوت إلى نص، ترجمة الفيديو، وتحويل النص إلى صوت داخل متصفحك",
-	tabScribe: "صوت ← نص", tabCaptions: "فيديو ← نص", tabVoice: "نص ← صوت", install: "تثبيت التطبيق",
+	homeLink: "الرئيسية", tabScribe: "صوت ← نص", tabCaptions: "فيديو ← نص", tabVoice: "نص ← صوت", install: "تثبيت التطبيق",
 	themeDark: "تفعيل الوضع الداكن", themeLight: "تفعيل الوضع الفاتح",
 	speechModel: "نموذج الكلام", modelAuto: "تلقائي", modelTiny: "Tiny · الأسرع", modelBase: "Base · متوازن", modelSmall: "Small · دقيق", modelTurbo: "Turbo · الأفضل (GPU)",
 	m_tiny: "Whisper Tiny", m_base: "Whisper Base", m_small: "Whisper Small", m_turbo: "Whisper Turbo",
@@ -3729,7 +3686,7 @@ ar: {
 fr: {
 	videoUnsupported: "Votre navigateur ne peut pas lire cette vidéo. Essayez MP4 (H.264) ou WEBM.",
 	metaTitle: "Voix en texte, sous-titres vidéo et synthèse vocale dans votre navigateur",
-	tabScribe: "Voix → texte", tabCaptions: "Vidéo → texte", tabVoice: "Texte → voix", install: "Installer l’app",
+	homeLink: "Accueil", tabScribe: "Voix → texte", tabCaptions: "Vidéo → texte", tabVoice: "Texte → voix", install: "Installer l’app",
 	themeDark: "Passer en mode sombre", themeLight: "Passer en mode clair",
 	speechModel: "Modèle vocal", modelAuto: "Auto", modelTiny: "Tiny · le plus rapide", modelBase: "Base · équilibré", modelSmall: "Small · précis", modelTurbo: "Turbo · le meilleur (GPU)",
 	m_tiny: "Whisper Tiny", m_base: "Whisper Base", m_small: "Whisper Small", m_turbo: "Whisper Turbo",
@@ -3845,13 +3802,6 @@ Object.assign(I18N.en, {
 	speakersBtn: "👥 Speakers", speakerN: "Speaker {n}", spkTitle: "Detect speakers", spkIntro: "Labels who is speaking on each line using voice-prints. Runs on your device (27 MB model, once).",
 	spkHowMany: "Number of speakers", spkAuto: "Detect automatically", spkGo: "Detect", spkLimit: "Works best with clear audio and turns of a few seconds. Fast back-and-forth or people talking over each other may be merged — fix any line from its speaker menu.",
 	spkWorking: "Recognising voices…", spkWorkingSub: "{n} lines", spkFound: "{n} speaker(s) found — rename them above the transcript", spkFailed: "Speaker detection failed.", spkNoAudio: "The original audio isn't available for this transcript (re-add the file).", dlSpkTitle: "Downloading the voice-print model",
-	ytPlaceholder: "Paste a YouTube link", ytGo: "Fetch", ytRights: "Only for videos you own or have permission to use.", ytFetching: "Fetching from YouTube…", ytFetchingSub: "Your helper server is downloading the video", ytAudioOnly: "audio only", ytVideo: "video",
-	ytNeedHelper: "Browsers can't download from YouTube directly. Run the small helper server included in the zip (folder youtube-helper), then enter its address here.",
-	ytHelper: "YouTube helper", ytHelperUrl: "Helper address", ytHelperToken: "Access token (HM_TOKEN)", ytTest: "Test connection", ytHelperHint: "Audio, video and captions are fetched by your own server; transcription and dubbing still run in this browser.",
-	ytAuthOn: "token required", ytAuthOff: "no token (set HM_TOKEN!)", ytUseCaptions: "Use YouTube captions ({lang})",
-	ytErrLink: "That isn't a valid YouTube link.", ytErrToken: "The helper rejected the access token — check ⚙ Settings.", ytErrTooLong: "This video is longer than the helper allows.", ytErrBot: "YouTube blocked the helper server (bot check). See the helper's README for fixes.",
-	ytErrUnavailable: "This video is private, removed or restricted.", ytErrBusy: "The helper is busy — try again in a moment.", ytErrLive: "Live streams aren't supported.", ytErrOrigin: "The helper doesn't allow this site (ALLOWED_ORIGINS).", ytErrNoCaps: "No captions are available for that language.",
-	ytErrNetwork: "Couldn't reach the helper server. Check the address, HTTPS and CORS.", ytErrGeneric: "The helper couldn't fetch this video.",
 	dubTab: "🎙 Dubbing", dubIntro: "Turn the captions into a new voice track in another language. Edit the translated lines first for the best result.", dubLang: "Dub into",
 	dubNeedCaptions: "Generate or import captions first.", dubUsesTrack: "Uses your {lang} captions as the script.", dubSameLang: "Re-voices the original captions in the same language.", dubWillTranslate: "Translates {from} → {to} first ({route}).",
 	dubOrig: "Original audio", dubDuck: "Lower under the voice", dubMute: "Remove", dubKeep: "Keep as is", dubDuckLevel: "Lowered to", dubMaxRate: "Max speed-up to fit",
@@ -3870,13 +3820,6 @@ Object.assign(I18N.ar, {
 	speakersBtn: "👥 المتحدثون", speakerN: "المتحدث {n}", spkTitle: "تمييز المتحدثين", spkIntro: "يحدد من يتكلم في كل سطر باستخدام بصمة الصوت. يعمل على جهازك (نموذج 27 ميغابايت، مرة واحدة).",
 	spkHowMany: "عدد المتحدثين", spkAuto: "اكتشاف تلقائي", spkGo: "ابدأ", spkLimit: "يعمل أفضل مع صوت واضح وتبادل للكلام لعدة ثوانٍ. الحوار السريع جداً أو الكلام المتداخل قد يُدمج — صحّح أي سطر من قائمة المتحدث بجانبه.",
 	spkWorking: "التعرف على الأصوات…", spkWorkingSub: "{n} سطر", spkFound: "تم العثور على {n} متحدث — يمكنك تسميتهم أعلى النص", spkFailed: "فشل تمييز المتحدثين.", spkNoAudio: "الصوت الأصلي غير متوفر لهذا النص (أعد إضافة الملف).", dlSpkTitle: "تحميل نموذج بصمة الصوت",
-	ytPlaceholder: "الصق رابط YouTube", ytGo: "جلب", ytRights: "فقط لفيديوهات تملكها أو لديك إذن باستخدامها.", ytFetching: "الجلب من YouTube…", ytFetchingSub: "خادمك المساعد يقوم بتحميل الفيديو", ytAudioOnly: "الصوت فقط", ytVideo: "فيديو",
-	ytNeedHelper: "المتصفحات لا تستطيع التحميل من YouTube مباشرة. شغّل الخادم المساعد الصغير الموجود في الملف المضغوط (مجلد youtube-helper) ثم أدخل عنوانه هنا.",
-	ytHelper: "مساعد YouTube", ytHelperUrl: "عنوان الخادم المساعد", ytHelperToken: "رمز الوصول (HM_TOKEN)", ytTest: "اختبار الاتصال", ytHelperHint: "الصوت والفيديو والترجمة تُجلب عبر خادمك الخاص؛ أما التفريغ والدبلجة فتبقى في هذا المتصفح.",
-	ytAuthOn: "يتطلب رمزاً", ytAuthOff: "بدون رمز (فعّل HM_TOKEN!)", ytUseCaptions: "استخدام ترجمة YouTube ({lang})",
-	ytErrLink: "هذا ليس رابط YouTube صالحاً.", ytErrToken: "رفض الخادم رمز الوصول — تحقق من ⚙ الإعدادات.", ytErrTooLong: "هذا الفيديو أطول من الحد المسموح في الخادم.", ytErrBot: "حظر YouTube الخادم المساعد (فحص الروبوت). راجع ملف README للحلول.",
-	ytErrUnavailable: "هذا الفيديو خاص أو محذوف أو مقيّد.", ytErrBusy: "الخادم مشغول — حاول بعد لحظات.", ytErrLive: "البث المباشر غير مدعوم.", ytErrOrigin: "الخادم لا يسمح لهذا الموقع (ALLOWED_ORIGINS).", ytErrNoCaps: "لا توجد ترجمة متاحة لهذه اللغة.",
-	ytErrNetwork: "تعذّر الوصول إلى الخادم المساعد. تحقق من العنوان وHTTPS وCORS.", ytErrGeneric: "تعذّر على الخادم جلب هذا الفيديو.",
 	dubTab: "🎙 الدبلجة", dubIntro: "حوّل الترجمة إلى مسار صوتي جديد بلغة أخرى. راجع الأسطر المترجمة أولاً للحصول على أفضل نتيجة.", dubLang: "الدبلجة إلى",
 	dubNeedCaptions: "أنشئ الترجمة أو استوردها أولاً.", dubUsesTrack: "تُستخدم ترجمتك بـ{lang} كنص للدبلجة.", dubSameLang: "إعادة تسجيل الترجمة الأصلية بنفس اللغة.", dubWillTranslate: "سيتم الترجمة من {from} إلى {to} أولاً ({route}).",
 	dubOrig: "الصوت الأصلي", dubDuck: "خفضه تحت الصوت الجديد", dubMute: "إزالته", dubKeep: "إبقاؤه كما هو", dubDuckLevel: "يُخفض إلى", dubMaxRate: "أقصى تسريع للمطابقة",
@@ -3895,13 +3838,6 @@ Object.assign(I18N.fr, {
 	speakersBtn: "👥 Intervenants", speakerN: "Intervenant {n}", spkTitle: "Identifier les intervenants", spkIntro: "Indique qui parle sur chaque ligne grâce aux empreintes vocales. Sur votre appareil (modèle de 27 Mo, une fois).",
 	spkHowMany: "Nombre d’intervenants", spkAuto: "Détection automatique", spkGo: "Identifier", spkLimit: "Meilleur avec un son clair et des tours de parole de quelques secondes. Les échanges très rapides ou les voix superposées peuvent être fusionnés — corrigez une ligne via son menu.",
 	spkWorking: "Reconnaissance des voix…", spkWorkingSub: "{n} lignes", spkFound: "{n} intervenant(s) trouvé(s) — renommez-les au-dessus du texte", spkFailed: "L’identification des intervenants a échoué.", spkNoAudio: "L’audio d’origine n’est pas disponible pour cette transcription (rajoutez le fichier).", dlSpkTitle: "Téléchargement du modèle d’empreinte vocale",
-	ytPlaceholder: "Collez un lien YouTube", ytGo: "Récupérer", ytRights: "Uniquement pour vos vidéos ou celles que vous êtes autorisé à utiliser.", ytFetching: "Récupération depuis YouTube…", ytFetchingSub: "Votre serveur d’aide télécharge la vidéo", ytAudioOnly: "audio seul", ytVideo: "vidéo",
-	ytNeedHelper: "Les navigateurs ne peuvent pas télécharger depuis YouTube directement. Lancez le petit serveur d’aide inclus dans le zip (dossier youtube-helper), puis saisissez son adresse ici.",
-	ytHelper: "Assistant YouTube", ytHelperUrl: "Adresse du serveur d’aide", ytHelperToken: "Jeton d’accès (HM_TOKEN)", ytTest: "Tester la connexion", ytHelperHint: "Audio, vidéo et sous-titres sont récupérés par votre propre serveur ; la transcription et le doublage restent dans ce navigateur.",
-	ytAuthOn: "jeton requis", ytAuthOff: "sans jeton (définissez HM_TOKEN !)", ytUseCaptions: "Utiliser les sous-titres YouTube ({lang})",
-	ytErrLink: "Ce n’est pas un lien YouTube valide.", ytErrToken: "Le serveur a refusé le jeton — vérifiez ⚙ Réglages.", ytErrTooLong: "Cette vidéo dépasse la durée autorisée par le serveur.", ytErrBot: "YouTube a bloqué le serveur d’aide (contrôle anti-robot). Voir le README.",
-	ytErrUnavailable: "Cette vidéo est privée, supprimée ou restreinte.", ytErrBusy: "Le serveur est occupé — réessayez dans un instant.", ytErrLive: "Les directs ne sont pas pris en charge.", ytErrOrigin: "Le serveur n’autorise pas ce site (ALLOWED_ORIGINS).", ytErrNoCaps: "Aucun sous-titre disponible pour cette langue.",
-	ytErrNetwork: "Impossible de joindre le serveur d’aide. Vérifiez l’adresse, HTTPS et CORS.", ytErrGeneric: "Le serveur n’a pas pu récupérer cette vidéo.",
 	dubTab: "🎙 Doublage", dubIntro: "Transformez les sous-titres en nouvelle piste vocale dans une autre langue. Relisez d’abord les lignes traduites.", dubLang: "Doubler en",
 	dubNeedCaptions: "Générez ou importez d’abord des sous-titres.", dubUsesTrack: "Utilise vos sous-titres en {lang} comme script.", dubSameLang: "Revoice les sous-titres d’origine dans la même langue.", dubWillTranslate: "Traduit d’abord {from} → {to} ({route}).",
 	dubOrig: "Audio d’origine", dubDuck: "Baisser sous la voix", dubMute: "Supprimer", dubKeep: "Garder tel quel", dubDuckLevel: "Baissé à", dubMaxRate: "Accélération max pour caler",
@@ -3920,13 +3856,6 @@ Object.assign(I18N.pt, {
 	speakersBtn: "👥 Falantes", speakerN: "Falante {n}", spkTitle: "Identificar falantes", spkIntro: "Marca quem fala em cada linha usando a impressão de voz. Roda no seu aparelho (modelo de 27 MB, uma vez).",
 	spkHowMany: "Número de falantes", spkAuto: "Detectar automaticamente", spkGo: "Identificar", spkLimit: "Funciona melhor com áudio limpo e falas de alguns segundos. Trocas muito rápidas ou vozes sobrepostas podem ser juntadas — corrija qualquer linha pelo menu do falante.",
 	spkWorking: "Reconhecendo vozes…", spkWorkingSub: "{n} linhas", spkFound: "{n} falante(s) encontrado(s) — renomeie acima da transcrição", spkFailed: "A identificação de falantes falhou.", spkNoAudio: "O áudio original não está disponível para esta transcrição (adicione o arquivo de novo).", dlSpkTitle: "Baixando o modelo de impressão de voz",
-	ytPlaceholder: "Cole um link do YouTube", ytGo: "Buscar", ytRights: "Somente para vídeos seus ou que você tem permissão de usar.", ytFetching: "Buscando no YouTube…", ytFetchingSub: "Seu servidor auxiliar está baixando o vídeo", ytAudioOnly: "só áudio", ytVideo: "vídeo",
-	ytNeedHelper: "Navegadores não conseguem baixar do YouTube diretamente. Rode o pequeno servidor auxiliar incluído no zip (pasta youtube-helper) e informe o endereço aqui.",
-	ytHelper: "Auxiliar do YouTube", ytHelperUrl: "Endereço do servidor auxiliar", ytHelperToken: "Token de acesso (HM_TOKEN)", ytTest: "Testar conexão", ytHelperHint: "Áudio, vídeo e legendas são buscados pelo seu próprio servidor; transcrição e dublagem continuam neste navegador.",
-	ytAuthOn: "token exigido", ytAuthOff: "sem token (defina HM_TOKEN!)", ytUseCaptions: "Usar legendas do YouTube ({lang})",
-	ytErrLink: "Este não é um link válido do YouTube.", ytErrToken: "O servidor recusou o token — confira ⚙ Configurações.", ytErrTooLong: "Este vídeo é mais longo do que o servidor permite.", ytErrBot: "O YouTube bloqueou o servidor auxiliar (verificação de robô). Veja o README.",
-	ytErrUnavailable: "Este vídeo é privado, removido ou restrito.", ytErrBusy: "O servidor está ocupado — tente de novo em instantes.", ytErrLive: "Transmissões ao vivo não são suportadas.", ytErrOrigin: "O servidor não permite este site (ALLOWED_ORIGINS).", ytErrNoCaps: "Não há legendas disponíveis para esse idioma.",
-	ytErrNetwork: "Não foi possível acessar o servidor auxiliar. Confira o endereço, HTTPS e CORS.", ytErrGeneric: "O servidor não conseguiu buscar este vídeo.",
 	dubTab: "🎙 Dublagem", dubIntro: "Transforme as legendas em uma nova faixa de voz em outro idioma. Revise as linhas traduzidas antes.", dubLang: "Dublar em",
 	dubNeedCaptions: "Gere ou importe legendas primeiro.", dubUsesTrack: "Usa suas legendas em {lang} como roteiro.", dubSameLang: "Regrava as legendas originais no mesmo idioma.", dubWillTranslate: "Traduz {from} → {to} primeiro ({route}).",
 	dubOrig: "Áudio original", dubDuck: "Abaixar sob a voz", dubMute: "Remover", dubKeep: "Manter", dubDuckLevel: "Abaixado para", dubMaxRate: "Aceleração máx. para caber",
@@ -3996,64 +3925,28 @@ Object.assign(I18N.en, {
 	detectLow: "Detected {lang} ({pct}% sure). If that's wrong, choose the spoken language and run again.",
 	asrUpgraded: "Using {model} for {lang} — small models are not accurate enough for this language.",
 	asrGpuGarbage: "The graphics card produced unreadable text — switched to processor mode and started again.",
-	asrPoor: "{n} part(s) couldn't be recognised and were skipped. For better results choose the spoken language and a bigger model (current: {model}).",
-	ytNeedHelper: "YouTube needs yt.php (youtube-dl / yt-dlp) on your hosting — see YOUTUBE-SETUP.md in the zip.",
-	ytHelperUrl: "yt.php address (leave empty = yt.php next to this page)",
-	ytHelperHint: "youtube-dl / yt-dlp runs on your own hosting through yt.php; transcription and dubbing stay in this browser.",
-	ytErrExec: "Your hosting doesn't let PHP run youtube-dl (proc_open is disabled). Ask your host to enable it, or use a VPS.",
-	ytErrNoBin: "youtube-dl / yt-dlp isn't installed on the server — put yt-dlp in the bin/ folder (see YOUTUBE-SETUP.md).",
-	ytErrOutdated: "youtube-dl / yt-dlp on the server is out of date for YouTube — update it (download yt-dlp_linux again).",
-	ytErrMissing: "yt.php wasn't found next to the app. Upload it with the other files (see YOUTUBE-SETUP.md).",
-	ytErrPhp: "yt.php didn't run — this hosting may not support PHP.",
-	ytErrNetwork: "Couldn't reach yt.php. Check that it's uploaded and that the site uses HTTPS."
+	asrPoor: "{n} part(s) couldn't be recognised and were skipped. For better results choose the spoken language and a bigger model (current: {model})."
 });
 Object.assign(I18N.ar, {
 	detectFailed: "تعذّر اكتشاف اللغة — تم استخدام {lang}. اختر لغة الكلام إذا كان ذلك خطأ.",
 	detectLow: "تم اكتشاف {lang} (بنسبة ثقة {pct}٪). إذا كان ذلك خطأ، اختر لغة الكلام وأعد التشغيل.",
 	asrUpgraded: "تم استخدام {model} لـ{lang} — النماذج الصغيرة ليست دقيقة بما يكفي لهذه اللغة.",
 	asrGpuGarbage: "أنتجت بطاقة الرسوميات نصاً غير مقروء — تم التحويل إلى وضع المعالج والبدء من جديد.",
-	asrPoor: "تعذّر التعرف على {n} جزء وتم تخطيها. لنتائج أفضل اختر لغة الكلام ونموذجاً أكبر (الحالي: {model}).",
-	ytNeedHelper: "يتطلب YouTube ملف yt.php (youtube-dl / yt-dlp) على استضافتك — راجع YOUTUBE-SETUP.md في الملف المضغوط.",
-	ytHelperUrl: "عنوان yt.php (اتركه فارغاً = yt.php بجانب هذه الصفحة)",
-	ytHelperHint: "يعمل youtube-dl / yt-dlp على استضافتك عبر yt.php؛ أما التفريغ والدبلجة فتبقى في هذا المتصفح.",
-	ytErrExec: "استضافتك لا تسمح لـPHP بتشغيل youtube-dl (الدالة proc_open معطّلة). اطلب من الاستضافة تفعيلها أو استخدم VPS.",
-	ytErrNoBin: "برنامج youtube-dl / yt-dlp غير مثبت على الخادم — ضع yt-dlp في مجلد bin/ (راجع YOUTUBE-SETUP.md).",
-	ytErrOutdated: "نسخة youtube-dl / yt-dlp على الخادم قديمة بالنسبة ليوتيوب — حدّثها (حمّل yt-dlp_linux من جديد).",
-	ytErrMissing: "لم يتم العثور على yt.php بجانب التطبيق. ارفعه مع باقي الملفات (راجع YOUTUBE-SETUP.md).",
-	ytErrPhp: "لم يعمل yt.php — قد لا تدعم هذه الاستضافة PHP.",
-	ytErrNetwork: "تعذّر الوصول إلى yt.php. تأكد من رفعه ومن أن الموقع يعمل بـHTTPS."
+	asrPoor: "تعذّر التعرف على {n} جزء وتم تخطيها. لنتائج أفضل اختر لغة الكلام ونموذجاً أكبر (الحالي: {model})."
 });
 Object.assign(I18N.fr, {
 	detectFailed: "Langue non détectée — {lang} est utilisé. Choisissez la langue parlée si c’est faux.",
 	detectLow: "{lang} détecté (sûr à {pct} %). Si c’est faux, choisissez la langue parlée et relancez.",
 	asrUpgraded: "{model} est utilisé pour {lang} — les petits modèles ne sont pas assez précis pour cette langue.",
 	asrGpuGarbage: "La carte graphique a produit un texte illisible — passage en mode processeur et nouveau départ.",
-	asrPoor: "{n} passage(s) n’ont pas pu être reconnus et ont été ignorés. Pour de meilleurs résultats, choisissez la langue parlée et un modèle plus grand (actuel : {model}).",
-	ytNeedHelper: "YouTube nécessite yt.php (youtube-dl / yt-dlp) sur votre hébergement — voir YOUTUBE-SETUP.md dans le zip.",
-	ytHelperUrl: "Adresse de yt.php (vide = yt.php à côté de cette page)",
-	ytHelperHint: "youtube-dl / yt-dlp tourne sur votre hébergement via yt.php ; la transcription et le doublage restent dans ce navigateur.",
-	ytErrExec: "Votre hébergement n’autorise pas PHP à lancer youtube-dl (proc_open désactivé). Demandez son activation ou utilisez un VPS.",
-	ytErrNoBin: "youtube-dl / yt-dlp n’est pas installé sur le serveur — placez yt-dlp dans le dossier bin/ (voir YOUTUBE-SETUP.md).",
-	ytErrOutdated: "youtube-dl / yt-dlp est trop ancien pour YouTube — mettez-le à jour (retéléchargez yt-dlp_linux).",
-	ytErrMissing: "yt.php est introuvable à côté de l’app. Envoyez-le avec les autres fichiers (voir YOUTUBE-SETUP.md).",
-	ytErrPhp: "yt.php ne s’est pas exécuté — cet hébergement ne prend peut-être pas en charge PHP.",
-	ytErrNetwork: "Impossible de joindre yt.php. Vérifiez qu’il est en ligne et que le site utilise HTTPS."
+	asrPoor: "{n} passage(s) n’ont pas pu être reconnus et ont été ignorés. Pour de meilleurs résultats, choisissez la langue parlée et un modèle plus grand (actuel : {model})."
 });
 Object.assign(I18N.pt, {
 	detectFailed: "Não foi possível detectar o idioma — usando {lang}. Escolha o idioma falado se estiver errado.",
 	detectLow: "{lang} detectado ({pct}% de certeza). Se estiver errado, escolha o idioma falado e rode de novo.",
 	asrUpgraded: "Usando {model} para {lang} — modelos pequenos não são precisos o bastante para este idioma.",
 	asrGpuGarbage: "A placa de vídeo gerou texto ilegível — mudamos para o processador e recomeçamos.",
-	asrPoor: "{n} trecho(s) não puderam ser reconhecidos e foram pulados. Para melhores resultados escolha o idioma falado e um modelo maior (atual: {model}).",
-	ytNeedHelper: "O YouTube precisa do yt.php (youtube-dl / yt-dlp) na sua hospedagem — veja YOUTUBE-SETUP.md no zip.",
-	ytHelperUrl: "Endereço do yt.php (vazio = yt.php ao lado desta página)",
-	ytHelperHint: "O youtube-dl / yt-dlp roda na sua hospedagem via yt.php; transcrição e dublagem continuam neste navegador.",
-	ytErrExec: "Sua hospedagem não deixa o PHP executar o youtube-dl (proc_open desativado). Peça para ativar ou use um VPS.",
-	ytErrNoBin: "O youtube-dl / yt-dlp não está instalado no servidor — coloque o yt-dlp na pasta bin/ (veja YOUTUBE-SETUP.md).",
-	ytErrOutdated: "O youtube-dl / yt-dlp do servidor está desatualizado para o YouTube — atualize (baixe o yt-dlp_linux de novo).",
-	ytErrMissing: "O yt.php não foi encontrado ao lado do app. Envie-o junto com os outros arquivos (veja YOUTUBE-SETUP.md).",
-	ytErrPhp: "O yt.php não rodou — esta hospedagem talvez não suporte PHP.",
-	ytErrNetwork: "Não foi possível acessar o yt.php. Confira se ele foi enviado e se o site usa HTTPS."
+	asrPoor: "{n} trecho(s) não puderam ser reconhecidos e foram pulados. Para melhores resultados escolha o idioma falado e um modelo maior (atual: {model})."
 });
 
 /* v1.3.1 strings: Quran recitation model */
@@ -4455,7 +4348,7 @@ Object.assign(I18N.pt, {
 /* ================================================================
  * HMstudio Voice — app (UI + orchestration). Depends on core.js.
  * ================================================================ */
-const APP_VERSION = "1.6.3";
+const APP_VERSION = "1.6.4";
 const $ = (id) => document.getElementById(id);
 const LS = {
 	get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
@@ -5487,13 +5380,13 @@ function capDraw() {
 function capLoop() { capDraw(); if (!capVideo().paused) CAP.raf = requestAnimationFrame(capLoop); }
 function capStatus(msg) { $("cap-status").textContent = msg; }
 function updatePlayIcon() { $("cap-play").innerHTML = capVideo().paused ? ICONS.play : ICONS.pause; }
-async function loadCaptionVideo(file, meta = {}) {
+async function loadCaptionVideo(file) {
 	if (!file) return;
 	CAP.sync = 0;
 	tapEnd();
 	if (CAP.url) URL.revokeObjectURL(CAP.url);
 	stopPreviewAudio();
-	Object.assign(CAP, { file, url: URL.createObjectURL(file), segments: [], cues: [], tracks: [], trackIdx: 0, speakers: [], audio16k: null, audio16kClean: false, dub: null, stems: null, stemBuf: null, yt: meta.yt || null });
+	Object.assign(CAP, { file, url: URL.createObjectURL(file), segments: [], cues: [], tracks: [], trackIdx: 0, speakers: [], audio16k: null, audio16kClean: false, dub: null, stems: null, stemBuf: null });
 	DubState.preview = "orig";
 	$("dub-result").hidden = true;
 	const v = capVideo();
@@ -5509,10 +5402,8 @@ async function loadCaptionVideo(file, meta = {}) {
 	const sk = waitMedia(v, "seeked", 5000).catch(() => {});
 	v.currentTime = Math.min(.5, (v.duration || 1) / 10);
 	await sk;
-	if (meta.yt?.start) { try { v.currentTime = Math.min(meta.yt.start, v.duration || 0); } catch {} }
 	renderTracks();
 	setCues(CAP.cues);
-	updateYtSubsButton();
 	capDraw();
 	updatePlayIcon();
 	capStatus(t("capReady"));
@@ -6141,6 +6032,7 @@ async function boot() {
 	}
 }
 
+
 /* ================================================================
  * HMstudio Voice v1.1 — translation · speaker labels · dubbing · YouTube
  * ================================================================ */
@@ -6154,13 +6046,9 @@ const TRANSLATE_LANGS = ["ar", "en", "fr", "pt", "es", "de", "it", "tr", "ru", "
 const DUB_LANGS = ["en", "ar", "fr", "pt", "es", "de", "it", "tr"];
 const SPK_COLORS = ["#0D9488", "#F59E0B", "#6366F1", "#EC4899", "#10B981", "#EF4444", "#0EA5E9", "#A855F7"];
 const SETTINGS = {
-	ytUrl: LS.get("hmv_yt_url", ""),
-	ytToken: LS.get("hmv_yt_token", ""),
 	mtEngine: LS.get("hmv_mt_engine", "auto")
 };
 function saveSettings() {
-	LS.set("hmv_yt_url", SETTINGS.ytUrl);
-	LS.set("hmv_yt_token", SETTINGS.ytToken);
 	LS.set("hmv_mt_engine", SETTINGS.mtEngine);
 }
 function langLabel(c) { return LANG_NAMES[c] || c; }
@@ -6355,94 +6243,10 @@ function refreshTxSpeakers(it) {
 	renderLegend($("tx-legend"), txEditor.spkNames, n, () => { txEditor.render(); saveItem(it); });
 }
 
-/* ---------------- YouTube (via self-hosted helper) ---------------- */
-const YT = {
-	// Default: yt.php next to this page (youtube-dl / yt-dlp on your own hosting). A custom address can be set in ⚙ Settings.
-	base() { return (SETTINGS.ytUrl.trim() || "yt.php").replace(/\/+$/, ""); },
-	url(action, params = {}) {
-		const base = this.base();
-		const q = new URLSearchParams(params);
-		if (/\.php(\?|$)/i.test(base)) { q.set("action", action); return `${base}${base.includes("?") ? "&" : "?"}${q}`; }
-		const qs = q.toString();
-		return `${base}/api/${action}${qs ? `?${qs}` : ""}`;
-	},
-	headers() { return SETTINGS.ytToken ? { "X-HM-Token": SETTINGS.ytToken } : {}; },
-	async fail(r) {
-		let b = null;
-		try { b = await r.json(); } catch {}
-		const code = b?.error || (r.status === 404 ? "yt_missing" : /php/i.test(r.headers.get("Content-Type") || "") || r.status === 200 ? "yt_not_running" : `HTTP_${r.status}`);
-		if (b?.detail) console.warn("[HMstudio Voice] YouTube helper:", code, b.detail);
-		return Object.assign(new Error(code), { detail: b?.detail });
-	},
-	async json(action, params) {
-		const r = await fetch(this.url(action, params), { headers: this.headers() });
-		let body = null;
-		try { body = await r.clone().json(); } catch {}
-		if (!r.ok || !body?.ok) throw body?.error ? Object.assign(new Error(body.error), { detail: body.detail }) : await this.fail(r);
-		return body;
-	},
-	info(link) { return this.json("info", { url: link }); },
-	async media(link, kind, onProgress, signal) {
-		const r = await fetch(this.url("media", { url: link, kind }), { headers: this.headers(), signal });
-		if (!r.ok) throw await this.fail(r);
-		const total = +r.headers.get("Content-Length") || 0;
-		const type = r.headers.get("Content-Type") || (kind === "audio" ? "audio/mp4" : "video/mp4");
-		const chunks = [];
-		let loaded = 0;
-		const reader = r.body.getReader();
-		for (;;) {
-			const { done, value } = await reader.read();
-			if (done) break;
-			chunks.push(value);
-			loaded += value.length;
-			onProgress?.({ loaded, total, pct: total ? loaded / total * 100 : 0 });
-		}
-		return new Blob(chunks, { type });
-	},
-	async subs(link, lang) {
-		const r = await fetch(this.url("subs", { url: link, lang: lang || "" }), { headers: this.headers() });
-		if (!r.ok) throw await this.fail(r);
-		return { vtt: await r.text(), meta: decodeURIComponent(r.headers.get("X-HM-Title") || "") };
-	},
-	errorText(e) {
-		const code = e?.message || "";
-		const map = { bad_token: "ytErrToken", not_a_youtube_link: "ytErrLink", too_long: "ytErrTooLong", bot_check: "ytErrBot", unavailable: "ytErrUnavailable", busy: "ytErrBusy", live_not_supported: "ytErrLive", origin_not_allowed: "ytErrOrigin", no_captions: "ytErrNoCaps", exec_disabled: "ytErrExec", no_binary: "ytErrNoBin", outdated: "ytErrOutdated", yt_missing: "ytErrMissing", yt_not_running: "ytErrPhp" };
-		if (map[code]) return t(map[code]);
-		if (e?.name === "TypeError") return t("ytErrNetwork");
-		return t("ytErrGeneric");
-	}
-};
-async function fetchFromYouTube(raw, kind) {
-	const parsed = parseYouTubeUrl(raw);
-	if (!parsed) { toast(t("ytErrLink"), "err"); return null; }
-	const ctrl = new AbortController();
-	try {
-		Overlay.show(t("ytFetching"), t("ytFetchingSub"), { cancel: () => ctrl.abort() });
-		$("dl-overlay").hidden = false;
-		const info = await YT.info(parsed.url);
-		if (info.duration && info.maxMinutes && info.duration > info.maxMinutes * 60) throw new Error("too_long");
-		$("dl-title").textContent = info.title || t("ytFetching");
-		$("dl-sub").textContent = `${info.channel ? `${info.channel} · ` : ""}${fmtClock(info.duration || 0)} · ${t(kind === "audio" ? "ytAudioOnly" : "ytVideo")}`;
-		const blob = await YT.media(parsed.url, kind, (m) => Overlay.progress(m), ctrl.signal);
-		const ext = blob.type.includes("webm") ? "webm" : kind === "audio" ? "m4a" : "mp4";
-		const file = new File([blob], safeFileName(info.title || parsed.id, ext), { type: blob.type });
-		return { file, info, link: parsed.url, start: parsed.start };
-	} catch (e) {
-		if (e?.name !== "AbortError") { console.error(e); toast(YT.errorText(e), "err"); }
-		return null;
-	} finally { Overlay.hide(); }
-}
-function openSettings(fromYouTube, focus) {
+function openSettings(focus) {
 	Dialog.open({
 		title: t("settings"),
-		body: `${fromYouTube ? `<p class="note">${escHtml(t("ytNeedHelper"))}</p>` : ""}
-			<h4 class="h3">${escHtml(t("ytHelper"))}</h4>
-			<label class="field"><span>${escHtml(t("ytHelperUrl"))}</span><input class="input" id="set-yt-url" dir="ltr" placeholder="yt.php" value="${escHtml(SETTINGS.ytUrl)}"></label>
-			<label class="field"><span>${escHtml(t("ytHelperToken"))}</span><input class="input" id="set-yt-token" type="password" dir="ltr" autocomplete="off" value="${escHtml(SETTINGS.ytToken)}"></label>
-			<div class="row"><button type="button" class="btn sm" id="set-yt-test">${escHtml(t("ytTest"))}</button><span class="hint" id="set-yt-res"></span></div>
-			<p class="hint">${escHtml(t("ytHelperHint"))}</p>
-			<hr class="divider">
-			<label class="field"><span>${escHtml(t("mtEngineSetting"))}</span>
+		body: `<label class="field"><span>${escHtml(t("mtEngineSetting"))}</span>
 				<select id="set-mt"><option value="auto">${escHtml(t("mtEngAuto"))}</option><option value="chrome">${escHtml(t("mtEngChrome"))}</option><option value="opus">${escHtml(t("mtEngOpus"))}</option><option value="nllb">${escHtml(t("mtEngNllb"))}</option></select>
 			</label>
 			<hr class="divider">
@@ -6456,8 +6260,6 @@ function openSettings(fromYouTube, focus) {
 			${geminiSettingsHtml()}
 			<div class="row"><button type="button" class="btn sm" id="set-storage">${escHtml(t("settingsStorage"))}</button><button type="button" class="btn sm" id="set-diag">${escHtml(t("settingsDiag"))}</button></div>`,
 		actions: [{ label: t("save"), primary: true, onClick: () => {
-			SETTINGS.ytUrl = $("set-yt-url").value.trim();
-			SETTINGS.ytToken = $("set-yt-token").value.trim();
 			SETTINGS.mtEngine = $("set-mt").value;
 			saveGeminiSettings();
 			LS.set("hmv_word_timing", $("set-timing").value === "fast" ? "0" : "1");
@@ -6479,20 +6281,6 @@ function openSettings(fromYouTube, focus) {
 	wireGeminiSettings(focus);
 	$("set-storage").addEventListener("click", () => openStorage());
 	$("set-diag").addEventListener("click", () => openDiagnostics());
-	$("set-yt-test").addEventListener("click", async () => {
-		const res = $("set-yt-res");
-		const prev = { ...SETTINGS };
-		SETTINGS.ytUrl = $("set-yt-url").value.trim();
-		SETTINGS.ytToken = $("set-yt-token").value.trim();
-		res.textContent = "…";
-		try {
-			const h = await YT.json("health");
-			if (h.exec === false) res.textContent = `⚠️ ${t("ytErrExec")}`;
-			else if ("binary" in h && !h.binary) res.textContent = `⚠️ ${t("ytErrNoBin")}`;
-			else res.textContent = `✅ ${h.binary ? `${h.binary} ${h.binaryVersion || ""} · ` : ""}ffmpeg ${h.ffmpeg ? "✓" : "✗"} · ${h.auth ? t("ytAuthOn") : t("ytAuthOff")}`;
-		} catch (e) { res.textContent = `❌ ${YT.errorText(e)}`; }
-		finally { Object.assign(SETTINGS, { ytUrl: prev.ytUrl, ytToken: prev.ytToken }); }
-	});
 }
 
 /* ---------------- caption tracks ---------------- */
@@ -6501,7 +6289,6 @@ CAP.trackIdx = 0;
 CAP.speakers = [];
 CAP.audio16k = null;
 CAP.dub = null;
-CAP.yt = null;
 function curTrack() { return CAP.tracks[CAP.trackIdx] || null; }
 function addTrack(lang, cues, label) {
 	const existing = CAP.tracks.findIndex((x) => x.lang === lang);
@@ -6775,54 +6562,14 @@ function applyI18n2() {
 	refreshDubPanel();
 	if (typeof txEditor !== "undefined" && txEditor) { const it = activeItem(); if (it) refreshTxSpeakers(it); }
 	if (typeof capEditor !== "undefined" && capEditor && CAP.tracks.length) { renderTracks(); refreshCapSpeakers(); }
-	updateYtSubsButton();
 }
-function updateYtSubsButton() {
-	const b = $("cap-ytsubs");
-	const caps = CAP.yt?.info?.captions || {};
-	const langs = Object.keys(caps);
-	if (!langs.length) { b.hidden = true; return; }
-	const pref = CAP.yt.info.language && caps[CAP.yt.info.language] ? CAP.yt.info.language : langs[0];
-	b.dataset.lang = pref;
-	b.textContent = t("ytUseCaptions", { lang: langLabel(pref) });
-	b.hidden = false;
-}
-
 /* ---------------- wiring ---------------- */
 function wire2() {
-	$("settings-btn").addEventListener("click", () => openSettings(false));
+	$("settings-btn").addEventListener("click", () => openSettings());
 	$("dlg-x").addEventListener("click", () => Dialog.close());
 	$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) Dialog.close(); });
 	document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dlg").hidden) Dialog.close(); });
 	document.querySelectorAll("[data-stop]").forEach((el) => ["click", "keydown"].forEach((ev) => el.addEventListener(ev, (e) => e.stopPropagation())));
-
-	// YouTube → Scribe (audio only) and → Video tab (video)
-	const ytGo = async (inputId, kind) => {
-		const inp = $(inputId);
-		const got = await fetchFromYouTube(inp.value, kind);
-		if (!got) return;
-		inp.value = "";
-		if (kind === "audio") addFiles([got.file]);
-		else await loadCaptionVideo(got.file, { yt: got });
-	};
-	$("yt-scribe-go").addEventListener("click", () => ytGo("yt-scribe", "audio"));
-	$("yt-cap-go").addEventListener("click", () => ytGo("yt-cap", "video"));
-	for (const [id, kind] of [["yt-scribe", "audio"], ["yt-cap", "video"]]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ytGo(id, kind); } });
-	$("cap-ytsubs").addEventListener("click", async () => {
-		try {
-			Overlay.show(t("ytFetching"), "");
-			const { vtt } = await YT.subs(CAP.yt.link, $("cap-ytsubs").dataset.lang);
-			const segs = parseSubtitles(vtt).map((s) => ({ ...s, text: s.text.replace(/\s+/g, " ").trim() }));
-			const dedup = segs.filter((s, i) => s.text && (i === 0 || s.text !== segs[i - 1].text));
-			if (!dedup.length) throw new Error("no_captions");
-			CAP.segments = dedup;
-			CAP.tracks = [];
-			CAP.language = $("cap-ytsubs").dataset.lang;
-			addTrack(CAP.language, dedup.map((s) => retimeWords({ ...s })));
-			toast(t("imported"), "ok");
-		} catch (e) { toast(YT.errorText(e), "err"); }
-		finally { Overlay.hide(); }
-	});
 
 	// Scribe: speakers + translate
 	$("tx-speakers").addEventListener("click", () => {
@@ -7564,7 +7311,7 @@ function gmReview({ result, segs, quran, onApply }) {
 
 /* ---------------- start dialog ---------------- */
 function gmStartDialog({ hasAudio, lang, count, onGo }) {
-	if (!GM.key) { openSettings(false, "gemini"); toast(t("gmErrNoKey")); return; }
+	if (!GM.key) { openSettings("gemini"); toast(t("gmErrNoKey")); return; }
 	Dialog.open({
 		title: t("gmTitle"),
 		body: `<p class="hint">${escHtml(t("gmIntro"))}</p>
