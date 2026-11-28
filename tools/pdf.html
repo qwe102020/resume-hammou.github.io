@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark"><head>
+<meta charset="utf-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0.0px !important;
+  --safe-bottom: 0.0px !important;
+  --safe-left: 0.0px !important;
+  --safe-right: 0.0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E293B">
+<title>HMstudio PDF</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<script>(function(){try{var m=localStorage.getItem("hmp_dark");if(m==="0")document.documentElement.classList.remove("dark");}catch(e){}})();</script>
+<style nonce="6C4TaI0AS8BbJHWf6v2LfQ==">
+/* ================================================================
+ * HMstudio PDF — styles. Same design-token approach as HMstudio and
+ * HMstudio Voice (light/dark via :root vs html.dark), RTL-aware.
+ * ================================================================ */
+:root {
+	--bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9; --surface-3: #E2E8F0;
+	--text: #0F172A; --text-2: #334155; --text-3: #64748B; --text-4: #94A3B8;
+	--border: #E2E8F0; --accent: #2563EB; --accent-strong: #1D4ED8; --accent-soft: #DBEAFE;
+	--danger: #DC2626; --danger-soft: #FEE2E2; --warn: #D97706; --warn-soft: #FEF3C7; --ok: #16A34A;
+	--radius: 14px;
+}
+html.dark {
+	--bg: #0B1220; --surface: #121B2E; --surface-2: #19243A; --surface-3: #223047;
+	--text: #F1F5F9; --text-2: #CBD5E1; --text-3: #94A3B8; --text-4: #64748B;
+	--border: #223047; --accent: #3B82F6; --accent-strong: #60A5FA; --accent-soft: #1E3A66;
+	--danger: #F87171; --danger-soft: #3F1D22; --warn: #FBBF24; --warn-soft: #3F2F10; --ok: #4ADE80;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif; }
+[dir="rtl"] body { font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif; }
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
+.brand-ic { font-size: 20px; }
+.grow { flex: 1; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--text-3); font-size: 12px; font-weight: 600; }
+.badge.ok { background: var(--accent-soft); color: var(--accent-strong); }
+.icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn:hover { background: var(--surface-2); }
+.btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 650; font-size: 14px; cursor: pointer; }
+.btn:hover { background: var(--surface-2); }
+.btn.sm { padding: 6px 12px; font-size: 13px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.linkbtn { background: none; border: none; color: var(--accent-strong); font-size: 13px; cursor: pointer; padding: 0; }
+.home { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 28px 20px 60px; }
+.home-intro { text-align: center; margin-bottom: 22px; }
+.cat-title { font-size: 14px; font-weight: 750; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; margin: 26px 0 10px; }
+#tool-grid { display: flex; flex-direction: column; }
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: start; }
+.tile:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tile.soon { opacity: .6; cursor: default; }
+.tile.soon:hover { border-color: var(--border); box-shadow: none; }
+.tile-ic { font-size: 26px; }
+.tile-name { font-weight: 700; font-size: 14.5px; }
+.tile-soon-badge { font-size: 10.5px; color: var(--warn); font-weight: 700; }
+.work { flex: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 22px 20px 60px; }
+.work-head { align-items: center; gap: 12px; margin-bottom: 4px; }
+.card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.card-pad { padding: 18px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 10px; }
+.row.between { justify-content: space-between; align-items: center; }
+.hint { color: var(--text-3); font-size: 13px; margin: 0; line-height: 1.5; }
+.note { padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: 12.5px; line-height: 1.5; }
+.note.err { background: var(--danger-soft); color: var(--danger); }
+.drop { border: 2px dashed var(--border); border-radius: var(--radius); padding: 34px 16px; text-align: center; cursor: pointer; color: var(--text-3); }
+.drop:hover, .drop.drag { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+.file-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
+.file-row .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list { display: flex; flex-direction: column; gap: 6px; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
+.field .hint2 { font-weight: 450; color: var(--text-3); }
+.input, select, textarea { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit; }
+textarea { resize: vertical; min-height: 110px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; max-height: 420px; overflow: auto; padding: 4px; }
+.page-cell { position: relative; border: 2px solid var(--border); border-radius: 10px; overflow: hidden; cursor: grab; background: var(--surface-2); }
+.page-cell.del { opacity: .35; }
+.page-cell img { width: 100%; display: block; transition: transform .15s; }
+.page-cell .pn { position: absolute; bottom: 4px; inset-inline-start: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
+.page-cell .ctl { position: absolute; top: 4px; inset-inline-end: 4px; display: flex; gap: 3px; }
+.page-cell .ctl button { width: 22px; height: 22px; border-radius: 6px; border: none; background: rgba(15,23,42,.65); color: #fff; font-size: 12px; cursor: pointer; }
+.result { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.diff-page { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.diff-page b { font-size: 13px; }
+.diff-text del { color: var(--danger); background: var(--danger-soft); text-decoration: line-through; border-radius: 3px; }
+.diff-text ins { color: var(--accent-strong); background: var(--accent-soft); text-decoration: none; border-radius: 3px; font-weight: 650; }
+.prog { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.prog > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.overlay { position: fixed; inset: 0; background: rgba(2,6,23,.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.overlay[hidden] { display: none; }
+.dialog { background: var(--surface); border-radius: 16px; padding: 20px; width: min(420px, 94vw); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.dialog.wide { width: min(560px, 94vw); max-height: 86vh; overflow: auto; }
+.toast-host { position: fixed; bottom: 18px; inset-inline: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 60; pointer-events: none; }
+.toast { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.toast.ok { border-color: var(--ok); color: var(--ok); }
+.toast.err { border-color: var(--danger); color: var(--danger); }
+.sbanner { margin: 0 20px; margin-top: 10px; }
+.foot { text-align: center; padding: 16px; font-size: 12px; color: var(--text-4); display: flex; flex-direction: column; gap: 4px; }
+canvas.sigpad { border: 1px solid var(--border); border-radius: 10px; background: #fff; touch-action: none; width: 100%; height: 160px; }
+@media (max-width: 640px) { .two, .four { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<div class="app">
+	<header class="topbar">
+		<div class="brand"><span class="brand-ic">📄</span><span data-i18n="brand">HMstudio PDF</span></div>
+		<a href="https://hammou.net/" class="icon-btn" id="homeLink" aria-label="Back to hammou.net home page" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">🏠</a>
+		<div class="grow"></div>
+		<span id="net-badge" class="badge"></span>
+		<span class="badge ok" data-i18n="privateBadge">🔒 On-device</span>
+		<button type="button" class="icon-btn" id="dark-toggle" aria-label="Dark mode">🌙</button>
+		<button type="button" class="btn sm" id="install-btn" hidden="" data-i18n="install">⬇ Install</button>
+		<button type="button" class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+	</header>
+	<div class="note sbanner" id="storage-banner" hidden=""><span id="storage-banner-text"></span></div>
+	<main id="view-home" class="home">
+		<p class="hint home-intro" data-i18n="homeIntro">Every tool runs on this device. Nothing is uploaded.</p>
+		<div id="tool-grid"></div>
+	</main>
+	<main id="view-work" class="work" hidden="">
+		<div class="row work-head">
+			<button type="button" class="btn sm" id="back-btn" data-i18n="back">← Back</button>
+			<h2 class="h2" id="work-title"></h2>
+		</div>
+		<p class="hint" id="work-desc"></p>
+		<p class="note" id="work-warn" hidden=""></p>
+		<div class="card card-pad stack" id="work-body"></div>
+	</main>
+	<footer class="foot">
+		<span data-i18n="footerTag">HMstudio PDF · files never leave this device</span>
+		<button type="button" class="linkbtn" id="diag-link" data-i18n="footerDiag">🩺 Check this device</button>
+	</footer>
+</div>
+<div class="overlay" id="dl-overlay" hidden="">
+	<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+		<h3 id="dl-title"></h3>
+		<p class="hint" id="dl-sub"></p>
+		<div class="prog"><i id="dl-bar"></i></div>
+		<div class="row between"><span class="mono muted" id="dl-num"></span><button type="button" class="btn sm" id="dl-cancel" hidden="" data-i18n="cancel">Cancel</button></div>
+	</div>
+</div>
+<div class="overlay" id="dlg" hidden="">
+	<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+		<div class="row between"><h3 id="dlg-title"></h3><button type="button" class="icon-btn" id="dlg-x" aria-label="Close">✕</button></div>
+		<div id="dlg-body" class="stack" style="margin-top: 10px;"></div>
+		<div class="row" id="dlg-actions" style="justify-content: flex-end; margin-top: 16px;"></div>
+	</div>
+</div>
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<script type="text/hm-engine" id="hm-engine-src">
+/* ================================================================
+ * HMstudio PDF — core logic (pure functions, no DOM, no network).
+ * Shared by every tool: page selection, naming, layout math, table/paragraph
+ * reconstruction from PDF.js text fragments, and diffing.
+ * ================================================================ */
+
+/** "1-3,5,8-" style page ranges → 0-indexed page numbers, de-duplicated, in the order given. */
+function parsePageRanges(input, total) {
+	const s = String(input || "").trim();
+	if (!s) return Array.from({ length: total }, (_, i) => i);
+	const out = [];
+	const seen = new Set();
+	const add = (n) => { const i = n - 1; if (i >= 0 && i < total && !seen.has(i)) { seen.add(i); out.push(i); } };
+	for (let part of s.split(",")) {
+		part = part.trim();
+		if (!part) continue;
+		const m = part.match(/^(\d+)?\s*-\s*(\d+)?$/);
+		if (m) {
+			let a = m[1] ? +m[1] : 1;
+			let b = m[2] ? +m[2] : total;
+			if (a > b) [a, b] = [b, a];
+			for (let n = a; n <= b; n++) add(n);
+		} else if (/^\d+$/.test(part)) add(+part);
+	}
+	return out;
+}
+/** 0-indexed page numbers → a compact "1-3,5" string for display. */
+function formatPageRanges(indices) {
+	const nums = [...new Set(indices)].map((i) => i + 1).sort((a, b) => a - b);
+	const parts = [];
+	let i = 0;
+	while (i < nums.length) {
+		let j = i;
+		while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+		parts.push(i === j ? `${nums[i]}` : `${nums[i]}-${nums[j]}`);
+		i = j + 1;
+	}
+	return parts.join(",");
+}
+/** Keep a safe, non-empty filename with a given extension; strips path separators and control chars. */
+function sanitizeFileName(name, ext) {
+	let base = String(name || "document").replace(/\.[^./\\]+$/, "");
+	base = base.replace(/[/\\:*?"<>|\u0000-\u001f]/g, "_").trim().replace(/\s+/g, " ");
+	if (!base) base = "document";
+	if (base.length > 120) base = base.slice(0, 120);
+	return `${base}.${ext}`;
+}
+/** Rotation step (0/90/180/270) + direction → new normalized step. */
+function rotateStep(current, deltaDeg) {
+	return ((((current + deltaDeg) % 360) + 360) % 360);
+}
+/** Compression level name → target settings. "mb" is an approximate size-reduction expectation, not a guarantee. */
+const COMPRESS_PRESETS = {
+	low: { label: "lowCompress", maxEdgePx: 2200, jpegQuality: 0.82, shrink: "~10-20%" },
+	recommended: { label: "recommendedCompress", maxEdgePx: 1600, jpegQuality: 0.72, shrink: "~40-60%" },
+	extreme: { label: "extremeCompress", maxEdgePx: 1000, jpegQuality: 0.55, shrink: "~70-85%" }
+};
+function compressionPreset(level) { return COMPRESS_PRESETS[level] || COMPRESS_PRESETS.recommended; }
+/**
+ * Whether a page is worth re-rasterizing for compression. Pages with real extractable text are
+ * already compact (vector text is tiny compared to a rendered photo of the same page) — rasterizing
+ * them almost always makes the file BIGGER, not smaller, which is the exact bug this guards against.
+ * Only pages with little or no text — typically a scanned image — benefit from recompressing.
+ */
+function pageNeedsRasterForCompress(textLength, itemCount) {
+	return textLength < 20 && itemCount < 5;
+}
+/** Never hand back a "compressed" file that is bigger than what the user started with. */
+function pickSmallerResult(originalBytes, attemptedBytes) {
+	return attemptedBytes.length < originalBytes.length ? { bytes: attemptedBytes, improved: true } : { bytes: originalBytes, improved: false };
+}
+/**
+ * Where a watermark goes on one page, in PDF points (origin bottom-left).
+ * opts: { text, sizePt, opacity, rotationDeg, position: "center"|"tile"|corner names }
+ */
+function watermarkLayout(opts, pageW, pageH) {
+	const pos = opts.position || "center";
+	const margin = Math.min(pageW, pageH) * 0.06;
+	const anchors = {
+		center: [pageW / 2, pageH / 2],
+		"top-left": [margin, pageH - margin],
+		"top-right": [pageW - margin, pageH - margin],
+		"bottom-left": [margin, margin],
+		"bottom-right": [pageW - margin, margin]
+	};
+	if (pos === "tile") {
+		const step = Math.max(80, opts.sizePt * 3.2);
+		const points = [];
+		for (let y = step / 2; y < pageH + step; y += step) for (let x = step / 2; x < pageW + step; x += step) points.push([x, y]);
+		return { mode: "tile", points, rotationDeg: opts.rotationDeg ?? 45 };
+	}
+	const [x, y] = anchors[pos] || anchors.center;
+	return { mode: "single", x, y, rotationDeg: pos === "center" ? (opts.rotationDeg ?? 45) : 0 };
+}
+/**
+ * drawText draws a string starting at its own baseline-left corner, then rotates it around THAT
+ * point — so passing a page's center straight in as (x,y) draws the text starting at the center
+ * and growing to the right, visibly off-center. This returns the (x,y) to pass instead so a text
+ * box of width w / height h ends up actually centered on (cx,cy) once rotated by rotationDeg.
+ */
+function centeredTextOrigin(cx, cy, w, h, rotationDeg) {
+	const rad = (rotationDeg || 0) * Math.PI / 180;
+	const offX = w / 2, offY = h / 2;
+	return { x: cx - (offX * Math.cos(rad) - offY * Math.sin(rad)), y: cy - (offX * Math.sin(rad) + offY * Math.cos(rad)) };
+}
+/** Keep a right-anchored corner label from overflowing past the page edge. */
+function anchorAdjustX(x, textWidth, position) { return String(position || "").includes("right") ? x - textWidth : x; }
+/** Page-number text position for one page. align: left/center/right; vpos: top/bottom. */
+function pageNumberLayout(opts, pageW, pageH, pageIndex, total) {
+	const margin = Math.max(18, Math.min(pageW, pageH) * 0.04);
+	const y = opts.vpos === "top" ? pageH - margin : margin;
+	const x = opts.align === "left" ? margin : opts.align === "right" ? pageW - margin : pageW / 2;
+	const text = String(opts.format || "{n}").replace("{n}", pageIndex + 1).replace("{total}", total);
+	return { x, y, text, align: opts.align || "center" };
+}
+/** Rough strength label for a password the user is about to protect a PDF with (feedback only, not a gate). */
+function passwordStrength(pw) {
+	const s = String(pw || "");
+	if (!s) return { score: 0, label: "pwEmpty" };
+	let score = 0;
+	if (s.length >= 8) score++;
+	if (s.length >= 12) score++;
+	if (/[a-z]/.test(s) && /[A-Z]/.test(s)) score++;
+	if (/\d/.test(s)) score++;
+	if (/[^A-Za-z0-9]/.test(s)) score++;
+	const labels = ["pwVeryWeak", "pwWeak", "pwOk", "pwGood", "pwStrong", "pwStrong"];
+	return { score, label: labels[Math.min(score, labels.length - 1)] };
+}
+/* ---------------- text-position reconstruction (shared by PDF→Word, PDF→Excel, OCR layout) ---------------- */
+/**
+ * Group PDF.js text fragments (each {str, x, y, w, h}, PDF space = y-up) into reading-order lines.
+ * Returns [{ y, items: [{str,x,y,w,h}], rtl }]. `tol` = vertical tolerance as a fraction of fragment height.
+ */
+function groupIntoLines(fragments, tol = 0.4) {
+	const items = fragments.filter((f) => String(f.str || "").length);
+	if (!items.length) return [];
+	const sorted = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+	const lines = [];
+	for (const it of sorted) {
+		let line = lines.find((l) => Math.abs(l.y - it.y) <= Math.max(it.h, l.h) * tol);
+		if (!line) { line = { y: it.y, h: it.h, items: [] }; lines.push(line); }
+		else line.h = Math.max(line.h, it.h);
+		line.items.push(it);
+	}
+	for (const l of lines) {
+		const rtlCount = l.items.reduce((n, it) => n + (isRtlText(it.str) ? it.str.length : 0), 0);
+		l.rtl = rtlCount > l.items.reduce((n, it) => n + it.str.length, 0) / 2;
+		l.items.sort((a, b) => l.rtl ? b.x - a.x : a.x - b.x);
+	}
+	lines.sort((a, b) => b.y - a.y);
+	return lines;
+}
+function isRtlText(s) { return /[\u0590-\u08FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(String(s || "")); }
+/** Lines → paragraphs: a line is a new paragraph if the vertical gap to the previous one is clearly larger than normal line spacing. */
+function groupIntoParagraphs(lines, gapFactor = 1.6) {
+	if (!lines.length) return [];
+	const gaps = [];
+	for (let i = 1; i < lines.length; i++) gaps.push(lines[i - 1].y - lines[i].y);
+	// the smallest gap is the most reliable estimate of normal single-line spacing: paragraph
+	// breaks are rarer and larger, but with only a couple of lines a median can be skewed by one of them
+	const typical = gaps.length ? Math.min(...gaps) : lines[0].h * 1.2;
+	const paras = [[lines[0]]];
+	for (let i = 1; i < lines.length; i++) {
+		const gap = lines[i - 1].y - lines[i].y;
+		if (gap > typical * gapFactor) paras.push([lines[i]]);
+		else paras[paras.length - 1].push(lines[i]);
+	}
+	return paras.map((ls) => ({ text: ls.map(lineText).join(" ").replace(/\s+/g, " ").trim(), rtl: ls[0].rtl }));
+}
+function lineText(line) { return line.items.map((it) => it.str).join(line.rtl ? "" : " ").replace(/\s{2,}/g, " "); }
+function median(arr) { const a = [...arr].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+/**
+ * Cluster lines into a table grid by snapping fragment x-positions to shared column bands.
+ * Only called where the caller believes a table is present (e.g. user-cropped a region, or many
+ * short lines with consistent x starts). Returns { cols: [x...], rows: [[cellText,...]] } or null
+ * if the lines don't look tabular enough to trust.
+ */
+function reconstructTable(lines, opts = {}) {
+	const minRows = opts.minRows ?? 2, snapPx = opts.snapPx ?? 6;
+	if (lines.length < minRows) return null;
+	const xs = [];
+	for (const l of lines) for (const it of l.items) xs.push(Math.round(it.x));
+	xs.sort((a, b) => a - b);
+	const cols = [];
+	for (const x of xs) { if (!cols.length || x - cols[cols.length - 1] > snapPx) cols.push(x); }
+	if (cols.length < 2) return null;
+	const colOf = (x) => { let best = 0, bd = Infinity; cols.forEach((c, i) => { const d = Math.abs(x - c); if (d < bd) { bd = d; best = i; } }); return best; };
+	const rows = lines.map((l) => {
+		const row = new Array(cols.length).fill("");
+		for (const it of l.items) { const c = colOf(it.x); row[c] = (row[c] ? row[c] + " " : "") + it.str; }
+		return row.map((s) => s.trim());
+	});
+	const filledRatio = rows.reduce((n, r) => n + r.filter(Boolean).length, 0) / (rows.length * cols.length);
+	if (filledRatio < (opts.minFill ?? 0.3)) return null;
+	return { cols, rows };
+}
+/* ---------------- diff (Compare PDFs) ---------------- */
+/** Word-level diff: [{t:"same"|"del"|"ins", w}]. */
+function wordDiff(a, b) {
+	const A = String(a).split(/(\s+)/).filter(Boolean), B = String(b).split(/(\s+)/).filter(Boolean);
+	const n = A.length, m = B.length;
+	const L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+	for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+	const out = [];
+	let i = 0, j = 0;
+	while (i < n && j < m) {
+		if (A[i] === B[j]) { out.push({ t: "same", w: A[i] }); i++; j++; }
+		else if (L[i + 1][j] >= L[i][j + 1]) out.push({ t: "del", w: A[i++] });
+		else out.push({ t: "ins", w: B[j++] });
+	}
+	while (i < n) out.push({ t: "del", w: A[i++] });
+	while (j < m) out.push({ t: "ins", w: B[j++] });
+	return out;
+}
+/** Per-page summary for a two-document compare: counts + a similarity ratio 0..1. */
+function comparePages(pagesA, pagesB) {
+	const n = Math.max(pagesA.length, pagesB.length);
+	const out = [];
+	for (let i = 0; i < n; i++) {
+		const a = pagesA[i] ?? "", b = pagesB[i] ?? "";
+		const diff = wordDiff(a, b);
+		const changed = diff.filter((d) => d.t !== "same").length;
+		const total = diff.length || 1;
+		out.push({ page: i + 1, diff, added: diff.filter((d) => d.t === "ins").length, removed: diff.filter((d) => d.t === "del").length, similarity: +(1 - changed / total).toFixed(3), onlyIn: !pagesA[i] ? "b" : !pagesB[i] ? "a" : null });
+	}
+	return out;
+}
+/* ---------------- misc ---------------- */
+const EXT_MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", txt: "text/plain", zip: "application/zip" };
+function mimeForExt(ext) { return EXT_MIME[String(ext || "").toLowerCase()] || "application/octet-stream"; }
+function extFromName(name) { const m = /\.([a-z0-9]+)$/i.exec(name || ""); return m ? m[1].toLowerCase() : ""; }
+function fmtBytes(b) { if (!(b > 0)) return "0 B"; const u = ["B", "KB", "MB", "GB"]; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return `${b.toFixed(i ? 1 : 0)} ${u[i]}`; }
+/** A4/Letter/original size in points for "create PDF" and page-size-changing tools. */
+const PAGE_SIZES = { a4: [595.28, 841.89], letter: [612, 792], a3: [841.89, 1190.55], a5: [419.53, 595.28] };
+function pageSizePt(name, landscape) { const s = PAGE_SIZES[name] || PAGE_SIZES.a4; return landscape ? [s[1], s[0]] : s; }
+
+/* ================================================================
+ * HMstudio PDF — engine (runs in a module Web Worker; same source is
+ * imported on the main thread if workers are unavailable).
+ * Wraps real client-side libraries — nothing here is simulated:
+ *   @cantoo/pdf-lib  — build/edit/encrypt PDFs (maintained pdf-lib fork with encryption)
+ *   pdfjs-dist       — parse/render PDFs (text + page images)
+ *   jszip            — bundle multi-file results
+ *   docx / xlsx (SheetJS) / pptxgenjs / mammoth — Office formats
+ * OCR is handled by Gemini (the user's own API key) from the app layer, not here — this engine only
+ * renders pages to images for it via pdf-to-images.
+ * ================================================================ */
+const PDFLIB_URL = "https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/+esm";
+// IMPORTANT: load pdf.js's own browser build directly — NOT the "/+esm" jsDelivr auto-conversion.
+// That conversion bundles a fake, self-contained `process` object directly inside the file (so the
+// code can run without Node present at all), and that fake object is built to answer "yes, I am
+// process" to pdf.js's own Node-environment check — making the check true in EVERY browser,
+// unconditionally, with nothing to detect or clear from the page. pdf.js's real browser build has
+// no such shim: a bare `process` there is simply undefined, exactly as it should be.
+const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
+const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+const JSZIP_URL = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
+const DOCX_URL = "https://cdn.jsdelivr.net/npm/docx@9.1.1/+esm";
+const XLSX_URL = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm";
+const PPTXGEN_URL = "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/+esm";
+const MAMMOTH_URL = "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/+esm";
+let PDFLib = null, pdfjs = null, JSZip = null;
+async function loadPdfLib() { return PDFLib ||= await import(PDFLIB_URL); }
+async function loadPdfjs() {
+	if (pdfjs) return pdfjs;
+	pdfjs = await import(PDFJS_URL);
+	pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+	return pdfjs;
+}
+async function loadZip() { return (JSZip ||= (await import(JSZIP_URL)).default); }
+/** Load a File/Blob into a pdf-lib document. */
+async function loadDoc(bytes) { const L = await loadPdfLib(); return L.PDFDocument.load(bytes, { ignoreEncryption: true }); }
+async function loadPdfjsDoc(bytes) { const P = await loadPdfjs(); return P.getDocument({ data: bytes.slice(0) }).promise; }
+
+async function pdfPageInfo(msg) {
+	const Pjs = await loadPdfjs();
+	const pdfDoc = await Pjs.getDocument({ data: msg.bytes.slice(0) }).promise;
+	const sizes = [];
+	for (let i = 1; i <= pdfDoc.numPages; i++) {
+		const page = await pdfDoc.getPage(i);
+		const vp = page.getViewport({ scale: 1 });
+		sizes.push([vp.width, vp.height]);
+	}
+	return { sizes };
+}
+
+/* ---------------- organize: merge / split / delete / reorder / rotate ---------------- */
+async function pdfMerge(msg) {
+	const L = await loadPdfLib();
+	const out = await L.PDFDocument.create();
+	for (const f of msg.files) {
+		const src = await loadDoc(f.bytes);
+		const idx = f.pages ?? src.getPageIndices();
+		const pages = await out.copyPages(src, idx);
+		pages.forEach((p) => out.addPage(p));
+	}
+	return { bytes: await out.save(), __transfer: [] };
+}
+async function pdfSplit(msg) {
+	// groups: array of arrays of 0-indexed page numbers → one output PDF per group
+	const L = await loadPdfLib();
+	const src = await loadDoc(msg.bytes);
+	const outputs = [];
+	for (const group of msg.groups) {
+		const out = await L.PDFDocument.create();
+		const pages = await out.copyPages(src, group);
+		pages.forEach((p) => out.addPage(p));
+		outputs.push(await out.save());
+	}
+	return { outputs };
+}
+async function pdfReorganize(msg) {
+	// order: final 0-indexed page sequence (may omit pages to delete, repeat to duplicate); rotations: {pageIndex: deg} applied after reorder
+	const L = await loadPdfLib();
+	const src = await loadDoc(msg.bytes);
+	const out = await L.PDFDocument.create();
+	const pages = await out.copyPages(src, msg.order);
+	pages.forEach((p, i) => { out.addPage(p); const deg = msg.rotations?.[msg.order[i]]; if (deg) p.setRotation(L.degrees((p.getRotation().angle + deg) % 360)); });
+	return { bytes: await out.save() };
+}
+
+/* ---------------- compress ---------------- */
+async function pdfCompress(msg, post) {
+	const L = await loadPdfLib();
+	const Pjs = await loadPdfjs();
+	const preset = msg.preset; // { maxEdgePx, jpegQuality }
+	const srcDoc = await loadDoc(msg.bytes); // for a lossless copy of pages that are already text, not an image
+	const pdfDoc = await Pjs.getDocument({ data: msg.bytes.slice(0) }).promise;
+	const n = pdfDoc.numPages;
+	// Rasterizing a page and re-encoding it as JPEG only shrinks pages that are already an image (a
+	// scan). A page that is mostly real text is already compact — turning it into a full-page photo
+	// makes the file BIGGER, not smaller. So: text pages are copied through unchanged (lossless, same
+	// size); only image-heavy pages get rasterized+recompressed.
+	const out = await L.PDFDocument.create();
+	let rasterized = 0;
+	for (let i = 0; i < n; i++) {
+		const page = await pdfDoc.getPage(i + 1);
+		const content = await page.getTextContent();
+		const textLen = content.items.reduce((a, it) => a + (it.str || "").length, 0);
+		if (!pageNeedsRasterForCompress(textLen, content.items.length)) {
+			const [copied] = await out.copyPages(srcDoc, [i]);
+			out.addPage(copied);
+		} else {
+			const vp = page.getViewport({ scale: 1 });
+			const scale = Math.min(1, preset.maxEdgePx / Math.max(vp.width, vp.height));
+			const canvas = new OffscreenCanvas(Math.round(vp.width * scale), Math.round(vp.height * scale));
+			const ctx = canvas.getContext("2d");
+			await page.render({ canvasContext: ctx, viewport: page.getViewport({ scale }) }).promise;
+			const blob = await canvas.convertToBlob({ type: "image/jpeg", quality: preset.jpegQuality });
+			const jpgBytes = new Uint8Array(await blob.arrayBuffer());
+			const img = await out.embedJpg(jpgBytes);
+			const p = out.addPage([vp.width, vp.height]);
+			p.drawImage(img, { x: 0, y: 0, width: vp.width, height: vp.height });
+			rasterized++;
+		}
+		post({ rid: msg.rid, type: "progress", label: "compress", pct: (i + 1) / n * 100 });
+	}
+	const attempted = await out.save();
+	// Safety net: never hand back a "compressed" file bigger than what the user started with.
+	const picked = pickSmallerResult(msg.bytes, attempted);
+	return { bytes: picked.bytes, improved: picked.improved, rasterizedPages: rasterized, totalPages: n };
+}
+
+/* ---------------- PDF ↔ image ---------------- */
+async function pdfToImages(msg, post) {
+	const Pjs = await loadPdfjs();
+	const pdfDoc = await Pjs.getDocument({ data: msg.bytes.slice(0) }).promise;
+	const n = pdfDoc.numPages;
+	const images = [];
+	for (let i = 0; i < n; i++) {
+		const page = await pdfDoc.getPage(i + 1);
+		const vp = page.getViewport({ scale: (msg.dpi || 150) / 72 });
+		const canvas = new OffscreenCanvas(Math.round(vp.width), Math.round(vp.height));
+		await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+		const blob = await canvas.convertToBlob({ type: msg.format === "png" ? "image/png" : "image/jpeg", quality: 0.9 });
+		images.push(new Uint8Array(await blob.arrayBuffer()));
+		post({ rid: msg.rid, type: "progress", label: "pdf2img", pct: (i + 1) / n * 100 });
+	}
+	return { images };
+}
+async function imagesToPdf(msg) {
+	const L = await loadPdfLib();
+	const out = await L.PDFDocument.create();
+	for (const img of msg.images) {
+		const embedded = img.isPng ? await out.embedPng(img.bytes) : await out.embedJpg(img.bytes);
+		const page = out.addPage([embedded.width, embedded.height]);
+		page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+	}
+	return { bytes: await out.save() };
+}
+
+/* ---------------- protect / annotate ---------------- */
+async function pdfProtect(msg) {
+	const L = await loadPdfLib();
+	const doc = await loadDoc(msg.bytes);
+	doc.encrypt({ userPassword: msg.password, ownerPassword: msg.ownerPassword || msg.password, permissions: msg.permissions || {} });
+	return { bytes: await doc.save() };
+}
+async function pdfWatermark(msg) {
+	const L = await loadPdfLib();
+	const doc = await loadDoc(msg.bytes);
+	const size = msg.sizePt || 48;
+	const font = await doc.embedFont(L.StandardFonts.HelveticaBold);
+	const color = hexToRgb(msg.color || "#FF0000");
+	const textW = font.widthOfTextAtSize(msg.text, size);
+	const textH = (font.heightAtSize ? font.heightAtSize(size) : size * 1.15);
+	for (const page of doc.getPages()) {
+		const { width, height } = page.getSize();
+		const layout = watermarkLayout({ sizePt: size, position: msg.position, rotationDeg: msg.rotationDeg }, width, height);
+		// "centered" draws start at the text's own middle so the rotated text box lands on the target
+		// point instead of visibly starting there and growing off to one side; corner labels just get
+		// pulled back onto the page so they don't run past the right-hand edge.
+		const draw = (x, y, rot, centered) => {
+			const origin = centered ? centeredTextOrigin(x, y, textW, textH, rot) : { x: anchorAdjustX(x, textW, msg.position), y };
+			page.drawText(msg.text, { x: origin.x, y: origin.y, size, font, color: L.rgb(color.r, color.g, color.b), opacity: msg.opacity ?? 0.3, rotate: L.degrees(rot || 0) });
+		};
+		if (layout.mode === "tile") for (const [x, y] of layout.points) draw(x, y, layout.rotationDeg, true);
+		else draw(layout.x, layout.y, layout.rotationDeg, !msg.position || msg.position === "center");
+	}
+	return { bytes: await doc.save() };
+}
+async function pdfPageNumbers(msg) {
+	const L = await loadPdfLib();
+	const doc = await loadDoc(msg.bytes);
+	const font = await doc.embedFont(L.StandardFonts.Helvetica);
+	const pages = doc.getPages();
+	pages.forEach((page, i) => {
+		const { width, height } = page.getSize();
+		const { x, y, text, align } = pageNumberLayout(msg.opts, width, height, i, pages.length);
+		const w = font.widthOfTextAtSize(text, msg.opts.sizePt || 11);
+		const dx = align === "right" ? -w : align === "center" ? -w / 2 : 0;
+		page.drawText(text, { x: x + dx, y, size: msg.opts.sizePt || 11, font, color: L.rgb(0, 0, 0) });
+	});
+	return { bytes: await doc.save() };
+}
+async function pdfCrop(msg) {
+	const L = await loadPdfLib();
+	const doc = await loadDoc(msg.bytes);
+	for (const page of (msg.pages ? msg.pages.map((i) => doc.getPage(i)) : doc.getPages())) {
+		const { width, height } = page.getSize();
+		const b = msg.box; // {left,right,top,bottom} fractions 0..1
+		page.setCropBox(width * b.left, height * b.bottom, width * (1 - b.left - b.right), height * (1 - b.top - b.bottom));
+	}
+	return { bytes: await doc.save() };
+}
+async function pdfSign(msg) {
+	const L = await loadPdfLib();
+	const doc = await loadDoc(msg.bytes);
+	const page = doc.getPage(msg.pageIndex);
+	const img = msg.sig.isPng ? await doc.embedPng(msg.sig.bytes) : await doc.embedJpg(msg.sig.bytes);
+	page.drawImage(img, { x: msg.x, y: msg.y, width: msg.w, height: msg.h });
+	return { bytes: await doc.save() };
+}
+
+/* ---------------- create PDF from text/HTML ---------------- */
+// Standard14 PDF fonts (Helvetica etc.) only cover Latin-1 — they cannot encode Arabic at all and
+// drawing Arabic text with one would fail outright. For RTL text we embed a real Unicode font
+// instead (fetched once, from a public, versioned font package) so the characters actually render.
+const FONTKIT_URL = "https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/+esm";
+const ARABIC_FONT_URL = "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth,wght%5D.ttf";
+let unicodeFontBytes = null;
+async function loadUnicodeFontBytes() {
+	if (unicodeFontBytes) return unicodeFontBytes;
+	const r = await fetch(ARABIC_FONT_URL);
+	if (!r.ok) throw new Error(`font fetch ${r.status}`);
+	return unicodeFontBytes = new Uint8Array(await r.arrayBuffer());
+}
+async function pdfFromText(msg) {
+	const L = await loadPdfLib();
+	const doc = await L.PDFDocument.create();
+	const rtl = !!msg.rtl;
+	let font, fontOk = true;
+	if (rtl) {
+		try {
+			const fontkit = (await import(FONTKIT_URL)).default || (await import(FONTKIT_URL));
+			if (doc.registerFontkit) doc.registerFontkit(fontkit);
+			font = await doc.embedFont(await loadUnicodeFontBytes(), { subset: true });
+		} catch (e) {
+			console.warn("[HMstudio PDF] couldn't load an Arabic-capable font, falling back to Helvetica — Arabic text will not display correctly:", e);
+			font = await doc.embedFont(L.StandardFonts.Helvetica);
+			fontOk = false;
+		}
+	} else {
+		font = await doc.embedFont(L.StandardFonts.Helvetica);
+	}
+	const [pw, ph] = msg.pageSize;
+	const margin = 56, size = msg.sizePt || 12, lineH = size * 1.4;
+	let page = doc.addPage([pw, ph]), y = ph - margin;
+	const maxW = pw - margin * 2;
+	for (const paragraph of String(msg.text || "").split(/\n+/)) {
+		const words = paragraph.split(/\s+/).filter(Boolean);
+		let line = "";
+		const flush = (text) => {
+			if (y < margin) { page = doc.addPage([pw, ph]); y = ph - margin; }
+			const w = font.widthOfTextAtSize(text, size);
+			// Arabic reads right-to-left: hug the right margin and let the line grow leftward,
+			// instead of starting at the left margin like a Latin paragraph.
+			const x = rtl ? Math.max(margin, pw - margin - w) : margin;
+			page.drawText(text, { x, y, size, font });
+			y -= lineH;
+		};
+		for (const w of words) {
+			const trial = line ? `${line} ${w}` : w;
+			if (font.widthOfTextAtSize(trial, size) > maxW && line) { flush(line); line = w; } else line = trial;
+		}
+		if (line) flush(line);
+		y -= lineH * 0.3;
+	}
+	return { bytes: await doc.save(), fontOk };
+}
+
+/* ---------------- text extraction (compare, office conversion) ---------------- */
+async function pdfExtractText(msg) {
+	const Pjs = await loadPdfjs();
+	const pdfDoc = await Pjs.getDocument({ data: msg.bytes.slice(0) }).promise;
+	const pages = [];
+	for (let i = 1; i <= pdfDoc.numPages; i++) {
+		const page = await pdfDoc.getPage(i);
+		const content = await page.getTextContent();
+		const frags = content.items.map((it) => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: Math.hypot(it.transform[2], it.transform[3]) || 10 }));
+		pages.push(frags);
+	}
+	return { pages };
+}
+async function pdfCompareDocs(msg) {
+	const a = (await pdfExtractText({ bytes: msg.bytesA })).pages.map((f) => groupIntoParagraphs(groupIntoLines(f)).map((p) => p.text).join("\n"));
+	const b = (await pdfExtractText({ bytes: msg.bytesB })).pages.map((f) => groupIntoParagraphs(groupIntoLines(f)).map((p) => p.text).join("\n"));
+	return { result: comparePages(a, b) };
+}
+
+/* ---------------- OCR ---------------- */
+/* ---------------- Office conversions ---------------- */
+async function pdfToWord(msg) {
+	const { Document, Packer, Paragraph, TextRun, AlignmentType } = await import(DOCX_URL);
+	const { pages } = await pdfExtractText({ bytes: msg.bytes });
+	const sections = [{ children: [] }];
+	for (const frags of pages) {
+		const lines = groupIntoLines(frags);
+		const paras = groupIntoParagraphs(lines);
+		for (const p of paras) sections[0].children.push(new Paragraph({ children: [new TextRun(p.text)], alignment: p.rtl ? AlignmentType.RIGHT : AlignmentType.LEFT, bidirectional: p.rtl }));
+		sections[0].children.push(new Paragraph({ children: [] }));
+	}
+	const doc = new Document({ sections });
+	return { bytes: new Uint8Array(await Packer.toBuffer(doc)) };
+}
+async function pdfToExcel(msg) {
+	const XLSX = await import(XLSX_URL);
+	const { pages } = await pdfExtractText({ bytes: msg.bytes });
+	const wb = XLSX.utils.book_new();
+	let any = false;
+	pages.forEach((frags, i) => {
+		const lines = groupIntoLines(frags);
+		const table = reconstructTable(lines, { minFill: 0.15 });
+		const rows = table ? table.rows : groupIntoParagraphs(lines).map((p) => [p.text]);
+		if (table) any = true;
+		const ws = XLSX.utils.aoa_to_sheet(rows);
+		XLSX.utils.book_append_sheet(wb, ws, `Page ${i + 1}`.slice(0, 31));
+	});
+	return { bytes: XLSX.write(wb, { type: "array", bookType: "xlsx" }), hadTable: any };
+}
+async function pdfToPowerPoint(msg, post) {
+	const Pptx = (await import(PPTXGEN_URL)).default;
+	const Pjs = await loadPdfjs();
+	const pdfDoc = await Pjs.getDocument({ data: msg.bytes.slice(0) }).promise;
+	const pptx = new Pptx();
+	for (let i = 1; i <= pdfDoc.numPages; i++) {
+		const page = await pdfDoc.getPage(i);
+		const vp = page.getViewport({ scale: 2 });
+		const canvas = new OffscreenCanvas(Math.round(vp.width), Math.round(vp.height));
+		await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+		const blob = await canvas.convertToBlob({ type: "image/png" });
+		const dataUrl = await blobToDataUrl(blob);
+		const slide = pptx.addSlide();
+		slide.addImage({ data: dataUrl, x: 0, y: 0, w: "100%", h: "100%" });
+		post({ rid: msg.rid, type: "progress", label: "pdf2pptx", pct: i / pdfDoc.numPages * 100 });
+	}
+	return { bytes: await pptx.write("arraybuffer") };
+}
+async function wordToPdf(msg) {
+	// Real text + basic formatting via mammoth (docx → HTML), then laid out as a real PDF with pdf-lib.
+	// This is not a pixel clone of Word's page layout — fonts, exact spacing and complex tables will differ.
+	const mammoth = await import(MAMMOTH_URL);
+	const { value: html } = await mammoth.convertToHtml({ arrayBuffer: msg.bytes.buffer });
+	const text = html.replace(/<\/p>|<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
+	// The caller never actually knows the document's direction — read it from the extracted text
+	// itself (the same check used elsewhere in the app), instead of trusting an rtl flag nobody sends.
+	const rtl = isRtlText(text);
+	return pdfFromText({ text, pageSize: msg.pageSize, rtl, sizePt: 12 });
+}
+function blobToDataUrl(blob) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); }); }
+function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return { r: (n >> 16 & 255) / 255, g: (n >> 8 & 255) / 255, b: (n & 255) / 255 }; }
+
+/* ---------------- dispatcher (same shape as HMstudio Voice's engine) ---------------- */
+const HANDLERS = {
+	ping: async () => ({ pong: true, offscreen: typeof OffscreenCanvas !== "undefined" }),
+	"pdf-page-info": pdfPageInfo, "pdf-merge": pdfMerge, "pdf-split": pdfSplit, "pdf-reorganize": pdfReorganize,
+	"pdf-compress": pdfCompress, "pdf-to-images": pdfToImages, "images-to-pdf": imagesToPdf,
+	"pdf-protect": pdfProtect, "pdf-watermark": pdfWatermark, "pdf-page-numbers": pdfPageNumbers, "pdf-crop": pdfCrop, "pdf-sign": pdfSign,
+	"pdf-from-text": pdfFromText, "pdf-extract-text": pdfExtractText, "pdf-compare": pdfCompareDocs,
+	"pdf-to-word": pdfToWord, "pdf-to-excel": pdfToExcel, "pdf-to-pptx": pdfToPowerPoint, "word-to-pdf": wordToPdf
+};
+const queue = [];
+let busy = false;
+async function pump(post) {
+	if (busy) return;
+	busy = true;
+	while (queue.length) {
+		const msg = queue.shift();
+		try {
+			const fn = HANDLERS[msg.cmd];
+			if (!fn) throw new Error(`Unknown command ${msg.cmd}`);
+			const res = await fn(msg, post);
+			const transfer = res?.__transfer || [];
+			if (res) delete res.__transfer;
+			post({ rid: msg.rid, type: "done", ...res }, transfer);
+		} catch (err) {
+			post({ rid: msg.rid, type: "error", message: String(err?.message || err) });
+		}
+	}
+	busy = false;
+}
+function handle(msg, post) { queue.push(msg); pump(post); }
+const IS_WORKER = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+if (IS_WORKER) self.onmessage = (e) => handle(e.data, (m, tr) => self.postMessage(m, tr || []));
+else globalThis.__hmPdfEngineHandle = handle;
+
+</script>
+<script type="module">
+/* ================================================================
+ * HMstudio PDF — core logic (pure functions, no DOM, no network).
+ * Shared by every tool: page selection, naming, layout math, table/paragraph
+ * reconstruction from PDF.js text fragments, and diffing.
+ * ================================================================ */
+
+/** "1-3,5,8-" style page ranges → 0-indexed page numbers, de-duplicated, in the order given. */
+function parsePageRanges(input, total) {
+	const s = String(input || "").trim();
+	if (!s) return Array.from({ length: total }, (_, i) => i);
+	const out = [];
+	const seen = new Set();
+	const add = (n) => { const i = n - 1; if (i >= 0 && i < total && !seen.has(i)) { seen.add(i); out.push(i); } };
+	for (let part of s.split(",")) {
+		part = part.trim();
+		if (!part) continue;
+		const m = part.match(/^(\d+)?\s*-\s*(\d+)?$/);
+		if (m) {
+			let a = m[1] ? +m[1] : 1;
+			let b = m[2] ? +m[2] : total;
+			if (a > b) [a, b] = [b, a];
+			for (let n = a; n <= b; n++) add(n);
+		} else if (/^\d+$/.test(part)) add(+part);
+	}
+	return out;
+}
+/** 0-indexed page numbers → a compact "1-3,5" string for display. */
+function formatPageRanges(indices) {
+	const nums = [...new Set(indices)].map((i) => i + 1).sort((a, b) => a - b);
+	const parts = [];
+	let i = 0;
+	while (i < nums.length) {
+		let j = i;
+		while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+		parts.push(i === j ? `${nums[i]}` : `${nums[i]}-${nums[j]}`);
+		i = j + 1;
+	}
+	return parts.join(",");
+}
+/** Keep a safe, non-empty filename with a given extension; strips path separators and control chars. */
+function sanitizeFileName(name, ext) {
+	let base = String(name || "document").replace(/\.[^./\\]+$/, "");
+	base = base.replace(/[/\\:*?"<>|\u0000-\u001f]/g, "_").trim().replace(/\s+/g, " ");
+	if (!base) base = "document";
+	if (base.length > 120) base = base.slice(0, 120);
+	return `${base}.${ext}`;
+}
+/** Rotation step (0/90/180/270) + direction → new normalized step. */
+function rotateStep(current, deltaDeg) {
+	return ((((current + deltaDeg) % 360) + 360) % 360);
+}
+/** Compression level name → target settings. "mb" is an approximate size-reduction expectation, not a guarantee. */
+const COMPRESS_PRESETS = {
+	low: { label: "lowCompress", maxEdgePx: 2200, jpegQuality: 0.82, shrink: "~10-20%" },
+	recommended: { label: "recommendedCompress", maxEdgePx: 1600, jpegQuality: 0.72, shrink: "~40-60%" },
+	extreme: { label: "extremeCompress", maxEdgePx: 1000, jpegQuality: 0.55, shrink: "~70-85%" }
+};
+function compressionPreset(level) { return COMPRESS_PRESETS[level] || COMPRESS_PRESETS.recommended; }
+/**
+ * Whether a page is worth re-rasterizing for compression. Pages with real extractable text are
+ * already compact (vector text is tiny compared to a rendered photo of the same page) — rasterizing
+ * them almost always makes the file BIGGER, not smaller, which is the exact bug this guards against.
+ * Only pages with little or no text — typically a scanned image — benefit from recompressing.
+ */
+function pageNeedsRasterForCompress(textLength, itemCount) {
+	return textLength < 20 && itemCount < 5;
+}
+/** Never hand back a "compressed" file that is bigger than what the user started with. */
+function pickSmallerResult(originalBytes, attemptedBytes) {
+	return attemptedBytes.length < originalBytes.length ? { bytes: attemptedBytes, improved: true } : { bytes: originalBytes, improved: false };
+}
+/**
+ * Where a watermark goes on one page, in PDF points (origin bottom-left).
+ * opts: { text, sizePt, opacity, rotationDeg, position: "center"|"tile"|corner names }
+ */
+function watermarkLayout(opts, pageW, pageH) {
+	const pos = opts.position || "center";
+	const margin = Math.min(pageW, pageH) * 0.06;
+	const anchors = {
+		center: [pageW / 2, pageH / 2],
+		"top-left": [margin, pageH - margin],
+		"top-right": [pageW - margin, pageH - margin],
+		"bottom-left": [margin, margin],
+		"bottom-right": [pageW - margin, margin]
+	};
+	if (pos === "tile") {
+		const step = Math.max(80, opts.sizePt * 3.2);
+		const points = [];
+		for (let y = step / 2; y < pageH + step; y += step) for (let x = step / 2; x < pageW + step; x += step) points.push([x, y]);
+		return { mode: "tile", points, rotationDeg: opts.rotationDeg ?? 45 };
+	}
+	const [x, y] = anchors[pos] || anchors.center;
+	return { mode: "single", x, y, rotationDeg: pos === "center" ? (opts.rotationDeg ?? 45) : 0 };
+}
+/**
+ * drawText draws a string starting at its own baseline-left corner, then rotates it around THAT
+ * point — so passing a page's center straight in as (x,y) draws the text starting at the center
+ * and growing to the right, visibly off-center. This returns the (x,y) to pass instead so a text
+ * box of width w / height h ends up actually centered on (cx,cy) once rotated by rotationDeg.
+ */
+function centeredTextOrigin(cx, cy, w, h, rotationDeg) {
+	const rad = (rotationDeg || 0) * Math.PI / 180;
+	const offX = w / 2, offY = h / 2;
+	return { x: cx - (offX * Math.cos(rad) - offY * Math.sin(rad)), y: cy - (offX * Math.sin(rad) + offY * Math.cos(rad)) };
+}
+/** Keep a right-anchored corner label from overflowing past the page edge. */
+function anchorAdjustX(x, textWidth, position) { return String(position || "").includes("right") ? x - textWidth : x; }
+/** Page-number text position for one page. align: left/center/right; vpos: top/bottom. */
+function pageNumberLayout(opts, pageW, pageH, pageIndex, total) {
+	const margin = Math.max(18, Math.min(pageW, pageH) * 0.04);
+	const y = opts.vpos === "top" ? pageH - margin : margin;
+	const x = opts.align === "left" ? margin : opts.align === "right" ? pageW - margin : pageW / 2;
+	const text = String(opts.format || "{n}").replace("{n}", pageIndex + 1).replace("{total}", total);
+	return { x, y, text, align: opts.align || "center" };
+}
+/** Rough strength label for a password the user is about to protect a PDF with (feedback only, not a gate). */
+function passwordStrength(pw) {
+	const s = String(pw || "");
+	if (!s) return { score: 0, label: "pwEmpty" };
+	let score = 0;
+	if (s.length >= 8) score++;
+	if (s.length >= 12) score++;
+	if (/[a-z]/.test(s) && /[A-Z]/.test(s)) score++;
+	if (/\d/.test(s)) score++;
+	if (/[^A-Za-z0-9]/.test(s)) score++;
+	const labels = ["pwVeryWeak", "pwWeak", "pwOk", "pwGood", "pwStrong", "pwStrong"];
+	return { score, label: labels[Math.min(score, labels.length - 1)] };
+}
+/* ---------------- text-position reconstruction (shared by PDF→Word, PDF→Excel, OCR layout) ---------------- */
+/**
+ * Group PDF.js text fragments (each {str, x, y, w, h}, PDF space = y-up) into reading-order lines.
+ * Returns [{ y, items: [{str,x,y,w,h}], rtl }]. `tol` = vertical tolerance as a fraction of fragment height.
+ */
+function groupIntoLines(fragments, tol = 0.4) {
+	const items = fragments.filter((f) => String(f.str || "").length);
+	if (!items.length) return [];
+	const sorted = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+	const lines = [];
+	for (const it of sorted) {
+		let line = lines.find((l) => Math.abs(l.y - it.y) <= Math.max(it.h, l.h) * tol);
+		if (!line) { line = { y: it.y, h: it.h, items: [] }; lines.push(line); }
+		else line.h = Math.max(line.h, it.h);
+		line.items.push(it);
+	}
+	for (const l of lines) {
+		const rtlCount = l.items.reduce((n, it) => n + (isRtlText(it.str) ? it.str.length : 0), 0);
+		l.rtl = rtlCount > l.items.reduce((n, it) => n + it.str.length, 0) / 2;
+		l.items.sort((a, b) => l.rtl ? b.x - a.x : a.x - b.x);
+	}
+	lines.sort((a, b) => b.y - a.y);
+	return lines;
+}
+function isRtlText(s) { return /[\u0590-\u08FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(String(s || "")); }
+/** Lines → paragraphs: a line is a new paragraph if the vertical gap to the previous one is clearly larger than normal line spacing. */
+function groupIntoParagraphs(lines, gapFactor = 1.6) {
+	if (!lines.length) return [];
+	const gaps = [];
+	for (let i = 1; i < lines.length; i++) gaps.push(lines[i - 1].y - lines[i].y);
+	// the smallest gap is the most reliable estimate of normal single-line spacing: paragraph
+	// breaks are rarer and larger, but with only a couple of lines a median can be skewed by one of them
+	const typical = gaps.length ? Math.min(...gaps) : lines[0].h * 1.2;
+	const paras = [[lines[0]]];
+	for (let i = 1; i < lines.length; i++) {
+		const gap = lines[i - 1].y - lines[i].y;
+		if (gap > typical * gapFactor) paras.push([lines[i]]);
+		else paras[paras.length - 1].push(lines[i]);
+	}
+	return paras.map((ls) => ({ text: ls.map(lineText).join(" ").replace(/\s+/g, " ").trim(), rtl: ls[0].rtl }));
+}
+function lineText(line) { return line.items.map((it) => it.str).join(line.rtl ? "" : " ").replace(/\s{2,}/g, " "); }
+function median(arr) { const a = [...arr].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+/**
+ * Cluster lines into a table grid by snapping fragment x-positions to shared column bands.
+ * Only called where the caller believes a table is present (e.g. user-cropped a region, or many
+ * short lines with consistent x starts). Returns { cols: [x...], rows: [[cellText,...]] } or null
+ * if the lines don't look tabular enough to trust.
+ */
+function reconstructTable(lines, opts = {}) {
+	const minRows = opts.minRows ?? 2, snapPx = opts.snapPx ?? 6;
+	if (lines.length < minRows) return null;
+	const xs = [];
+	for (const l of lines) for (const it of l.items) xs.push(Math.round(it.x));
+	xs.sort((a, b) => a - b);
+	const cols = [];
+	for (const x of xs) { if (!cols.length || x - cols[cols.length - 1] > snapPx) cols.push(x); }
+	if (cols.length < 2) return null;
+	const colOf = (x) => { let best = 0, bd = Infinity; cols.forEach((c, i) => { const d = Math.abs(x - c); if (d < bd) { bd = d; best = i; } }); return best; };
+	const rows = lines.map((l) => {
+		const row = new Array(cols.length).fill("");
+		for (const it of l.items) { const c = colOf(it.x); row[c] = (row[c] ? row[c] + " " : "") + it.str; }
+		return row.map((s) => s.trim());
+	});
+	const filledRatio = rows.reduce((n, r) => n + r.filter(Boolean).length, 0) / (rows.length * cols.length);
+	if (filledRatio < (opts.minFill ?? 0.3)) return null;
+	return { cols, rows };
+}
+/* ---------------- diff (Compare PDFs) ---------------- */
+/** Word-level diff: [{t:"same"|"del"|"ins", w}]. */
+function wordDiff(a, b) {
+	const A = String(a).split(/(\s+)/).filter(Boolean), B = String(b).split(/(\s+)/).filter(Boolean);
+	const n = A.length, m = B.length;
+	const L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+	for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+	const out = [];
+	let i = 0, j = 0;
+	while (i < n && j < m) {
+		if (A[i] === B[j]) { out.push({ t: "same", w: A[i] }); i++; j++; }
+		else if (L[i + 1][j] >= L[i][j + 1]) out.push({ t: "del", w: A[i++] });
+		else out.push({ t: "ins", w: B[j++] });
+	}
+	while (i < n) out.push({ t: "del", w: A[i++] });
+	while (j < m) out.push({ t: "ins", w: B[j++] });
+	return out;
+}
+/** Per-page summary for a two-document compare: counts + a similarity ratio 0..1. */
+function comparePages(pagesA, pagesB) {
+	const n = Math.max(pagesA.length, pagesB.length);
+	const out = [];
+	for (let i = 0; i < n; i++) {
+		const a = pagesA[i] ?? "", b = pagesB[i] ?? "";
+		const diff = wordDiff(a, b);
+		const changed = diff.filter((d) => d.t !== "same").length;
+		const total = diff.length || 1;
+		out.push({ page: i + 1, diff, added: diff.filter((d) => d.t === "ins").length, removed: diff.filter((d) => d.t === "del").length, similarity: +(1 - changed / total).toFixed(3), onlyIn: !pagesA[i] ? "b" : !pagesB[i] ? "a" : null });
+	}
+	return out;
+}
+/* ---------------- misc ---------------- */
+const EXT_MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", txt: "text/plain", zip: "application/zip" };
+function mimeForExt(ext) { return EXT_MIME[String(ext || "").toLowerCase()] || "application/octet-stream"; }
+function extFromName(name) { const m = /\.([a-z0-9]+)$/i.exec(name || ""); return m ? m[1].toLowerCase() : ""; }
+function fmtBytes(b) { if (!(b > 0)) return "0 B"; const u = ["B", "KB", "MB", "GB"]; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return `${b.toFixed(i ? 1 : 0)} ${u[i]}`; }
+/** A4/Letter/original size in points for "create PDF" and page-size-changing tools. */
+const PAGE_SIZES = { a4: [595.28, 841.89], letter: [612, 792], a3: [841.89, 1190.55], a5: [419.53, 595.28] };
+function pageSizePt(name, landscape) { const s = PAGE_SIZES[name] || PAGE_SIZES.a4; return landscape ? [s[1], s[0]] : s; }
+/* ================================================================
+ * HMstudio PDF — tool catalog (pure data, no DOM).
+ * Each tool declares its accepted files, its options (rendered generically
+ * by the UI), and which engine command it calls. "status: soon" tools are
+ * shown in the grid but explain why they are not available yet instead of
+ * pretending to work.
+ * ================================================================ */
+const TOOL_CATEGORIES = ["organize", "compress", "protect", "convertImg", "convertOffice", "compareOcr", "create"];
+const TOOLS = [
+	{ id: "merge", cat: "organize", icon: "merge", accept: "pdf", multi: true, cmd: "pdf-merge" },
+	{ id: "split", cat: "organize", icon: "split", accept: "pdf", multi: false, cmd: "pdf-split", options: [{ k: "ranges", type: "text", placeholder: "1-3,4-6" }, { k: "everyPage", type: "checkbox" }] },
+	{ id: "organize", cat: "organize", icon: "grid", accept: "pdf", multi: false, cmd: "pdf-reorganize", pageTool: true },
+	{ id: "rotate", cat: "organize", icon: "rotate", accept: "pdf", multi: false, cmd: "pdf-reorganize", pageTool: true },
+	{ id: "compress", cat: "compress", icon: "compress", accept: "pdf", multi: false, cmd: "pdf-compress", options: [{ k: "preset", type: "select", choices: ["recommended", "low", "extreme"], default: "recommended" }], warn: "warnCompress" },
+	{ id: "pdfToImg", cat: "convertImg", icon: "image", accept: "pdf", multi: false, cmd: "pdf-to-images", options: [{ k: "format", type: "select", choices: ["jpg", "png"], default: "jpg" }, { k: "dpi", type: "select", choices: ["100", "150", "300"], default: "150" }] },
+	{ id: "imgToPdf", cat: "convertImg", icon: "pdf", accept: "image", multi: true, cmd: "images-to-pdf" },
+	{ id: "protect", cat: "protect", icon: "lock", accept: "pdf", multi: false, cmd: "pdf-protect", options: [{ k: "password", type: "password", required: true }, { k: "allowPrint", type: "checkbox", default: true }, { k: "allowCopy", type: "checkbox", default: true }] },
+	{ id: "watermark", cat: "protect", icon: "watermark", accept: "pdf", multi: false, cmd: "pdf-watermark", options: [{ k: "text", type: "text", required: true, default: "" }, { k: "position", type: "select", choices: ["center", "tile", "top-left", "top-right", "bottom-left", "bottom-right"], default: "center" }, { k: "color", type: "color", default: "#FF0000" }, { k: "opacity", type: "range", min: .05, max: .8, step: .05, default: .3 }, { k: "sizePt", type: "range", min: 12, max: 96, step: 2, default: 48 }] },
+	{ id: "pageNumbers", cat: "protect", icon: "hash", accept: "pdf", multi: false, cmd: "pdf-page-numbers", options: [{ k: "format", type: "text", default: "{n} / {total}" }, { k: "align", type: "select", choices: ["left", "center", "right"], default: "center" }, { k: "vpos", type: "select", choices: ["bottom", "top"], default: "bottom" }] },
+	{ id: "crop", cat: "protect", icon: "crop", accept: "pdf", multi: false, cmd: "pdf-crop", options: [{ k: "left", type: "range", min: 0, max: .4, step: .01, default: 0 }, { k: "right", type: "range", min: 0, max: .4, step: .01, default: 0 }, { k: "top", type: "range", min: 0, max: .4, step: .01, default: 0 }, { k: "bottom", type: "range", min: 0, max: .4, step: .01, default: 0 }] },
+	{ id: "sign", cat: "protect", icon: "sign", accept: "pdf", multi: false, cmd: "pdf-sign", signTool: true },
+	{ id: "createPdf", cat: "create", icon: "newdoc", accept: null, multi: false, cmd: "pdf-from-text", options: [{ k: "text", type: "textarea", required: true }, { k: "pageSize", type: "select", choices: ["a4", "letter", "a5"], default: "a4" }] },
+	{ id: "compare", cat: "compareOcr", icon: "compare", accept: "pdf", multi: false, secondFile: true, cmd: "pdf-compare" },
+	{ id: "ocr", cat: "compareOcr", icon: "ocr", accept: "pdf", multi: false, cmd: "pdf-to-images", warn: "warnOcr" },
+	{ id: "pdfToWord", cat: "convertOffice", icon: "word", accept: "pdf", multi: false, cmd: "pdf-to-word", warn: "warnPdf2Word" },
+	{ id: "pdfToExcel", cat: "convertOffice", icon: "excel", accept: "pdf", multi: false, cmd: "pdf-to-excel", warn: "warnPdf2Excel" },
+	{ id: "pdfToPptx", cat: "convertOffice", icon: "ppt", accept: "pdf", multi: false, cmd: "pdf-to-pptx", warn: "warnPdf2Pptx" },
+	{ id: "wordToPdf", cat: "convertOffice", icon: "word", accept: ".docx", multi: false, cmd: "word-to-pdf", options: [{ k: "pageSize", type: "select", choices: ["a4", "letter"], default: "a4" }], warn: "warnWord2Pdf" },
+	{ id: "pptxToPdf", cat: "convertOffice", icon: "ppt", status: "soon", soonKey: "soonPptxToPdf" },
+	{ id: "excelToPdf", cat: "convertOffice", icon: "excel", status: "soon", soonKey: "soonExcelToPdf" }
+];
+function toolById(id) { return TOOLS.find((t) => t.id === id) || null; }
+function toolsByCategory(cat) { return TOOLS.filter((t) => t.cat === cat); }
+function optionDefaults(tool) {
+	const out = {};
+	for (const o of tool.options || []) out[o.k] = o.default ?? (o.type === "checkbox" ? false : "");
+	return out;
+}
+/* ================================================================
+ * HMstudio PDF — i18n (ar/en/fr/pt). Same pattern as HMstudio Voice: t(key, vars),
+ * data-i18n for static markup, applyI18n() re-renders dynamic parts.
+ * ================================================================ */
+const I18N = { en: {}, ar: {}, fr: {}, pt: {} };
+Object.assign(I18N.en, {
+	format_jpg: "JPG", format_png: "PNG", dpi_100: "100 (smaller file)", dpi_150: "150 (good default)", dpi_300: "300 (print quality)",
+	pageSize_a4: "A4", pageSize_letter: "Letter", pageSize_a5: "A5",
+	lang_en: "English", lang_ar: "Arabic", lang_fr: "French", lang_pt: "Portuguese", lang_es: "Spanish", lang_de: "German", lang_it: "Italian",
+	brand: "HMstudio PDF", homeIntro: "Every tool runs on this device. Nothing is uploaded.", privateBadge: "🔒 On-device", install: "⬇ Install", back: "← Back",
+	footerTag: "HMstudio PDF · files never leave this device", footerDiag: "🩺 Check this device", cancel: "Cancel", settings: "Settings", save: "Save", saved: "Settings saved",
+	darkMode: "Dark mode", language: "Language", autoLang: "Auto (device language)",
+	catOrganize: "Organize", catCompress: "Compress", catProtect: "Protect & edit", catConvertImg: "Convert images", catConvertOffice: "Convert to/from Office", catCompareOcr: "Compare & OCR", catCreate: "Create a PDF",
+	name_merge: "Merge PDF", desc_merge: "Combine several PDFs into one, in the order you add them.",
+	name_split: "Split PDF", desc_split: "Pull out page ranges into separate PDFs, or one file per page.",
+	name_organize: "Organize pages", desc_organize: "Reorder, delete and rotate pages with a visual page grid.",
+	name_rotate: "Rotate PDF", desc_rotate: "Rotate every page, or pick which ones.",
+	name_compress: "Compress PDF", desc_compress: "Shrink file size for sharing or emailing.",
+	name_pdfToImg: "PDF to JPG/PNG", desc_pdfToImg: "Export every page as an image.",
+	name_imgToPdf: "JPG/PNG to PDF", desc_imgToPdf: "Combine images into one PDF, one per page.",
+	name_protect: "Protect PDF", desc_protect: "Add a password so only people who have it can open the file.",
+	name_watermark: "Watermark", desc_watermark: "Stamp text across every page.",
+	name_pageNumbers: "Page numbers", desc_pageNumbers: "Add page numbers to every page.",
+	name_crop: "Crop PDF", desc_crop: "Trim margins from every page.",
+	name_sign: "Sign PDF", desc_sign: "Draw a signature and place it on a page.",
+	name_createPdf: "Create PDF from text", desc_createPdf: "Turn plain text into a formatted PDF.",
+	name_compare: "Compare PDFs", desc_compare: "See what changed between two versions of a document.",
+	name_ocr: "OCR scanned PDF", desc_ocr: "Make a scanned PDF's text copyable and searchable.",
+	name_pdfToWord: "PDF to Word", desc_pdfToWord: "Get the text out as an editable .docx.",
+	name_pdfToExcel: "PDF to Excel", desc_pdfToExcel: "Pull tables out into an .xlsx spreadsheet.",
+	name_pdfToPptx: "PDF to PowerPoint", desc_pdfToPptx: "Each page becomes an editable slide (as an image).",
+	name_wordToPdf: "Word to PDF", desc_wordToPdf: "Convert a .docx to PDF (text and basic formatting).",
+	name_pptxToPdf: "PowerPoint to PDF", name_excelToPdf: "Excel to PDF",
+	warnCompress: "Pages that are mostly text are left exactly as they are — only pages that are already an image (like a scan) get shrunk. If a file is already compact, it's returned unchanged rather than made bigger. Any page that does get recompressed loses selectable, searchable text.",
+	compressNoGain: "This file is already compact — compressing it wouldn't make it smaller, so we left it unchanged ({size}).",
+	createPdfFontFailed: "Couldn't load a font that supports this text (needs an internet connection) — some characters may not display correctly.",
+	warnOcr: "This reads the page with Google's Gemini model, using your own free API key (set it in ⚙ Settings). It needs an internet connection and sends page images to Google. It usually reads clear, printed pages very well; handwriting or poor scans will have more mistakes. The confidence shown is the model's own rough self-estimate, not a measured score — always check the result.",
+	warnPdf2Word: "Rebuilds paragraphs from the PDF's text positions. Works well for plain documents; complex layouts (multi-column, text boxes) won't look identical to the original.",
+	warnPdf2Excel: "Only pulls out tables with clearly aligned columns. Pages without a real table become one text cell per line — check the result before using it.",
+	warnPdf2Pptx: "Each PDF page becomes a picture filling one slide — editable as a slide, but the page content itself is an image, not live text.",
+	warnWord2Pdf: "Converts the text and basic formatting (bold, italic, paragraphs). Complex Word layouts, tables and exact fonts will differ from the original.",
+	soonPptxToPdf: "There is no reliable way to render a real PowerPoint file's visuals inside a browser without a server. Rather than fake it, this tool isn't offered yet.",
+	soonExcelToPdf: "A readable spreadsheet-to-PDF conversion is possible but isn't built yet — it needs careful page-layout handling to be worth using. Coming soon.",
+	chooseFiles: "Choose file(s)", dropFiles: "or drop them here", chooseFile: "Choose file", dropFile: "or drop it here", chooseImage: "Choose image(s)", chooseSecond: "Second file",
+	process: "Run", processing: "Working…", download: "Download", downloadAll: "Download all (ZIP)", startOver: "Start over", remove: "Remove",
+	pagesLabel: "{n} page(s)", filesLabel: "{n} file(s)", noFile: "Add a file to continue.", unsupportedFile: "That file type isn't supported here.",
+	opt_ranges: "Page ranges", opt_everyPage: "One PDF per page (ignores ranges above)", opt_preset: "Compression level",
+	preset_low: "Low — best quality", preset_recommended: "Recommended", preset_extreme: "Extreme — smallest file",
+	opt_format: "Format", opt_dpi: "Resolution (DPI)", opt_password: "Password", opt_allowPrint: "Allow printing", opt_allowCopy: "Allow copying text",
+	opt_text: "Watermark text", opt_position: "Position", pos_center: "Center", pos_tile: "Tiled", "pos_top-left": "Top-left", "pos_top-right": "Top-right", "pos_bottom-left": "Bottom-left", "pos_bottom-right": "Bottom-right",
+	opt_color: "Color", opt_opacity: "Opacity", opt_sizePt: "Size", opt_vpos: "Vertical position", vpos_bottom: "Bottom", vpos_top: "Top",
+	align_left: "Left", align_center: "Center", align_right: "Right", opt_align: "Alignment",
+	opt_left: "Left margin", opt_right: "Right margin", opt_top: "Top margin", opt_bottom: "Bottom margin",
+	opt_pageSize: "Page size", opt_lang: "Language",
+	sigClear: "Clear", sigPlace: "Place on page", sigPage: "Page", drawSignature: "Draw your signature below",
+	pageUp: "Move left", pageDown: "Move right", pageDel: "Delete", pageRotL: "Rotate left", pageRotR: "Rotate right", pageRestore: "Restore",
+	compareUpload2: "Upload the second (newer) version to compare.", similarity: "{pct}% similar", pageOnlyA: "Only in the first file", pageOnlyB: "Only in the second file",
+	ocrResult: "Recognised text", ocrConfidence: "estimated confidence {pct}%", copyText: "Copy text",
+	gmSettings: "✨ Gemini (optional)", gmSettingsHint: "Paste a free Google AI Studio key so OCR can read scanned pages with Gemini. Get one at",
+	gmKey: "Google AI Studio API key", gmRemember: "Remember the key on this device", gmModel: "Gemini model", gmModelAuto: "Auto (best available)",
+	gmTest: "Test key", gmDelKey: "Delete key", gmKeyDeleted: "Key deleted from this device.", gmKeyOk: "Key works · {n} models · {model}", gmNoModels: "The key works but no suitable model is available.",
+	gmKeyNote: "The key stays in this browser only and is sent only to Google. Don't use this on a shared computer, and never put the key inside your website files.",
+	gmErrNoKey: "Add your Google AI Studio key in ⚙ Settings to use OCR.", gmErrKey: "Google rejected the key — check it in ⚙ Settings.", gmErrQuota: "Your Gemini quota is used up for now — wait a minute or check your limits in AI Studio.",
+	gmErrForbidden: "This key isn't allowed to use the Gemini API (check its restrictions in Google Cloud).", gmErrModel: "That Gemini model isn't available for your key — choose another in ⚙ Settings.",
+	gmErrRegion: "The Gemini API isn't available in your region.", gmErrTooLarge: "This page was too large for Gemini to read.", gmErrBusy: "Gemini is overloaded right now — try again in a few minutes.",
+	gmErrBad: "Gemini returned an unusable answer — try again or pick another model.", gmErrNetwork: "Couldn't reach Google's servers — check your connection.", gmErrBlocked: "Gemini refused this page ({why}).", gmErrGeneric: "The OCR request failed",
+	ocrRendering: "Preparing the pages…", ocrReadingPage: "Reading page {i} of {n}…", ocrWaitQuota: "Free-tier limit reached — waiting {s} s, then retrying…", ocrWaitBusy: "Gemini is busy — retrying in {s} s…", ocrSkippedNote: "{n} page(s) couldn't be read.",
+	diagTitle: "Device check", diagIntro: "Checks that this device can run PDF tools well, and reports exactly what it finds.", diagRun: "Run check", diagCopy: "Copy report", diagCopied: "Copied",
+	stWarnBlocked: "Your browser is blocking on-device storage (private window, or a setting that clears site data). Nothing you build here will be saved between tools.",
+	toastDone: "Done", toastFailed: "Something went wrong", engMainThread: "This site blocks the app's background engine; heavy conversions may freeze the page while they run."
+});
+Object.assign(I18N.ar, {
+	format_jpg: "JPG", format_png: "PNG", dpi_100: "100 (ملف أصغر)", dpi_150: "150 (مناسب عادةً)", dpi_300: "300 (جودة طباعة)",
+	pageSize_a4: "A4", pageSize_letter: "Letter", pageSize_a5: "A5",
+	lang_en: "الإنجليزية", lang_ar: "العربية", lang_fr: "الفرنسية", lang_pt: "البرتغالية", lang_es: "الإسبانية", lang_de: "الألمانية", lang_it: "الإيطالية",
+	brand: "HMstudio PDF", homeIntro: "كل أداة تعمل على هذا الجهاز. لا شيء يُرفَع إلى أي خادم.", privateBadge: "🔒 على جهازك", install: "⬇ تثبيت", back: "← رجوع",
+	footerTag: "HMstudio PDF · الملفات لا تغادر هذا الجهاز أبداً", footerDiag: "🩺 فحص هذا الجهاز", cancel: "إلغاء", settings: "الإعدادات", save: "حفظ", saved: "تم حفظ الإعدادات",
+	darkMode: "الوضع الليلي", language: "اللغة", autoLang: "تلقائي (لغة الجهاز)",
+	catOrganize: "تنظيم", catCompress: "ضغط", catProtect: "حماية وتحرير", catConvertImg: "تحويل الصور", catConvertOffice: "تحويل مستندات Office", catCompareOcr: "مقارنة واستخراج نص", catCreate: "إنشاء PDF",
+	name_merge: "دمج PDF", desc_merge: "اجمع عدة ملفات PDF في ملف واحد، بالترتيب الذي تضيفها به.",
+	name_split: "تقسيم PDF", desc_split: "استخرج نطاقات صفحات في ملفات منفصلة، أو ملف لكل صفحة.",
+	name_organize: "تنظيم الصفحات", desc_organize: "أعد ترتيب الصفحات وحذفها وتدويرها بواسطة شبكة مرئية.",
+	name_rotate: "تدوير PDF", desc_rotate: "دوّر كل الصفحات، أو اختر صفحات محددة.",
+	name_compress: "ضغط PDF", desc_compress: "صغّر حجم الملف لمشاركته أو إرساله بالبريد.",
+	name_pdfToImg: "PDF إلى JPG/PNG", desc_pdfToImg: "صدّر كل صفحة كصورة.",
+	name_imgToPdf: "JPG/PNG إلى PDF", desc_imgToPdf: "اجمع الصور في ملف PDF واحد، صورة في كل صفحة.",
+	name_protect: "حماية PDF", desc_protect: "أضف كلمة سر بحيث لا يفتح الملف إلا من يملكها.",
+	name_watermark: "علامة مائية", desc_watermark: "اطبع نصاً على كل صفحة.",
+	name_pageNumbers: "ترقيم الصفحات", desc_pageNumbers: "أضف ترقيماً لكل صفحة.",
+	name_crop: "اقتصاص PDF", desc_crop: "قصّ الهوامش من كل صفحة.",
+	name_sign: "توقيع PDF", desc_sign: "ارسم توقيعاً وضعه على صفحة.",
+	name_createPdf: "إنشاء PDF من نص", desc_createPdf: "حوّل نصاً عادياً إلى PDF منسّق.",
+	name_compare: "مقارنة ملفات PDF", desc_compare: "اعرف ما تغيّر بين نسختين من مستند.",
+	name_ocr: "استخراج نص من PDF ممسوح", desc_ocr: "اجعل نص ملف PDF الممسوح قابلاً للنسخ والبحث.",
+	name_pdfToWord: "PDF إلى Word", desc_pdfToWord: "استخرج النص كملف .docx قابل للتحرير.",
+	name_pdfToExcel: "PDF إلى Excel", desc_pdfToExcel: "استخرج الجداول إلى ملف .xlsx.",
+	name_pdfToPptx: "PDF إلى PowerPoint", desc_pdfToPptx: "كل صفحة تصبح شريحة قابلة للتحرير (كصورة).",
+	name_wordToPdf: "Word إلى PDF", desc_wordToPdf: "حوّل ملف .docx إلى PDF (النص والتنسيق الأساسي).",
+	name_pptxToPdf: "PowerPoint إلى PDF", name_excelToPdf: "Excel إلى PDF",
+	warnCompress: "الصفحات التي تحتوي نصاً فعلياً تبقى كما هي دون تغيير — فقط الصفحات التي هي أصلاً صورة (كالمستند الممسوح) يتم تصغيرها. إذا كان الملف مضغوطاً بالفعل، يُعاد دون تغيير بدلاً من تكبيره. أي صفحة يُعاد ضغطها يفقد نصها القابلية للتحديد والبحث.",
+	compressNoGain: "هذا الملف مضغوط بالفعل — ضغطه لن يصغّره، فأبقيناه دون تغيير ({size}).",
+	createPdfFontFailed: "تعذّر تحميل خط يدعم هذا النص (يحتاج اتصالاً بالإنترنت) — قد لا تظهر بعض الحروف بشكل صحيح.",
+	warnOcr: "هذه الأداة تقرأ الصفحة بواسطة نموذج Gemini من Google، باستخدام مفتاحك المجاني الخاص (أضفه من ⚙ الإعدادات). تحتاج اتصالاً بالإنترنت وترسل صور الصفحات إلى Google. تقرأ عادةً الصفحات المطبوعة الواضحة جيداً جداً؛ الكتابة اليدوية أو المسح الرديء ستحتوي أخطاء أكثر. نسبة الثقة المعروضة هي تقدير النموذج الخاص وليست قياساً دقيقاً — راجع النتيجة دائماً.",
+	warnPdf2Word: "يعيد بناء الفقرات من مواقع النص في PDF. يعمل جيداً مع المستندات البسيطة؛ التخطيطات المعقدة (أعمدة متعددة، صناديق نص) لن تبدو مطابقة للأصل.",
+	warnPdf2Excel: "يستخرج فقط الجداول ذات الأعمدة المحاذاة بوضوح. الصفحات بلا جدول حقيقي تصبح خلية نصية واحدة لكل سطر — تحقق من النتيجة قبل استخدامها.",
+	warnPdf2Pptx: "كل صفحة PDF تصبح صورة تملأ شريحة كاملة — قابلة للتحرير كشريحة، لكن محتوى الصفحة نفسه صورة وليس نصاً حياً.",
+	warnWord2Pdf: "يحوّل النص والتنسيق الأساسي (غامق، مائل، فقرات). التخطيطات المعقدة والجداول والخطوط الدقيقة في Word ستختلف عن الأصل.",
+	soonPptxToPdf: "لا توجد طريقة موثوقة لعرض محتوى ملف PowerPoint الحقيقي داخل المتصفح بدون خادم. بدلاً من تقديم نتيجة مزيّفة، هذه الأداة غير متوفرة بعد.",
+	soonExcelToPdf: "تحويل مقروء من جدول بيانات إلى PDF ممكن لكنه لم يُبنَ بعد — يحتاج معالجة دقيقة لتخطيط الصفحة ليكون مفيداً. قريباً.",
+	chooseFiles: "اختر ملف(ات)", dropFiles: "أو اسحبها هنا", chooseFile: "اختر ملفاً", dropFile: "أو اسحبه هنا", chooseImage: "اختر صورة/صوراً", chooseSecond: "الملف الثاني",
+	process: "تشغيل", processing: "جارٍ العمل…", download: "تنزيل", downloadAll: "تنزيل الكل (ZIP)", startOver: "بدء من جديد", remove: "إزالة",
+	pagesLabel: "{n} صفحة", filesLabel: "{n} ملف", noFile: "أضف ملفاً للمتابعة.", unsupportedFile: "نوع هذا الملف غير مدعوم هنا.",
+	opt_ranges: "نطاقات الصفحات", opt_everyPage: "ملف PDF لكل صفحة (يتجاهل النطاقات أعلاه)", opt_preset: "مستوى الضغط",
+	preset_low: "منخفض — أفضل جودة", preset_recommended: "موصى به", preset_extreme: "شديد — أصغر حجم",
+	opt_format: "الصيغة", opt_dpi: "الدقة (DPI)", opt_password: "كلمة السر", opt_allowPrint: "السماح بالطباعة", opt_allowCopy: "السماح بنسخ النص",
+	opt_text: "نص العلامة المائية", opt_position: "الموضع", pos_center: "الوسط", pos_tile: "متكرر", "pos_top-left": "أعلى اليسار", "pos_top-right": "أعلى اليمين", "pos_bottom-left": "أسفل اليسار", "pos_bottom-right": "أسفل اليمين",
+	opt_color: "اللون", opt_opacity: "الشفافية", opt_sizePt: "الحجم", opt_vpos: "الموضع العمودي", vpos_bottom: "أسفل", vpos_top: "أعلى",
+	align_left: "يسار", align_center: "وسط", align_right: "يمين", opt_align: "المحاذاة",
+	opt_left: "الهامش الأيسر", opt_right: "الهامش الأيمن", opt_top: "الهامش العلوي", opt_bottom: "الهامش السفلي",
+	opt_pageSize: "حجم الصفحة", opt_lang: "اللغة",
+	sigClear: "مسح", sigPlace: "وضع على الصفحة", sigPage: "الصفحة", drawSignature: "ارسم توقيعك أدناه",
+	pageUp: "تحريك لليسار", pageDown: "تحريك لليمين", pageDel: "حذف", pageRotL: "تدوير لليسار", pageRotR: "تدوير لليمين", pageRestore: "استرجاع",
+	compareUpload2: "حمّل النسخة الثانية (الأحدث) للمقارنة.", similarity: "تطابق {pct}٪", pageOnlyA: "موجودة في الملف الأول فقط", pageOnlyB: "موجودة في الملف الثاني فقط",
+	ocrResult: "النص المستخرج", ocrConfidence: "الثقة التقديرية {pct}٪", copyText: "نسخ النص",
+	gmSettings: "✨ Gemini (اختياري)", gmSettingsHint: "الصق مفتاحاً مجانياً من Google AI Studio ليتمكن استخراج النص من قراءة الصفحات الممسوحة بواسطة Gemini. احصل عليه من",
+	gmKey: "مفتاح Google AI Studio API", gmRemember: "تذكّر المفتاح على هذا الجهاز", gmModel: "نموذج Gemini", gmModelAuto: "تلقائي (الأفضل المتاح)",
+	gmTest: "اختبار المفتاح", gmDelKey: "حذف المفتاح", gmKeyDeleted: "تم حذف المفتاح من هذا الجهاز.", gmKeyOk: "المفتاح يعمل · {n} نموذج · {model}", gmNoModels: "المفتاح يعمل لكن لا يتوفر نموذج مناسب.",
+	gmKeyNote: "يبقى المفتاح في هذا المتصفح فقط ولا يُرسل إلا إلى Google. لا تستخدمه على جهاز مشترك، ولا تضع المفتاح أبداً داخل ملفات موقعك.",
+	gmErrNoKey: "أضف مفتاح Google AI Studio من ⚙ الإعدادات لاستخدام استخراج النص.", gmErrKey: "رفضت Google المفتاح — تحقق منه في ⚙ الإعدادات.", gmErrQuota: "انتهت حصة Gemini حالياً — انتظر دقيقة أو راجع حدودك في AI Studio.",
+	gmErrForbidden: "هذا المفتاح غير مسموح له باستخدام Gemini API (راجع قيوده في Google Cloud).", gmErrModel: "نموذج Gemini هذا غير متاح لمفتاحك — اختر نموذجاً آخر من ⚙ الإعدادات.",
+	gmErrRegion: "خدمة Gemini API غير متاحة في منطقتك.", gmErrTooLarge: "هذه الصفحة كبيرة جداً على Gemini لقراءتها.", gmErrBusy: "Gemini مزدحم حالياً — حاول بعد بضع دقائق.",
+	gmErrBad: "أعاد Gemini إجابة غير صالحة — حاول مجدداً أو اختر نموذجاً آخر.", gmErrNetwork: "تعذّر الوصول إلى خوادم Google — تحقق من الاتصال.", gmErrBlocked: "رفض Gemini هذه الصفحة ({why}).", gmErrGeneric: "فشل طلب استخراج النص",
+	ocrRendering: "جارٍ تجهيز الصفحات…", ocrReadingPage: "قراءة الصفحة {i} من {n}…", ocrWaitQuota: "تم بلوغ حد الباقة المجانية — الانتظار {s} ثانية ثم إعادة المحاولة…", ocrWaitBusy: "Gemini مشغول — إعادة المحاولة بعد {s} ثانية…", ocrSkippedNote: "تعذّرت قراءة {n} صفحة.",
+	diagTitle: "فحص الجهاز", diagIntro: "يتحقق من أن هذا الجهاز يشغّل أدوات PDF جيداً، ويعرض ما يجده بالضبط.", diagRun: "تشغيل الفحص", diagCopy: "نسخ التقرير", diagCopied: "تم النسخ",
+	stWarnBlocked: "متصفحك يمنع التخزين على الجهاز (نافذة خاصة، أو إعداد يمحو بيانات المواقع). لن يُحفظ أي شيء بين الأدوات.",
+	toastDone: "تم", toastFailed: "حدث خطأ ما", engMainThread: "هذا الموقع يمنع المحرك الخلفي للتطبيق؛ قد تتجمد الصفحة أثناء العمليات الثقيلة."
+});
+Object.assign(I18N.fr, {
+	format_jpg: "JPG", format_png: "PNG", dpi_100: "100 (fichier plus léger)", dpi_150: "150 (bon réglage par défaut)", dpi_300: "300 (qualité impression)",
+	pageSize_a4: "A4", pageSize_letter: "Letter", pageSize_a5: "A5",
+	lang_en: "Anglais", lang_ar: "Arabe", lang_fr: "Français", lang_pt: "Portugais", lang_es: "Espagnol", lang_de: "Allemand", lang_it: "Italien",
+	brand: "HMstudio PDF", homeIntro: "Chaque outil fonctionne sur cet appareil. Rien n’est envoyé en ligne.", privateBadge: "🔒 Sur l’appareil", install: "⬇ Installer", back: "← Retour",
+	footerTag: "HMstudio PDF · les fichiers ne quittent jamais cet appareil", footerDiag: "🩺 Vérifier cet appareil", cancel: "Annuler", settings: "Réglages", save: "Enregistrer", saved: "Réglages enregistrés",
+	darkMode: "Mode sombre", language: "Langue", autoLang: "Auto (langue de l’appareil)",
+	catOrganize: "Organiser", catCompress: "Compresser", catProtect: "Protéger et modifier", catConvertImg: "Convertir des images", catConvertOffice: "Convertir Office", catCompareOcr: "Comparer et OCR", catCreate: "Créer un PDF",
+	name_merge: "Fusionner des PDF", desc_merge: "Combinez plusieurs PDF en un seul, dans l’ordre d’ajout.",
+	name_split: "Diviser un PDF", desc_split: "Extrayez des plages de pages en PDF séparés, ou un fichier par page.",
+	name_organize: "Organiser les pages", desc_organize: "Réordonnez, supprimez et faites pivoter les pages sur une grille visuelle.",
+	name_rotate: "Pivoter un PDF", desc_rotate: "Faites pivoter toutes les pages, ou certaines.",
+	name_compress: "Compresser un PDF", desc_compress: "Réduisez la taille du fichier pour le partager ou l’envoyer.",
+	name_pdfToImg: "PDF vers JPG/PNG", desc_pdfToImg: "Exportez chaque page en image.",
+	name_imgToPdf: "JPG/PNG vers PDF", desc_imgToPdf: "Combinez des images en un PDF, une par page.",
+	name_protect: "Protéger un PDF", desc_protect: "Ajoutez un mot de passe pour limiter l’ouverture du fichier.",
+	name_watermark: "Filigrane", desc_watermark: "Tamponnez un texte sur chaque page.",
+	name_pageNumbers: "Numéros de page", desc_pageNumbers: "Ajoutez un numéro sur chaque page.",
+	name_crop: "Rogner un PDF", desc_crop: "Réduisez les marges de chaque page.",
+	name_sign: "Signer un PDF", desc_sign: "Dessinez une signature et placez-la sur une page.",
+	name_createPdf: "Créer un PDF depuis du texte", desc_createPdf: "Transformez du texte brut en PDF mis en forme.",
+	name_compare: "Comparer des PDF", desc_compare: "Voyez ce qui a changé entre deux versions d’un document.",
+	name_ocr: "OCR d’un PDF scanné", desc_ocr: "Rendez le texte d’un PDF scanné copiable et recherchable.",
+	name_pdfToWord: "PDF vers Word", desc_pdfToWord: "Récupérez le texte dans un .docx modifiable.",
+	name_pdfToExcel: "PDF vers Excel", desc_pdfToExcel: "Extrayez les tableaux dans un .xlsx.",
+	name_pdfToPptx: "PDF vers PowerPoint", desc_pdfToPptx: "Chaque page devient une diapositive modifiable (en image).",
+	name_wordToPdf: "Word vers PDF", desc_wordToPdf: "Convertissez un .docx en PDF (texte et mise en forme de base).",
+	name_pptxToPdf: "PowerPoint vers PDF", name_excelToPdf: "Excel vers PDF",
+	warnCompress: "Les pages qui contiennent surtout du texte restent inchangées — seules les pages qui sont déjà une image (comme un scan) sont réduites. Si un fichier est déjà compact, il est renvoyé inchangé plutôt que rendu plus lourd. Toute page recompressée perd son texte sélectionnable et recherchable.",
+	compressNoGain: "Ce fichier est déjà compact — le compresser ne le rendrait pas plus léger, nous l’avons donc laissé inchangé ({size}).",
+	createPdfFontFailed: "Impossible de charger une police prenant en charge ce texte (nécessite une connexion internet) — certains caractères peuvent ne pas s’afficher correctement.",
+	warnOcr: "Cet outil lit la page avec le modèle Gemini de Google, avec votre propre clé API gratuite (à définir dans ⚙ Réglages). Une connexion internet est nécessaire et les images des pages sont envoyées à Google. La lecture est généralement très bonne sur des pages imprimées nettes ; l’écriture manuscrite ou les scans de mauvaise qualité auront plus d’erreurs. La confiance affichée est une estimation du modèle lui-même, pas une mesure exacte — vérifiez toujours le résultat.",
+	warnPdf2Word: "Reconstruit les paragraphes à partir des positions du texte dans le PDF. Fonctionne bien pour des documents simples ; les mises en page complexes (colonnes multiples, zones de texte) ne seront pas identiques à l’original.",
+	warnPdf2Excel: "N’extrait que les tableaux aux colonnes clairement alignées. Les pages sans vrai tableau deviennent une cellule de texte par ligne — vérifiez le résultat avant de l’utiliser.",
+	warnPdf2Pptx: "Chaque page PDF devient une image remplissant une diapositive — modifiable comme diapositive, mais le contenu de la page est une image, pas du texte vivant.",
+	warnWord2Pdf: "Convertit le texte et la mise en forme de base (gras, italique, paragraphes). Mises en page, tableaux et polices exactes de Word différeront de l’original.",
+	soonPptxToPdf: "Il n’existe pas de moyen fiable d’afficher le rendu réel d’un fichier PowerPoint dans un navigateur sans serveur. Plutôt que de simuler un résultat, cet outil n’est pas encore proposé.",
+	soonExcelToPdf: "Une conversion lisible de feuille de calcul en PDF est possible mais pas encore construite — elle nécessite une mise en page soignée pour être utile. Bientôt disponible.",
+	chooseFiles: "Choisir des fichiers", dropFiles: "ou déposez-les ici", chooseFile: "Choisir un fichier", dropFile: "ou déposez-le ici", chooseImage: "Choisir des images", chooseSecond: "Deuxième fichier",
+	process: "Lancer", processing: "En cours…", download: "Télécharger", downloadAll: "Tout télécharger (ZIP)", startOver: "Recommencer", remove: "Retirer",
+	pagesLabel: "{n} page(s)", filesLabel: "{n} fichier(s)", noFile: "Ajoutez un fichier pour continuer.", unsupportedFile: "Ce type de fichier n’est pas pris en charge ici.",
+	opt_ranges: "Plages de pages", opt_everyPage: "Un PDF par page (ignore les plages ci-dessus)", opt_preset: "Niveau de compression",
+	preset_low: "Faible — meilleure qualité", preset_recommended: "Recommandé", preset_extreme: "Extrême — fichier le plus petit",
+	opt_format: "Format", opt_dpi: "Résolution (DPI)", opt_password: "Mot de passe", opt_allowPrint: "Autoriser l’impression", opt_allowCopy: "Autoriser la copie du texte",
+	opt_text: "Texte du filigrane", opt_position: "Position", pos_center: "Centre", pos_tile: "En mosaïque", "pos_top-left": "Haut gauche", "pos_top-right": "Haut droite", "pos_bottom-left": "Bas gauche", "pos_bottom-right": "Bas droite",
+	opt_color: "Couleur", opt_opacity: "Opacité", opt_sizePt: "Taille", opt_vpos: "Position verticale", vpos_bottom: "Bas", vpos_top: "Haut",
+	align_left: "Gauche", align_center: "Centre", align_right: "Droite", opt_align: "Alignement",
+	opt_left: "Marge gauche", opt_right: "Marge droite", opt_top: "Marge haute", opt_bottom: "Marge basse",
+	opt_pageSize: "Format de page", opt_lang: "Langue",
+	sigClear: "Effacer", sigPlace: "Placer sur la page", sigPage: "Page", drawSignature: "Dessinez votre signature ci-dessous",
+	pageUp: "Déplacer à gauche", pageDown: "Déplacer à droite", pageDel: "Supprimer", pageRotL: "Pivoter à gauche", pageRotR: "Pivoter à droite", pageRestore: "Restaurer",
+	compareUpload2: "Importez la seconde version (plus récente) à comparer.", similarity: "{pct} % similaire", pageOnlyA: "Seulement dans le premier fichier", pageOnlyB: "Seulement dans le second fichier",
+	ocrResult: "Texte reconnu", ocrConfidence: "confiance estimée {pct} %", copyText: "Copier le texte",
+	gmSettings: "✨ Gemini (optionnel)", gmSettingsHint: "Collez une clé Google AI Studio gratuite pour que l’OCR puisse lire les pages scannées avec Gemini. Obtenez-la sur",
+	gmKey: "Clé API Google AI Studio", gmRemember: "Mémoriser la clé sur cet appareil", gmModel: "Modèle Gemini", gmModelAuto: "Auto (le meilleur disponible)",
+	gmTest: "Tester la clé", gmDelKey: "Supprimer la clé", gmKeyDeleted: "Clé supprimée de cet appareil.", gmKeyOk: "La clé fonctionne · {n} modèles · {model}", gmNoModels: "La clé fonctionne mais aucun modèle adapté n’est disponible.",
+	gmKeyNote: "La clé reste dans ce navigateur et n’est envoyée qu’à Google. Ne l’utilisez pas sur un ordinateur partagé et ne la mettez jamais dans les fichiers de votre site.",
+	gmErrNoKey: "Ajoutez votre clé Google AI Studio dans ⚙ Réglages pour utiliser l’OCR.", gmErrKey: "Google a refusé la clé — vérifiez-la dans ⚙ Réglages.", gmErrQuota: "Votre quota Gemini est épuisé pour l’instant — attendez une minute ou vérifiez vos limites dans AI Studio.",
+	gmErrForbidden: "Cette clé n’est pas autorisée à utiliser l’API Gemini (vérifiez ses restrictions dans Google Cloud).", gmErrModel: "Ce modèle Gemini n’est pas disponible pour votre clé — choisissez-en un autre dans ⚙ Réglages.",
+	gmErrRegion: "L’API Gemini n’est pas disponible dans votre région.", gmErrTooLarge: "Cette page était trop grande pour que Gemini la lise.", gmErrBusy: "Gemini est surchargé — réessayez dans quelques minutes.",
+	gmErrBad: "Gemini a renvoyé une réponse inutilisable — réessayez ou choisissez un autre modèle.", gmErrNetwork: "Impossible de joindre les serveurs de Google — vérifiez votre connexion.", gmErrBlocked: "Gemini a refusé cette page ({why}).", gmErrGeneric: "La requête OCR a échoué",
+	ocrRendering: "Préparation des pages…", ocrReadingPage: "Lecture de la page {i} sur {n}…", ocrWaitQuota: "Limite gratuite atteinte — attente de {s} s puis nouvel essai…", ocrWaitBusy: "Gemini est occupé — nouvel essai dans {s} s…", ocrSkippedNote: "{n} page(s) n’ont pas pu être lues.",
+	diagTitle: "Vérification de l’appareil", diagIntro: "Vérifie que cet appareil peut bien exécuter les outils PDF, et indique exactement ce qu’il trouve.", diagRun: "Lancer la vérification", diagCopy: "Copier le rapport", diagCopied: "Copié",
+	stWarnBlocked: "Votre navigateur bloque le stockage sur l’appareil (fenêtre privée, ou réglage qui efface les données des sites). Rien ne sera conservé entre les outils.",
+	toastDone: "Terminé", toastFailed: "Une erreur est survenue", engMainThread: "Ce site bloque le moteur en arrière-plan de l’app ; les conversions lourdes peuvent figer la page pendant leur exécution."
+});
+Object.assign(I18N.pt, {
+	format_jpg: "JPG", format_png: "PNG", dpi_100: "100 (arquivo menor)", dpi_150: "150 (bom padrão)", dpi_300: "300 (qualidade de impressão)",
+	pageSize_a4: "A4", pageSize_letter: "Letter", pageSize_a5: "A5",
+	lang_en: "Inglês", lang_ar: "Árabe", lang_fr: "Francês", lang_pt: "Português", lang_es: "Espanhol", lang_de: "Alemão", lang_it: "Italiano",
+	brand: "HMstudio PDF", homeIntro: "Cada ferramenta funciona neste aparelho. Nada é enviado.", privateBadge: "🔒 No aparelho", install: "⬇ Instalar", back: "← Voltar",
+	footerTag: "HMstudio PDF · os arquivos nunca saem deste aparelho", footerDiag: "🩺 Verificar este aparelho", cancel: "Cancelar", settings: "Configurações", save: "Salvar", saved: "Configurações salvas",
+	darkMode: "Modo escuro", language: "Idioma", autoLang: "Automático (idioma do aparelho)",
+	catOrganize: "Organizar", catCompress: "Compactar", catProtect: "Proteger e editar", catConvertImg: "Converter imagens", catConvertOffice: "Converter Office", catCompareOcr: "Comparar e OCR", catCreate: "Criar PDF",
+	name_merge: "Juntar PDF", desc_merge: "Combine vários PDFs em um só, na ordem em que você os adiciona.",
+	name_split: "Dividir PDF", desc_split: "Extraia intervalos de páginas em PDFs separados, ou um arquivo por página.",
+	name_organize: "Organizar páginas", desc_organize: "Reordene, exclua e gire páginas numa grade visual.",
+	name_rotate: "Girar PDF", desc_rotate: "Gire todas as páginas, ou escolha algumas.",
+	name_compress: "Compactar PDF", desc_compress: "Reduza o tamanho do arquivo para compartilhar ou enviar por e-mail.",
+	name_pdfToImg: "PDF para JPG/PNG", desc_pdfToImg: "Exporte cada página como imagem.",
+	name_imgToPdf: "JPG/PNG para PDF", desc_imgToPdf: "Combine imagens em um PDF, uma por página.",
+	name_protect: "Proteger PDF", desc_protect: "Adicione uma senha para que só quem a tiver abra o arquivo.",
+	name_watermark: "Marca d’água", desc_watermark: "Estampe um texto em cada página.",
+	name_pageNumbers: "Numeração de páginas", desc_pageNumbers: "Adicione numeração em cada página.",
+	name_crop: "Cortar PDF", desc_crop: "Reduza as margens de cada página.",
+	name_sign: "Assinar PDF", desc_sign: "Desenhe uma assinatura e coloque numa página.",
+	name_createPdf: "Criar PDF a partir de texto", desc_createPdf: "Transforme texto simples em um PDF formatado.",
+	name_compare: "Comparar PDFs", desc_compare: "Veja o que mudou entre duas versões de um documento.",
+	name_ocr: "OCR de PDF escaneado", desc_ocr: "Torne o texto de um PDF escaneado copiável e pesquisável.",
+	name_pdfToWord: "PDF para Word", desc_pdfToWord: "Extraia o texto como um .docx editável.",
+	name_pdfToExcel: "PDF para Excel", desc_pdfToExcel: "Extraia tabelas para um .xlsx.",
+	name_pdfToPptx: "PDF para PowerPoint", desc_pdfToPptx: "Cada página se torna um slide editável (como imagem).",
+	name_wordToPdf: "Word para PDF", desc_wordToPdf: "Converta um .docx em PDF (texto e formatação básica).",
+	name_pptxToPdf: "PowerPoint para PDF", name_excelToPdf: "Excel para PDF",
+	warnCompress: "Páginas que são principalmente texto ficam exatamente como estão — só páginas que já são uma imagem (como uma digitalização) são reduzidas. Se um arquivo já é compacto, ele é devolvido sem alteração em vez de ficar maior. Qualquer página que seja recompactada perde o texto selecionável e pesquisável.",
+	compressNoGain: "Este arquivo já é compacto — compactá-lo não o tornaria menor, então o mantivemos sem alteração ({size}).",
+	createPdfFontFailed: "Não foi possível carregar uma fonte compatível com este texto (precisa de internet) — alguns caracteres podem não aparecer corretamente.",
+	warnOcr: "Esta ferramenta lê a página usando o modelo Gemini do Google, com sua própria chave de API gratuita (defina em ⚙ Configurações). Precisa de conexão com a internet e envia as imagens das páginas ao Google. Normalmente lê muito bem páginas impressas nítidas; letra manuscrita ou digitalizações ruins terão mais erros. A confiança mostrada é uma estimativa do próprio modelo, não uma medida exata — sempre confira o resultado.",
+	warnPdf2Word: "Reconstrói os parágrafos a partir das posições do texto no PDF. Funciona bem para documentos simples; layouts complexos (colunas múltiplas, caixas de texto) não ficarão idênticos ao original.",
+	warnPdf2Excel: "Só extrai tabelas com colunas claramente alinhadas. Páginas sem tabela real se tornam uma célula de texto por linha — confira o resultado antes de usar.",
+	warnPdf2Pptx: "Cada página do PDF se torna uma imagem preenchendo um slide — editável como slide, mas o conteúdo da página em si é uma imagem, não texto vivo.",
+	warnWord2Pdf: "Converte o texto e a formatação básica (negrito, itálico, parágrafos). Layouts, tabelas e fontes exatas do Word serão diferentes do original.",
+	soonPptxToPdf: "Não existe uma forma confiável de renderizar o visual real de um arquivo PowerPoint dentro do navegador sem um servidor. Em vez de simular um resultado, esta ferramenta ainda não está disponível.",
+	soonExcelToPdf: "Uma conversão legível de planilha para PDF é possível, mas ainda não foi construída — precisa de um tratamento cuidadoso do layout da página para valer a pena. Em breve.",
+	chooseFiles: "Escolher arquivo(s)", dropFiles: "ou solte aqui", chooseFile: "Escolher arquivo", dropFile: "ou solte aqui", chooseImage: "Escolher imagem(ns)", chooseSecond: "Segundo arquivo",
+	process: "Executar", processing: "Processando…", download: "Baixar", downloadAll: "Baixar tudo (ZIP)", startOver: "Começar de novo", remove: "Remover",
+	pagesLabel: "{n} página(s)", filesLabel: "{n} arquivo(s)", noFile: "Adicione um arquivo para continuar.", unsupportedFile: "Esse tipo de arquivo não é compatível aqui.",
+	opt_ranges: "Intervalos de páginas", opt_everyPage: "Um PDF por página (ignora os intervalos acima)", opt_preset: "Nível de compactação",
+	preset_low: "Baixo — melhor qualidade", preset_recommended: "Recomendado", preset_extreme: "Extremo — menor arquivo",
+	opt_format: "Formato", opt_dpi: "Resolução (DPI)", opt_password: "Senha", opt_allowPrint: "Permitir impressão", opt_allowCopy: "Permitir copiar texto",
+	opt_text: "Texto da marca d’água", opt_position: "Posição", pos_center: "Centro", pos_tile: "Em mosaico", "pos_top-left": "Superior esquerda", "pos_top-right": "Superior direita", "pos_bottom-left": "Inferior esquerda", "pos_bottom-right": "Inferior direita",
+	opt_color: "Cor", opt_opacity: "Opacidade", opt_sizePt: "Tamanho", opt_vpos: "Posição vertical", vpos_bottom: "Inferior", vpos_top: "Superior",
+	align_left: "Esquerda", align_center: "Centro", align_right: "Direita", opt_align: "Alinhamento",
+	opt_left: "Margem esquerda", opt_right: "Margem direita", opt_top: "Margem superior", opt_bottom: "Margem inferior",
+	opt_pageSize: "Tamanho da página", opt_lang: "Idioma",
+	sigClear: "Limpar", sigPlace: "Colocar na página", sigPage: "Página", drawSignature: "Desenhe sua assinatura abaixo",
+	pageUp: "Mover para a esquerda", pageDown: "Mover para a direita", pageDel: "Excluir", pageRotL: "Girar à esquerda", pageRotR: "Girar à direita", pageRestore: "Restaurar",
+	compareUpload2: "Envie a segunda versão (mais recente) para comparar.", similarity: "{pct}% semelhante", pageOnlyA: "Só no primeiro arquivo", pageOnlyB: "Só no segundo arquivo",
+	ocrResult: "Texto reconhecido", ocrConfidence: "confiança estimada {pct}%", copyText: "Copiar texto",
+	gmSettings: "✨ Gemini (opcional)", gmSettingsHint: "Cole uma chave gratuita do Google AI Studio para o OCR ler páginas digitalizadas com o Gemini. Obtenha em",
+	gmKey: "Chave de API do Google AI Studio", gmRemember: "Lembrar a chave neste aparelho", gmModel: "Modelo Gemini", gmModelAuto: "Auto (melhor disponível)",
+	gmTest: "Testar chave", gmDelKey: "Excluir chave", gmKeyDeleted: "Chave excluída deste aparelho.", gmKeyOk: "A chave funciona · {n} modelos · {model}", gmNoModels: "A chave funciona, mas nenhum modelo adequado está disponível.",
+	gmKeyNote: "A chave fica só neste navegador e só é enviada ao Google. Não use em computador compartilhado e nunca coloque a chave nos arquivos do seu site.",
+	gmErrNoKey: "Adicione sua chave do Google AI Studio em ⚙ Configurações para usar o OCR.", gmErrKey: "O Google recusou a chave — confira em ⚙ Configurações.", gmErrQuota: "Sua cota do Gemini acabou por agora — espere um minuto ou veja seus limites no AI Studio.",
+	gmErrForbidden: "Esta chave não tem permissão para usar a API Gemini (veja as restrições no Google Cloud).", gmErrModel: "Esse modelo Gemini não está disponível para a sua chave — escolha outro em ⚙ Configurações.",
+	gmErrRegion: "A API Gemini não está disponível na sua região.", gmErrTooLarge: "Esta página era grande demais para o Gemini ler.", gmErrBusy: "O Gemini está sobrecarregado — tente de novo em alguns minutos.",
+	gmErrBad: "O Gemini devolveu uma resposta inutilizável — tente de novo ou escolha outro modelo.", gmErrNetwork: "Não foi possível acessar os servidores do Google — confira sua conexão.", gmErrBlocked: "O Gemini recusou esta página ({why}).", gmErrGeneric: "A solicitação de OCR falhou",
+	ocrRendering: "Preparando as páginas…", ocrReadingPage: "Lendo a página {i} de {n}…", ocrWaitQuota: "Limite gratuito atingido — aguardando {s} s para tentar de novo…", ocrWaitBusy: "O Gemini está ocupado — nova tentativa em {s} s…", ocrSkippedNote: "{n} página(s) não puderam ser lidas.",
+	diagTitle: "Verificação do aparelho", diagIntro: "Verifica se este aparelho executa bem as ferramentas de PDF, e mostra exatamente o que encontra.", diagRun: "Executar verificação", diagCopy: "Copiar relatório", diagCopied: "Copiado",
+	stWarnBlocked: "Seu navegador está bloqueando o armazenamento no aparelho (janela privada, ou configuração que limpa dados de sites). Nada será salvo entre as ferramentas.",
+	toastDone: "Concluído", toastFailed: "Algo deu errado", engMainThread: "Este site bloqueia o motor em segundo plano do app; conversões pesadas podem travar a página enquanto rodam."
+});
+function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+let UI_LANG = (safeGet("hmp_lang") || (navigator.language || "en").slice(0, 2));
+if (!I18N[UI_LANG]) UI_LANG = "en";
+function t(key, vars) {
+	let s = I18N[UI_LANG]?.[key] ?? I18N.en[key] ?? key;
+	if (vars) for (const k in vars) s = s.replace(`{${k}}`, vars[k]);
+	return s;
+}
+function setLang(lang) {
+	UI_LANG = I18N[lang] ? lang : "en";
+	safeSet("hmp_lang", UI_LANG);
+	document.documentElement.lang = UI_LANG;
+	document.documentElement.dir = UI_LANG === "ar" ? "rtl" : "ltr";
+	applyI18n();
+}
+function applyI18n() {
+	document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+	document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+}
+/* ================================================================
+ * HMstudio PDF — Gemini OCR core (pure, no DOM, no network).
+ * Google's own OCR/transcription model reads a page image and returns its
+ * text, plus the model's own rough self-assessment of how sure it is
+ * (not a measured accuracy — there is no ground truth to compare against).
+ * ================================================================ */
+const GM_HOST = "https://generativelanguage.googleapis.com";
+const GM_PREFERRED = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const GM_EXCLUDE = /(tts|image|banana|live|embed|transcribe|omni|lyria|veo|imagen|aqa|robotics|computer|decision|deep-research|learnlm|gemma)/i;
+
+/** Pick text models from a models.list response, preferred ones first. */
+function gmPickModels(listJson) {
+	const all = (listJson?.models || [])
+		.filter((m) => /^models\/gemini/.test(m.name || "") && (m.supportedGenerationMethods || []).includes("generateContent") && !GM_EXCLUDE.test(m.name))
+		.map((m) => ({ id: m.name.replace(/^models\//, ""), label: m.displayName || m.name.replace(/^models\//, ""), inputLimit: m.inputTokenLimit || 0 }));
+	const rank = (id) => { const i = GM_PREFERRED.indexOf(id); return i < 0 ? 100 + (/flash/.test(id) ? 0 : 10) + (/preview|exp/.test(id) ? 5 : 0) : i; };
+	return all.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+}
+/** System instruction + user text for transcribing one page image. */
+function gmOcrPrompt(opts = {}) {
+	const rules = [
+		"You transcribe the text visible in a document page image, exactly as printed or written.",
+		"Read the whole page in its natural reading order (columns and text blocks in the order a person would read them). Keep line breaks where the source has them.",
+		"Transcribe in the page's own language and script. Never translate, summarise, shorten or add commentary, headers, or notes of your own.",
+		"Keep numbers, punctuation and spelling exactly as shown, including obvious printing artefacts — do not silently correct the source text.",
+		"If part of the page is unreadable (blurred, cut off, or truly blank), leave that part out rather than guessing.",
+		"Also give your own rough estimate, from 0 to 100, of how confident you are that the transcription is accurate. This is your own judgement, not a measured score."
+	];
+	if (opts.hint) rules.push(`Hint: this page is likely in ${opts.hint}, but transcribe whatever script actually appears.`);
+	return { system: rules.join("\n"), user: "Transcribe this page image." };
+}
+const GM_OCR_SCHEMA = { type: "OBJECT", properties: { text: { type: "STRING" }, confidence: { type: "INTEGER" } }, required: ["text", "confidence"] };
+/** Request body for models/{model}:generateContent — one inline image + the OCR instruction. */
+function gmOcrRequestBody(prompt, imageB64, mime = "image/jpeg") {
+	return {
+		systemInstruction: { parts: [{ text: prompt.system }] },
+		contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: imageB64 } }, { text: prompt.user }] }],
+		generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: GM_OCR_SCHEMA }
+	};
+}
+/** Text from a generateContent response; throws GM_BLOCKED_* / GM_EMPTY when nothing usable came back. */
+function gmExtractText(json) {
+	if (typeof json?.output_text === "string") return json.output_text;
+	const outs = json?.outputs || json?.output;
+	if (Array.isArray(outs)) {
+		const txt = outs.map((o) => o?.text ?? (o?.content || []).map?.((c) => c?.text || "").join("") ?? "").join("");
+		if (txt) return txt;
+	}
+	const fb = json?.promptFeedback?.blockReason;
+	if (fb) throw new Error(`GM_BLOCKED_${fb}`);
+	const c = json?.candidates?.[0];
+	const txt = (c?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+	if (!txt && c?.finishReason && c.finishReason !== "STOP") throw new Error(`GM_BLOCKED_${c.finishReason}`);
+	if (!txt) throw new Error("GM_EMPTY");
+	return txt;
+}
+/** Parse the model's JSON (tolerates ```json fences / leading text). */
+function gmParseJson(text) {
+	let s = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+	try { return JSON.parse(s); } catch {}
+	const a = s.indexOf("{"), b = s.lastIndexOf("}");
+	if (a >= 0 && b > a) { try { return JSON.parse(s.slice(a, b + 1)); } catch {} }
+	throw new Error("GM_BAD_JSON");
+}
+/** Normalise one page's parsed OCR result: text defaults to "", confidence clamped to 0..100. */
+function gmOcrResult(parsed) {
+	const text = String(parsed?.text ?? "").trim();
+	let confidence = Number(parsed?.confidence);
+	if (!Number.isFinite(confidence)) confidence = text ? 60 : 0;
+	confidence = Math.max(0, Math.min(100, Math.round(confidence)));
+	return { text, confidence };
+}
+/** Error code from an HTTP error body. */
+function gmErrorCode(status, body) {
+	const e = body?.error || {};
+	const reason = (e.details || []).map((d) => d.reason).find(Boolean) || "";
+	const msg = String(e.message || "");
+	if (reason === "API_KEY_INVALID" || /api key not valid|invalid api key/i.test(msg)) return "key_invalid";
+	if (/location is not supported|user location/i.test(msg)) return "region";
+	if (status === 429 || e.status === "RESOURCE_EXHAUSTED") return "quota";
+	if (status === 403 || e.status === "PERMISSION_DENIED") return "forbidden";
+	if (status === 404 || e.status === "NOT_FOUND") return "model_missing";
+	if (status === 413 || /payload|too large|request size/i.test(msg)) return "too_large";
+	if (status >= 500) return "unavailable";
+	if (status === 400) return "bad_request";
+	return "http_" + status;
+}
+/* ================================================================
+ * HMstudio PDF — app (UI + orchestration). Depends on core.js, tools.js, i18n.js.
+ * ================================================================ */
+const APP_VERSION = "1.2.2";
+const $ = (id) => document.getElementById(id);
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const SS = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} } };
+const S = { tool: null, files: [], second: null, pages: null, sig: null, result: null };
+
+function toast(msg, kind) {
+	const host = $("toasts");
+	const el = document.createElement("div");
+	el.className = `toast${kind ? ` ${kind}` : ""}`;
+	el.textContent = msg;
+	host.appendChild(el);
+	setTimeout(() => el.remove(), 4200);
+}
+function escHtml(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function fmtPct(n) { return Math.round(n * 100); }
+
+/* ---------------- engine client (worker + main-thread fallback) ---------------- */
+const Engine = {
+	transport: null, mode: "none", rid: 0, pending: new Map(), _ready: null, worker: null,
+	init() { return this._ready ||= this._init(); },
+	async _init() {
+		const src = $("hm-engine-src").textContent;
+		const url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+		try {
+			const w = new Worker(url, { type: "module" });
+			const alive = await new Promise((res) => {
+				const to = setTimeout(() => res(false), 8000);
+				w.onmessage = (e) => { if (e.data?.rid === -1) { clearTimeout(to); res(true); } };
+				w.onerror = () => { clearTimeout(to); res(false); };
+				w.postMessage({ rid: -1, cmd: "ping" });
+			});
+			if (alive) {
+				w.onmessage = (e) => this._onMsg(e.data);
+				w.onerror = () => this._fail();
+				this.transport = (m, tr) => w.postMessage(m, tr || []);
+				this.mode = "worker"; this.worker = w;
+				return;
+			}
+			w.terminate();
+		} catch {}
+		await import(url);
+		const handle = globalThis.__hmPdfEngineHandle;
+		if (typeof handle !== "function") throw new Error("ENGINE_UNAVAILABLE");
+		this.transport = (m) => handle(m, (r) => this._onMsg(r));
+		this.mode = "main";
+		console.warn("[HMstudio PDF] background engine (Web Worker) could not start — running on the page itself.");
+		showBanner(t("engMainThread"));
+	},
+	async call(cmd, payload = {}, { onProgress, transfer } = {}) {
+		await this.init();
+		const rid = ++this.rid;
+		return new Promise((resolve, reject) => {
+			this.pending.set(rid, { resolve, reject, onProgress });
+			this.transport({ rid, cmd, ...payload }, transfer);
+		});
+	},
+	_onMsg(m) {
+		const p = this.pending.get(m.rid);
+		if (!p) return;
+		if (m.type === "progress") { p.onProgress?.(m); return; }
+		if (m.type === "stage") { p.onProgress?.(m); return; }
+		this.pending.delete(m.rid);
+		m.type === "error" ? p.reject(new Error(m.message)) : p.resolve(m);
+	},
+	_fail() {
+		for (const p of this.pending.values()) p.reject(new Error("ENGINE_CRASHED"));
+		this.pending.clear();
+		this._ready = null;
+	}
+};
+
+/* ---------------- progress overlay ---------------- */
+const Overlay = {
+	timer: null,
+	show(title, sub, { cancel } = {}) {
+		clearTimeout(this.timer);
+		$("dl-title").textContent = title;
+		$("dl-sub").textContent = sub || "";
+		$("dl-bar").style.width = "0%";
+		$("dl-num").textContent = "";
+		$("dl-cancel").hidden = !cancel;
+		$("dl-cancel").onclick = cancel || null;
+		this.timer = setTimeout(() => { $("dl-overlay").hidden = false; }, 250);
+	},
+	progress(m) {
+		if (m.stage) { $("dl-sub").textContent = t(`stg_${m.stage}`, {}) || $("dl-sub").textContent; return; }
+		const pct = Math.max(0, Math.min(100, m.pct ?? 0));
+		$("dl-bar").style.width = `${pct}%`;
+		$("dl-num").textContent = `${pct.toFixed(0)}%`;
+	},
+	hide() { clearTimeout(this.timer); $("dl-overlay").hidden = true; }
+};
+/* ---------------- generic dialog ---------------- */
+const Dialog = {
+	open({ title, body, actions = [], cancelLabel }) {
+		$("dlg-title").textContent = title;
+		$("dlg-body").innerHTML = body;
+		const host = $("dlg-actions");
+		host.innerHTML = "";
+		for (const a of [{ label: cancelLabel || t("cancel"), onClick: () => this.close() }, ...actions]) {
+			const b = document.createElement("button");
+			b.type = "button"; b.className = `btn sm${a.primary ? " primary" : ""}`; b.textContent = a.label;
+			if (a.id) b.id = a.id;
+			b.addEventListener("click", a.onClick);
+			host.appendChild(b);
+		}
+		$("dlg").hidden = false;
+	},
+	close() { $("dlg").hidden = true; }
+};
+function showBanner(text) { $("storage-banner-text").textContent = text; $("storage-banner").hidden = false; }
+
+/* ---------------- file helpers ---------------- */
+async function fileToBytes(file) { return new Uint8Array(await file.arrayBuffer()); }
+function download(bytes, filename, mime) {
+	const blob = bytes instanceof Blob ? bytes : new Blob([bytes], { type: mime || mimeForExt(extFromName(filename)) });
+	const a = document.createElement("a");
+	a.href = URL.createObjectURL(blob);
+	a.download = filename;
+	document.body.appendChild(a);
+	a.click();
+	setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+async function downloadZip(entries, zipName) {
+	const JSZip = (await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm")).default;
+	const zip = new JSZip();
+	for (const e of entries) zip.file(e.name, e.bytes);
+	const blob = await zip.generateAsync({ type: "blob" });
+	download(blob, zipName);
+}
+function accepts(tool, file) {
+	if (tool.accept === "pdf") return /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+	if (tool.accept === "image") return /^image\//.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
+	if (tool.accept === ".docx") return /\.docx$/i.test(file.name);
+	return true;
+}
+
+/* ---------------- home: tool grid ---------------- */
+const ICONS = { merge: "🧩", split: "✂️", grid: "🗂️", rotate: "🔄", compress: "🗜️", image: "🖼️", pdf: "📄", lock: "🔒", watermark: "💧", hash: "#️⃣", crop: "✂️", sign: "✍️", newdoc: "📝", compare: "🔍", ocr: "🔡", word: "📘", excel: "📗", ppt: "📙" };
+function renderHome() {
+	const host = $("tool-grid");
+	host.innerHTML = TOOL_CATEGORIES.map((cat) => `
+		<h3 class="cat-title">${escHtml(t(`cat${cat[0].toUpperCase()}${cat.slice(1)}`))}</h3>
+		<div class="tile-grid">${toolsByCategory(cat).map(tileHtml).join("")}</div>
+	`).join("");
+	host.querySelectorAll("[data-tool]").forEach((el) => el.addEventListener("click", () => {
+		const tool = toolById(el.dataset.tool);
+		if (tool.status === "soon") { toast(t(tool.soonKey)); return; }
+		openTool(tool.id);
+	}));
+}
+function tileHtml(tool) {
+	const soon = tool.status === "soon";
+	return `<button type="button" class="tile${soon ? " soon" : ""}" data-tool="${tool.id}">
+		<span class="tile-ic">${ICONS[tool.icon] || "📄"}</span>
+		<span class="tile-name">${escHtml(t(`name_${tool.id}`))}</span>
+		${soon ? `<span class="tile-soon-badge">${escHtml(t("soonPptxToPdf") ? "" : "")}${escHtml(UI_LANG === "ar" ? "قريباً" : UI_LANG === "fr" ? "Bientôt" : UI_LANG === "pt" ? "Em breve" : "Coming soon")}</span>` : ""}
+	</button>`;
+}
+
+/* ---------------- workspace ---------------- */
+function switchView(view) { $("view-home").hidden = view !== "home"; $("view-work").hidden = view !== "work"; }
+function openTool(id) {
+	const tool = toolById(id);
+	S.tool = tool; S.files = []; S.second = null; S.pages = null; S.sig = null; S.result = null;
+	$("work-title").textContent = t(`name_${id}`);
+	$("work-desc").textContent = t(`desc_${id}`);
+	const warnEl = $("work-warn");
+	if (tool.warn) { warnEl.textContent = t(tool.warn); warnEl.hidden = false; } else warnEl.hidden = true;
+	renderWorkspaceBody();
+	switchView("work");
+	LS.set("hmp_tool", id);
+}
+function renderWorkspaceBody() {
+	const tool = S.tool;
+	const host = $("work-body");
+	host.innerHTML = `
+		<div class="file-list" id="ws-files"></div>
+		<div class="drop" id="ws-drop" tabindex="0">
+			<div>${escHtml(tool.multi ? t("chooseFiles") : tool.accept === "image" ? t("chooseImage") : t("chooseFile"))}</div>
+			<div class="hint">${escHtml(tool.multi ? t("dropFiles") : t("dropFile"))}</div>
+		</div>
+		<input type="file" id="ws-input" ${tool.multi ? "multiple" : ""} accept="${tool.accept === "pdf" ? ".pdf,application/pdf" : tool.accept === "image" ? "image/*" : tool.accept === ".docx" ? ".docx" : "*"}" hidden>
+		${tool.secondFile ? `<div class="field"><span>${escHtml(t("chooseSecond"))}</span><input type="file" id="ws-second" accept=".pdf,application/pdf"></div>` : ""}
+		${tool.pageTool ? `<div id="ws-pages"></div>` : ""}
+		${tool.signTool ? sigPanelHtml() : ""}
+		<div id="ws-options"></div>
+		<div class="row">
+			<button type="button" class="btn sm primary" id="ws-run">${escHtml(t("process"))}</button>
+			<button type="button" class="btn sm" id="ws-reset">${escHtml(t("startOver"))}</button>
+		</div>
+		<div id="ws-result"></div>
+	`;
+	if (!tool.accept && !tool.pageTool) $("ws-drop").hidden = true, $("ws-input").hidden = true;
+	renderOptions();
+	wireWorkspace();
+	renderFileList();
+}
+function renderFileList() {
+	const host = $("ws-files");
+	host.innerHTML = S.files.map((f, i) => `<div class="file-row"><span class="name">${escHtml(f.name)}</span><span class="hint">${escHtml(fmtBytes(f.size))}</span><button type="button" class="icon-btn" data-rm="${i}" title="${escHtml(t("remove"))}">✕</button></div>`).join("");
+	host.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { S.files.splice(+b.dataset.rm, 1); renderFileList(); }));
+}
+function renderOptions() {
+	const tool = S.tool;
+	const host = $("ws-options");
+	if (!tool.options?.length) { host.innerHTML = ""; return; }
+	host.innerHTML = `<div class="stack">${tool.options.map(optionHtml).join("")}</div>`;
+}
+function optionHtml(o) {
+	const label = escHtml(t(`opt_${o.k}`));
+	if (o.type === "select") return `<label class="field"><span>${label}</span><select id="opt-${o.k}">${o.choices.map((c) => `<option value="${c}" ${c === o.default ? "selected" : ""}>${escHtml(t(choiceKey(o.k, c)))}</option>`).join("")}</select></label>`;
+	if (o.type === "checkbox") return `<label class="check"><input type="checkbox" id="opt-${o.k}" ${o.default ? "checked" : ""}><span>${label}</span></label>`;
+	if (o.type === "color") return `<label class="field"><span>${label}</span><input class="input" type="color" id="opt-${o.k}" value="${o.default}"></label>`;
+	if (o.type === "range") return `<label class="field"><span>${label} <span class="hint2" id="opt-${o.k}-val"></span></span><input type="range" id="opt-${o.k}" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.default}"></label>`;
+	if (o.type === "textarea") return `<label class="field"><span>${label}</span><textarea id="opt-${o.k}" dir="auto"></textarea></label>`;
+	if (o.type === "password") return `<label class="field"><span>${label}</span><input class="input" type="password" id="opt-${o.k}" autocomplete="new-password"></label>`;
+	return `<label class="field"><span>${label}</span><input class="input" id="opt-${o.k}" value="${escHtml(o.default || "")}" dir="auto"></label>`;
+}
+function choiceKey(k, c) {
+	const map = { position: "pos", preset: "preset", align: "align", vpos: "vpos", format: "format", dpi: "dpi", pageSize: "pageSize", lang: "lang" };
+	return `${map[k] || k}_${c}`;
+}
+function readOptions() {
+	const out = optionDefaults(S.tool);
+	for (const o of S.tool.options || []) {
+		const el = $(`opt-${o.k}`);
+		if (!el) continue;
+		out[o.k] = o.type === "checkbox" ? el.checked : o.type === "range" ? parseFloat(el.value) : el.value;
+	}
+	return out;
+}
+function sigPanelHtml() {
+	return `<div class="card card-pad stack">
+		<p class="hint">${escHtml(t("drawSignature"))}</p>
+		<canvas class="sigpad" id="sig-canvas" width="500" height="160"></canvas>
+		<div class="row"><button type="button" class="btn sm" id="sig-clear">${escHtml(t("sigClear"))}</button>
+			<label class="field" style="flex-direction:row;align-items:center;gap:8px"><span>${escHtml(t("sigPage"))}</span><input class="input" type="number" id="sig-page" min="1" value="1" style="width:70px"></label>
+			<select id="sig-pos"><option value="bottom-right">${escHtml(t("pos_bottom-right"))}</option><option value="bottom-left">${escHtml(t("pos_bottom-left"))}</option><option value="top-right">${escHtml(t("pos_top-right"))}</option><option value="top-left">${escHtml(t("pos_top-left"))}</option></select>
+		</div>
+	</div>`;
+}
+function wireSigPad() {
+	const canvas = $("sig-canvas");
+	if (!canvas) return;
+	const ctx = canvas.getContext("2d");
+	ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.strokeStyle = "#0F172A";
+	let drawing = false, last = null;
+	const pos = (e) => { const r = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX; const cy = e.touches ? e.touches[0].clientY : e.clientY; return [(cx - r.left) * canvas.width / r.width, (cy - r.top) * canvas.height / r.height]; };
+	const start = (e) => { drawing = true; last = pos(e); };
+	const move = (e) => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; e.preventDefault(); };
+	const end = () => { drawing = false; };
+	canvas.addEventListener("pointerdown", start); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", end); canvas.addEventListener("pointerleave", end);
+	$("sig-clear").addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+}
+function wireWorkspace() {
+	$("back-btn").onclick = () => switchView("home");
+	$("ws-reset").onclick = () => openTool(S.tool.id);
+	wireDrop($("ws-drop"), $("ws-input"), onFilesPicked);
+	$("ws-second")?.addEventListener("change", async (e) => { S.second = e.target.files[0] || null; });
+	for (const o of S.tool.options || []) if (o.type === "range") {
+		const el = $(`opt-${o.k}`), val = $(`opt-${o.k}-val`);
+		const upd = () => { val.textContent = o.k === "opacity" ? `${Math.round(el.value * 100)}%` : o.k === "sizePt" ? `${el.value}pt` : `${Math.round(el.value * 100)}%`; };
+		el.addEventListener("input", upd); upd();
+	}
+	if (S.tool.signTool) wireSigPad();
+	$("ws-run").onclick = runTool;
+}
+function wireDrop(zone, input, onFiles) {
+	zone.addEventListener("click", () => input.click());
+	zone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") input.click(); });
+	input.addEventListener("change", () => onFiles([...input.files]));
+	["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag"); }));
+	["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("drag"); }));
+	zone.addEventListener("drop", (e) => onFiles([...(e.dataTransfer?.files || [])]));
+}
+function onFilesPicked(files) {
+	const tool = S.tool;
+	const ok = files.filter((f) => accepts(tool, f));
+	if (ok.length < files.length) toast(t("unsupportedFile"), "err");
+	if (!ok.length) return;
+	S.files = tool.multi ? [...S.files, ...ok] : [ok[0]];
+	renderFileList();
+	if (tool.pageTool && S.files[0]) loadPageThumbnails();
+}
+/* ================================================================
+ * HMstudio PDF — app2 (page organizer, run logic, results, settings, PWA).
+ * ================================================================ */
+
+/* ---------------- page organizer (organize / rotate) ---------------- */
+async function loadPageThumbnails() {
+	const file = S.files[0];
+	const bytes = await fileToBytes(file);
+	S._bytes = bytes;
+	$("ws-pages").innerHTML = `<p class="hint">${escHtml(t("processing"))}</p>`;
+	try {
+		const r = await Engine.call("pdf-to-images", { bytes, format: "jpg", dpi: 60 });
+		S.pages = r.images.map((img, i) => ({ src: idxToUrl(img), order: i, rotation: 0, deleted: false, index: i }));
+		renderPageGrid();
+	} catch (e) { toast(t("toastFailed") + errMsg(e), "err"); }
+}
+function idxToUrl(bytes) { return URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" })); }
+function renderPageGrid() {
+	const host = $("ws-pages");
+	if (!S.pages) { host.innerHTML = ""; return; }
+	host.innerHTML = `<div class="page-grid">${S.pages.map((p, i) => `
+		<div class="page-cell${p.deleted ? " del" : ""}" data-i="${i}">
+			<img src="${p.src}" style="transform:rotate(${p.rotation}deg)">
+			<span class="pn">${p.index + 1}</span>
+			<span class="ctl">
+				${!p.deleted ? `<button type="button" data-act="rotl" title="${escHtml(t("pageRotL"))}">↺</button><button type="button" data-act="rotr" title="${escHtml(t("pageRotR"))}">↻</button>` : ""}
+				${p.deleted ? `<button type="button" data-act="restore" title="${escHtml(t("pageRestore"))}">↩</button>` : `<button type="button" data-act="del" title="${escHtml(t("pageDel"))}">🗑</button>`}
+				${!p.deleted && S.tool.id === "organize" ? `<button type="button" data-act="left" title="${escHtml(t("pageUp"))}">${document.documentElement.dir === "rtl" ? "→" : "←"}</button><button type="button" data-act="right" title="${escHtml(t("pageDown"))}">${document.documentElement.dir === "rtl" ? "←" : "→"}</button>` : ""}
+			</span>
+		</div>`).join("")}</div>`;
+	host.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+		const i = +b.closest(".page-cell").dataset.i;
+		const act = b.dataset.act;
+		if (act === "del") S.pages[i].deleted = true;
+		else if (act === "restore") S.pages[i].deleted = false;
+		else if (act === "rotl") S.pages[i].rotation = rotateStep(S.pages[i].rotation, -90);
+		else if (act === "rotr") S.pages[i].rotation = rotateStep(S.pages[i].rotation, 90);
+		else if (act === "left" && i > 0) [S.pages[i - 1], S.pages[i]] = [S.pages[i], S.pages[i - 1]];
+		else if (act === "right" && i < S.pages.length - 1) [S.pages[i + 1], S.pages[i]] = [S.pages[i], S.pages[i + 1]];
+		renderPageGrid();
+	}));
+}
+
+/* ---------------- run ---------------- */
+function errMsg(e) { const m = (e instanceof Error ? e.message : String(e || "")).slice(0, 160); return m ? ` (${m})` : ""; }
+async function runTool() {
+	const tool = S.tool;
+	if (tool.pageTool) return runReorganize();
+	if (tool.signTool) return runSign();
+	if (!tool.accept && tool.id === "createPdf") return runCreatePdf();
+	if (tool.id === "ocr") return runOcr();
+	if (!S.files.length) { toast(t("noFile")); return; }
+	if (tool.secondFile && !S.second) { toast(t("compareUpload2")); return; }
+	const opts = readOptions();
+	Overlay.show(t("processing"), "", { cancel: null });
+	$("ws-run").disabled = true;
+	try {
+		if (tool.id === "merge") {
+			const files = [];
+			for (const f of S.files) files.push({ bytes: await fileToBytes(f) });
+			const r = await Engine.call("pdf-merge", { files }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName("merged", "pdf"), "application/pdf");
+		} else if (tool.id === "split") {
+			const bytes = await fileToBytes(S.files[0]);
+			const info = await Engine.call("pdf-page-info", { bytes });
+			const total = info.sizes.length;
+			const groups = opts.everyPage ? Array.from({ length: total }, (_, i) => [i]) : [parsePageRanges(opts.ranges, total)];
+			const r = await Engine.call("pdf-split", { bytes, groups }, { onProgress: (m) => Overlay.progress(m) });
+			const base = S.files[0].name.replace(/\.pdf$/i, "");
+			showMultiResult(r.outputs.map((b, i) => ({ name: sanitizeFileName(`${base}-${i + 1}`, "pdf"), bytes: b, mime: "application/pdf" })));
+		} else if (tool.id === "compress") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-compress", { bytes, preset: compressionPreset(opts.preset) }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf", { before: S.files[0].size, after: r.bytes.length, improved: r.improved });
+		} else if (tool.id === "pdfToImg") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-to-images", { bytes, format: opts.format, dpi: +opts.dpi }, { onProgress: (m) => Overlay.progress(m) });
+			const base = S.files[0].name.replace(/\.pdf$/i, "");
+			showMultiResult(r.images.map((b, i) => ({ name: sanitizeFileName(`${base}-${i + 1}`, opts.format), bytes: b, mime: mimeForExt(opts.format) })));
+		} else if (tool.id === "imgToPdf") {
+			const images = [];
+			for (const f of S.files) images.push({ bytes: await fileToBytes(f), isPng: /\.png$/i.test(f.name) || f.type === "image/png" });
+			const r = await Engine.call("images-to-pdf", { images }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName("images", "pdf"), "application/pdf");
+		} else if (tool.id === "protect") {
+			if (!opts.password) { toast(t("opt_password")); Overlay.hide(); $("ws-run").disabled = false; return; }
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-protect", { bytes, password: opts.password, permissions: { printing: opts.allowPrint ? "highResolution" : undefined, copying: !!opts.allowCopy } }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		} else if (tool.id === "watermark") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-watermark", { bytes, text: opts.text, position: opts.position, color: opts.color, opacity: opts.opacity, sizePt: opts.sizePt }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		} else if (tool.id === "pageNumbers") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-page-numbers", { bytes, opts: { format: opts.format, align: opts.align, vpos: opts.vpos, sizePt: 11 } }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		} else if (tool.id === "crop") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-crop", { bytes, box: { left: opts.left, right: opts.right, top: opts.top, bottom: opts.bottom } }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		} else if (tool.id === "compare") {
+			const bytesA = await fileToBytes(S.files[0]);
+			const bytesB = await fileToBytes(S.second);
+			const r = await Engine.call("pdf-compare", { bytesA, bytesB }, { onProgress: (m) => Overlay.progress(m) });
+			showCompareResult(r.result);
+		} else if (tool.id === "pdfToWord") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-to-word", { bytes }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "docx"), mimeForExt("docx"));
+		} else if (tool.id === "pdfToExcel") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-to-excel", { bytes }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "xlsx"), mimeForExt("xlsx"), { note: r.hadTable ? null : "noTableFound" });
+		} else if (tool.id === "pdfToPptx") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("pdf-to-pptx", { bytes }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pptx"), mimeForExt("pptx"));
+		} else if (tool.id === "wordToPdf") {
+			const bytes = await fileToBytes(S.files[0]);
+			const r = await Engine.call("word-to-pdf", { bytes, pageSize: pageSizePt(opts.pageSize, false) }, { onProgress: (m) => Overlay.progress(m) });
+			showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		}
+		toast(t("toastDone"), "ok");
+	} catch (e) {
+		console.error(e);
+		toast(t("toastFailed") + errMsg(e), "err");
+	} finally { Overlay.hide(); $("ws-run").disabled = false; }
+}
+async function runReorganize() {
+	if (!S.pages) { toast(t("noFile")); return; }
+	Overlay.show(t("processing"), "");
+	$("ws-run").disabled = true;
+	try {
+		const kept = S.pages.filter((p) => !p.deleted);
+		const order = kept.map((p) => p.index);
+		const rotations = {};
+		kept.forEach((p) => { if (p.rotation) rotations[p.index] = p.rotation; });
+		const r = await Engine.call("pdf-reorganize", { bytes: S._bytes, order, rotations }, { onProgress: (m) => Overlay.progress(m) });
+		showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		toast(t("toastDone"), "ok");
+	} catch (e) { console.error(e); toast(t("toastFailed") + errMsg(e), "err"); }
+	finally { Overlay.hide(); $("ws-run").disabled = false; }
+}
+async function runSign() {
+	if (!S.files.length) { toast(t("noFile")); return; }
+	const canvas = $("sig-canvas");
+	const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+	const sigBytes = new Uint8Array(await blob.arrayBuffer());
+	const pageNum = Math.max(1, parseInt($("sig-page").value, 10) || 1);
+	Overlay.show(t("processing"), "");
+	$("ws-run").disabled = true;
+	try {
+		const bytes = await fileToBytes(S.files[0]);
+		const info = await Engine.call("pdf-page-info", { bytes });
+		const pageIndex = Math.min(pageNum - 1, info.sizes.length - 1);
+		const [pw, ph] = info.sizes[pageIndex];
+		const w = pw * 0.3, h = w * (canvas.height / canvas.width);
+		const margin = Math.min(pw, ph) * 0.06;
+		const pos = $("sig-pos").value;
+		const x = pos.includes("left") ? margin : pw - margin - w;
+		const y = pos.includes("bottom") ? margin : ph - margin - h;
+		const r = await Engine.call("pdf-sign", { bytes, pageIndex, sig: { bytes: sigBytes, isPng: true }, x, y, w, h }, { onProgress: (m) => Overlay.progress(m) });
+		showSingleResult(r.bytes, sanitizeFileName(S.files[0].name, "pdf"), "application/pdf");
+		toast(t("toastDone"), "ok");
+	} catch (e) { console.error(e); toast(t("toastFailed") + errMsg(e), "err"); }
+	finally { Overlay.hide(); $("ws-run").disabled = false; }
+}
+async function runCreatePdf() {
+	const opts = readOptions();
+	if (!opts.text.trim()) { toast(t("noFile")); return; }
+	Overlay.show(t("processing"), "");
+	$("ws-run").disabled = true;
+	try {
+		const rtl = isRtlText(opts.text);
+		const r = await Engine.call("pdf-from-text", { text: opts.text, pageSize: pageSizePt(opts.pageSize, false), rtl }, { onProgress: (m) => Overlay.progress(m) });
+		showSingleResult(r.bytes, sanitizeFileName("document", "pdf"), "application/pdf");
+		if (rtl && r.fontOk === false) toast(t("createPdfFontFailed"), "err");
+		toast(t("toastDone"), "ok");
+	} catch (e) { console.error(e); toast(t("toastFailed") + errMsg(e), "err"); }
+	finally { Overlay.hide(); $("ws-run").disabled = false; }
+}
+
+async function runOcr() {
+	if (!S.files.length) { toast(t("noFile")); return; }
+	if (!GM.key) { openSettings("gemini"); toast(gmErrText("no_key")); return; }
+	const ctrl = new AbortController();
+	Overlay.show(t("ocrRendering"), "", { cancel: () => ctrl.abort() });
+	$("ws-run").disabled = true;
+	try {
+		const bytes = await fileToBytes(S.files[0]);
+		const r1 = await Engine.call("pdf-to-images", { bytes, format: "jpg", dpi: 200 }, { onProgress: (m) => Overlay.progress(m) });
+		if (ctrl.signal.aborted) throw new Error("ABORTED");
+		const hint = GM_LANG_HINT[UI_LANG] || null;
+		const result = await gmOcrDocument({
+			images: r1.images, hint, signal: ctrl.signal,
+			onProgress: (m) => { $("dl-sub").textContent = t("ocrReadingPage", { i: m.page, n: m.total }); Overlay.progress({ pct: m.pct }); },
+			onWait: (s, why) => { $("dl-sub").textContent = t(why === "quota" ? "ocrWaitQuota" : "ocrWaitBusy", { s }); }
+		});
+		showOcrResult(result.pages, S.files[0].name, result);
+		toast(t("toastDone"), "ok");
+	} catch (e) {
+		if (e.message !== "ABORTED") { console.error(e); toast(gmErrText(e.message) !== t("gmErrGeneric") ? gmErrText(e.message) : t("toastFailed") + errMsg(e), "err"); }
+	} finally { Overlay.hide(); $("ws-run").disabled = false; }
+}
+
+/* ---------------- results ---------------- */
+function showSingleResult(bytes, name, mime, extra = {}) {
+	S.result = { bytes, name, mime };
+	const host = $("ws-result");
+	let sizeNote = "";
+	if (extra.before) sizeNote = extra.improved === false
+		? `<p class="note">${escHtml(t("compressNoGain", { size: fmtBytes(extra.before) }))}</p>`
+		: `<p class="hint">${escHtml(fmtBytes(extra.before))} → ${escHtml(fmtBytes(extra.after))} (${Math.round((1 - extra.after / extra.before) * 100)}%↓)</p>`;
+	host.innerHTML = `<div class="result">${sizeNote}<button type="button" class="btn sm primary" id="dl-result">${escHtml(t("download"))} — ${escHtml(name)}</button></div>`;
+	$("dl-result").onclick = () => download(bytes, name, mime);
+}
+function showMultiResult(entries) {
+	S.result = { entries };
+	const host = $("ws-result");
+	host.innerHTML = `<div class="result">
+		<button type="button" class="btn sm primary" id="dl-zip">${escHtml(t("downloadAll"))}</button>
+		${entries.map((e, i) => `<button type="button" class="btn sm" data-dl="${i}">${escHtml(e.name)}</button>`).join("")}
+	</div>`;
+	$("dl-zip").onclick = () => downloadZip(entries, sanitizeFileName("hmstudio-pdf-export", "zip"));
+	host.querySelectorAll("[data-dl]").forEach((b) => b.addEventListener("click", () => { const e = entries[+b.dataset.dl]; download(e.bytes, e.name, e.mime); }));
+}
+function diffHtml(diff) { return diff.map((d) => d.t === "same" ? escHtml(d.w) : d.t === "del" ? `<del>${escHtml(d.w)}</del>` : `<ins>${escHtml(d.w)}</ins>`).join(""); }
+function showCompareResult(result) {
+	const host = $("ws-result");
+	host.innerHTML = `<div class="result">${result.map((p) => `
+		<div class="diff-page">
+			<b>${t("pagesLabel", { n: p.page })}</b> — ${p.onlyIn ? `<span class="hint">${escHtml(t(p.onlyIn === "a" ? "pageOnlyA" : "pageOnlyB"))}</span>` : `<span class="hint">${escHtml(t("similarity", { pct: fmtPct(p.similarity) }))}</span>`}
+			${!p.onlyIn ? `<p class="diff-text" dir="auto">${diffHtml(p.diff)}</p>` : ""}
+		</div>`).join("")}</div>`;
+}
+function showOcrResult(pages, fileName, meta = {}) {
+	const text = pages.map((p) => p.text).join("\n\n");
+	const nonEmpty = pages.filter((p) => p.text);
+	const avgConf = nonEmpty.length ? Math.round(nonEmpty.reduce((a, p) => a + (p.confidence || 0), 0) / nonEmpty.length) : 0;
+	const host = $("ws-result");
+	host.innerHTML = `<div class="result">
+		<p class="hint">${escHtml(t("ocrConfidence", { pct: avgConf }))}${meta.model ? ` · ${escHtml(meta.model)}` : ""}</p>
+		${meta.skipped ? `<p class="note">${escHtml(t("ocrSkippedNote", { n: meta.skipped }))}</p>` : ""}
+		<textarea dir="auto" style="width:100%;min-height:220px" readonly>${escHtml(text)}</textarea>
+		<div class="row"><button type="button" class="btn sm" id="ocr-copy">${escHtml(t("copyText"))}</button><button type="button" class="btn sm primary" id="ocr-dl">${escHtml(t("download"))} (.txt)</button></div>
+	</div>`;
+	$("ocr-copy").onclick = async () => { try { await navigator.clipboard.writeText(text); toast(t("toastDone"), "ok"); } catch {} };
+	$("ocr-dl").onclick = () => download(new TextEncoder().encode(text), sanitizeFileName(fileName, "txt"), "text/plain");
+}
+/* ================================================================
+ * HMstudio PDF — Gemini OCR app layer (Google AI Studio key, per user).
+ * Off until the user adds a key. Nothing is sent anywhere until a scan runs.
+ * ================================================================ */
+const GM_LANG_HINT = { en: "English", ar: "Arabic", fr: "French", pt: "Portuguese" };
+const GM = {
+	key: SS.get("hmp_gm_key") || LS.get("hmp_gm_key", ""),
+	remember: LS.get("hmp_gm_key", "") !== "",
+	model: LS.get("hmp_gm_model", "auto"),
+	models: null,
+	busy: false
+};
+function gmSaveKey(key, remember) {
+	GM.key = key.trim();
+	GM.remember = remember;
+	LS.set("hmp_gm_key", remember ? GM.key : "");
+	SS.set("hmp_gm_key", GM.key || null);
+	GM.models = null;
+}
+function gmErrText(code) {
+	const map = { key_invalid: "gmErrKey", quota: "gmErrQuota", forbidden: "gmErrForbidden", model_missing: "gmErrModel", region: "gmErrRegion", too_large: "gmErrTooLarge", unavailable: "gmErrBusy", bad_request: "gmErrBad", network: "gmErrNetwork", no_key: "gmErrNoKey", GM_BAD_JSON: "gmErrBad", GM_EMPTY: "gmErrBad" };
+	if (/^GM_BLOCKED_/.test(code)) return t("gmErrBlocked", { why: code.replace("GM_BLOCKED_", "") });
+	return t(map[code] || "gmErrGeneric") + (map[code] ? "" : ` (${code})`);
+}
+async function gmFetch(path, { method = "GET", body, signal } = {}) {
+	if (!GM.key) throw new Error("no_key");
+	let r;
+	try {
+		r = await fetch(`${GM_HOST}${path}`, { method, signal, headers: { "x-goog-api-key": GM.key, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : void 0 });
+	} catch (e) {
+		if (e?.name === "AbortError") throw e;
+		throw new Error("network");
+	}
+	let json = null;
+	try { json = await r.json(); } catch {}
+	if (!r.ok) {
+		const err = new Error(gmErrorCode(r.status, json));
+		const retry = (json?.error?.details || []).find((d) => d.retryDelay)?.retryDelay;
+		err.retryMs = retry ? parseFloat(retry) * 1000 : 0;
+		err.detail = json?.error?.message || "";
+		throw err;
+	}
+	return json;
+}
+async function gmListModels(force) {
+	if (GM.models && !force) return GM.models;
+	const j = await gmFetch("/v1beta/models?pageSize=200");
+	GM.models = gmPickModels(j);
+	return GM.models;
+}
+async function gmModelOrder() {
+	if (GM.model !== "auto") return [GM.model];
+	try { const ms = await gmListModels(); if (ms.length) return ms.slice(0, 4).map((m) => m.id); } catch (e) { if (e.message === "key_invalid") throw e; }
+	return GM_PREFERRED.slice(0, 4);
+}
+/** Raw image bytes → base64 (no re-encoding — same JPEG/PNG the engine already rendered). */
+function gmImageB64(bytes) {
+	const blob = new Blob([bytes], { type: "image/jpeg" });
+	return new Promise((res, rej) => {
+		const fr = new FileReader();
+		fr.onload = () => res(String(fr.result).split(",")[1] || "");
+		fr.onerror = () => rej(fr.error);
+		fr.readAsDataURL(blob);
+	});
+}
+/** OCR one page image. Retries busy/quota errors; tries the next model if one is missing. */
+async function gmRunOcrPage({ imageBytes, mime, models, hint, signal, onWait }) {
+	const b64 = await gmImageB64(imageBytes);
+	const prompt = gmOcrPrompt({ hint });
+	const body = gmOcrRequestBody(prompt, b64, mime || "image/jpeg");
+	let lastErr = null;
+	for (const model of models) {
+		for (let attempt = 0; attempt < 4; attempt++) {
+			if (signal?.aborted) throw new Error("ABORTED");
+			try {
+				const json = await gmFetch(`/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: "POST", body, signal });
+				const parsed = gmParseJson(gmExtractText(json));
+				return { ...gmOcrResult(parsed), model };
+			} catch (e) {
+				if (e?.name === "AbortError" || e.message === "ABORTED") throw new Error("ABORTED");
+				lastErr = e;
+				if (e.message === "quota" || e.message === "unavailable") {
+					const wait = Math.min(60000, e.retryMs || [4000, 10000, 25000, 40000][attempt]);
+					onWait?.(Math.round(wait / 1000), e.message);
+					await sleep(wait);
+					continue;
+				}
+				if ((e.message === "GM_BAD_JSON" || e.message === "GM_EMPTY") && attempt === 0) continue;
+				break;
+			}
+		}
+		if (!["model_missing", "forbidden"].includes(lastErr?.message)) break;
+	}
+	throw lastErr || new Error("GM_EMPTY");
+}
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+/** OCR every page image. Returns { pages: [{text,confidence}], skipped, model }. One bad page is
+ *  skipped (empty text, confidence 0) rather than failing the whole document; a key/network/region
+ *  problem stops the run immediately since every further page would fail the same way. */
+async function gmOcrDocument({ images, hint, signal, onProgress, onWait }) {
+	const models = await gmModelOrder();
+	const pages = [];
+	let skipped = 0, usedModel = "";
+	for (let i = 0; i < images.length; i++) {
+		onProgress?.({ pct: i / images.length * 100, page: i + 1, total: images.length, model: usedModel || models[0] });
+		try {
+			const r = await gmRunOcrPage({ imageBytes: images[i], models, hint, signal, onWait: (s, why) => onWait?.(s, why, i + 1, images.length) });
+			pages.push({ text: r.text, confidence: r.confidence });
+			usedModel = r.model;
+		} catch (e) {
+			if (e.message === "ABORTED") throw e;
+			if (["key_invalid", "region", "no_key", "network"].includes(e.message) || images.length === 1) throw e;
+			console.warn("[HMstudio PDF] Gemini OCR page skipped:", e.message, e.detail || "");
+			pages.push({ text: "", confidence: 0 });
+			skipped++;
+		}
+	}
+	onProgress?.({ pct: 100, page: images.length, total: images.length, model: usedModel });
+	return { pages, skipped, model: usedModel };
+}
+
+/* ---------------- Settings section ---------------- */
+function geminiSettingsHtml() {
+	return `<h4 class="h3" id="set-gm-h">${escHtml(t("gmSettings"))}</h4>
+		<p class="hint">${escHtml(t("gmSettingsHint"))} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a></p>
+		<label class="field"><span>${escHtml(t("gmKey"))}</span><input class="input" id="set-gm-key" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${escHtml(GM.key)}"></label>
+		<label class="check"><span>${escHtml(t("gmRemember"))}</span><input type="checkbox" id="set-gm-remember" ${GM.remember || !GM.key ? "checked" : ""}></label>
+		<label class="field"><span>${escHtml(t("gmModel"))}</span><select id="set-gm-model"><option value="auto">${escHtml(t("gmModelAuto"))}</option>${(GM.models || []).map((m) => `<option value="${escHtml(m.id)}">${escHtml(m.label)}</option>`).join("")}${GM.model !== "auto" && !(GM.models || []).some((m) => m.id === GM.model) ? `<option value="${escHtml(GM.model)}">${escHtml(GM.model)}</option>` : ""}</select></label>
+		<div class="row"><button type="button" class="btn sm" id="set-gm-test">${escHtml(t("gmTest"))}</button><button type="button" class="btn sm danger" id="set-gm-del" ${GM.key ? "" : "hidden"}>${escHtml(t("gmDelKey"))}</button><span class="hint" id="set-gm-res"></span></div>
+		<p class="hint">${escHtml(t("gmKeyNote"))}</p>
+		<hr style="border:none;border-top:1px solid var(--border);margin:4px 0">`;
+}
+function wireGeminiSettings(focus) {
+	$("set-gm-model").value = GM.model;
+	if (focus === "gemini") setTimeout(() => { $("set-gm-h")?.scrollIntoView?.({ block: "start" }); $("set-gm-key")?.focus(); }, 60);
+	$("set-gm-test").addEventListener("click", async () => {
+		const res = $("set-gm-res");
+		const prevKey = GM.key;
+		GM.key = $("set-gm-key").value.trim();
+		res.textContent = "…";
+		try {
+			const ms = await gmListModels(true);
+			const sel = $("set-gm-model");
+			const cur = sel.value;
+			sel.innerHTML = `<option value="auto">${escHtml(t("gmModelAuto"))}</option>` + ms.map((m) => `<option value="${escHtml(m.id)}">${escHtml(m.label)}</option>`).join("");
+			sel.value = ms.some((m) => m.id === cur) ? cur : "auto";
+			res.textContent = ms.length ? `✅ ${t("gmKeyOk", { n: ms.length, model: ms[0].label })}` : `⚠️ ${t("gmNoModels")}`;
+		} catch (e) { res.textContent = `❌ ${gmErrText(e.message)}`; GM.models = null; }
+		finally { GM.key = prevKey; }
+	});
+	$("set-gm-del").addEventListener("click", () => {
+		gmSaveKey("", false);
+		$("set-gm-key").value = "";
+		$("set-gm-del").hidden = true;
+		$("set-gm-res").textContent = t("gmKeyDeleted");
+	});
+}
+function saveGeminiSettings() {
+	const key = $("set-gm-key")?.value.trim() ?? GM.key;
+	const keepModels = GM.models;
+	gmSaveKey(key, !!$("set-gm-remember")?.checked);
+	if (key) GM.models = keepModels;
+	GM.model = $("set-gm-model")?.value || "auto";
+	LS.set("hmp_gm_model", GM.model);
+}
+/* ================================================================
+ * HMstudio PDF — app3 (settings, dark mode, PWA, device check, boot).
+ * ================================================================ */
+function toggleDark(force) {
+	const on = force ?? !document.documentElement.classList.contains("dark");
+	document.documentElement.classList.toggle("dark", on);
+	LS.set("hmp_dark", on ? "1" : "0");
+	$("dark-toggle").textContent = on ? "🌙" : "☀️";
+}
+function openSettings(focus) {
+	Dialog.open({
+		title: t("settings"),
+		body: `
+			<label class="check"><span>${escHtml(t("darkMode"))}</span><input type="checkbox" id="set-dark" ${document.documentElement.classList.contains("dark") ? "checked" : ""}></label>
+			<label class="field"><span>${escHtml(t("language"))}</span>
+				<select id="set-lang">${["en", "ar", "fr", "pt"].map((l) => `<option value="${l}" ${l === UI_LANG ? "selected" : ""}>${{ en: "English", ar: "العربية", fr: "Français", pt: "Português" }[l]}</option>`).join("")}</select>
+			</label>
+			<hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
+			${geminiSettingsHtml()}`,
+		actions: [{ label: t("save"), primary: true, onClick: () => {
+			toggleDark($("set-dark").checked);
+			setLang($("set-lang").value);
+			saveGeminiSettings();
+			renderHome();
+			Dialog.close();
+			toast(t("saved"), "ok");
+		} }]
+	});
+	wireGeminiSettings(focus);
+}
+/* ---------------- storage / device check ---------------- */
+const STORE = { cacheOk: null, persisted: false };
+async function checkStorage() {
+	try {
+		if (typeof caches === "undefined") throw new Error("no cache api");
+		const c = await caches.open("hmp-probe");
+		await c.put("https://probe.hmstudio.local/x", new Response("ok"));
+		const r = await c.match("https://probe.hmstudio.local/x");
+		STORE.cacheOk = !!r && (await r.text()) === "ok";
+		await caches.delete("hmp-probe");
+	} catch { STORE.cacheOk = false; }
+	try { if (navigator.storage?.persist) STORE.persisted = await navigator.storage.persist(); } catch {}
+	if (STORE.cacheOk === false) showBanner(t("stWarnBlocked"));
+}
+function openDiagnostics() {
+	Dialog.open({
+		title: t("diagTitle"),
+		cancelLabel: t("cancel"),
+		body: `<p class="hint">${escHtml(t("diagIntro"))}</p><div class="diag-list" id="diag-list"></div><textarea id="diag-report" style="width:100%;min-height:140px" readonly hidden dir="ltr"></textarea>`,
+		actions: [
+			{ label: t("diagCopy"), id: "diag-copy", onClick: copyReport },
+			{ label: t("diagRun"), primary: true, id: "diag-run", onClick: runDiagnostics }
+		]
+	});
+	$("diag-copy").disabled = true;
+}
+async function copyReport() {
+	const ta = $("diag-report");
+	try { await navigator.clipboard.writeText(ta.value); } catch { ta.hidden = false; ta.select(); try { document.execCommand("copy"); } catch {} }
+	toast(t("diagCopied"), "ok");
+}
+async function runDiagnostics() {
+	const list = $("diag-list");
+	const rows = [];
+	$("diag-run").disabled = true;
+	const render = () => { list.innerHTML = rows.map((r) => `<div class="row"><span>${r.icon}</span><span><b>${escHtml(r.label)}</b><br><span class="mono hint">${escHtml(r.detail)}</span></span></div>`).join(""); };
+	const step = async (label, fn) => {
+		const row = { icon: "⏳", label, detail: "" }; rows.push(row); render();
+		try { const r = await fn(); row.icon = r?.ok === false ? "⚠️" : "✅"; row.detail = r?.detail ?? ""; } catch (e) { row.icon = "❌"; row.detail = String(e?.message || e); }
+		render();
+	};
+	await step("Environment", async () => ({ detail: `v${APP_VERSION} · ${location.protocol}//${location.host} · secure=${!!self.isSecureContext}` }));
+	await step("Storage", async () => { await checkStorage(); return { ok: STORE.cacheOk === true, detail: `cache=${STORE.cacheOk} · persisted=${STORE.persisted}` }; });
+	await step("Engine", async () => { const t0 = performance.now(); await Engine.init(); const p = await Engine.call("ping"); return { detail: `${Engine.mode} · ${Math.round(performance.now() - t0)} ms · offscreen=${p.offscreen}` }; });
+	$("diag-report").value = rows.map((r) => `${r.icon} ${r.label}: ${r.detail}`).join("\n");
+	$("diag-copy").disabled = false;
+	$("diag-run").disabled = false;
+}
+/* ---------------- boot ---------------- */
+async function boot() {
+	toggleDark(document.documentElement.classList.contains("dark"));
+	setLang(UI_LANG);
+	applyI18n();
+	renderHome();
+	switchView("home");
+	$("settings-btn").addEventListener("click", openSettings);
+	$("dark-toggle").addEventListener("click", () => toggleDark());
+	$("diag-link").addEventListener("click", openDiagnostics);
+	$("dlg-x").addEventListener("click", () => Dialog.close());
+	$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) Dialog.close(); });
+	document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dlg").hidden) Dialog.close(); });
+	let deferred = null;
+	window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; $("install-btn").hidden = false; });
+	$("install-btn").addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $("install-btn").hidden = true; });
+	await checkStorage();
+	if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch {} }
+	$("ver") && ($("ver").textContent = `v${APP_VERSION}`);
+}
+boot();
+
+</script>
+
+
+</body></html>
