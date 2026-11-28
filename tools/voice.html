@@ -1469,9 +1469,12 @@ const WHISPER = {
 	small: { id: "onnx-community/whisper-small", ts: { id: "onnx-community/whisper-small_timestamped", revision: "65caa70f294b46e1c33ff820aae6b16d048ab818" }, wasm: "q8", gpu: { encoder_model: "fp32", decoder_model_merged: "q4" } },
 	// encoder_model was fp16 until v1.6.5: the only model using it, which needed extra fp16<->fp32 Cast
 	// ops that trigger a WebGPU validation bug ("Buffer with '' label is invalid") on some Firefox +
-	// WebGPU combinations, flooding the console and effectively stalling the run. fp32 matches what
-	// tiny/base/small already use safely on GPU \u2014 bigger download, but no more Cast-related failures.
-	turbo: { id: "onnx-community/whisper-large-v3-turbo", ts: { id: "onnx-community/whisper-large-v3-turbo_timestamped", revision: "b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a" }, wasm: "q8", gpu: { encoder_model: "fp32", decoder_model_merged: "q4" } },
+	// WebGPU combinations. A v1.6.6 attempt moved it to fp32 to drop those Cast ops \u2014 but turbo's
+	// encoder is the large-v3 encoder (~636M params), so fp32 (4 bytes/param) means a ~2.5GB download
+	// every time, and that much data can fail to persist in Cache Storage, causing a repeat download on
+	// every load. q8 keeps the same benefit (no fp16 Cast ops) at a realistic size \u2014 it's already what
+	// the CPU/WASM path downloads for this model, so a prior CPU run may already have it cached.
+	turbo: { id: "onnx-community/whisper-large-v3-turbo", ts: { id: "onnx-community/whisper-large-v3-turbo_timestamped", revision: "b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a" }, wasm: "q8", gpu: { encoder_model: "q8", decoder_model_merged: "q4" } },
 	// Tarteel AI whisper-base-ar-quran (Apache-2.0), 8-bit browser build. Fine-tuned without timestamp tokens and only
 	// shipped as 8-bit, so it always runs on the processor (8-bit decoders are unreliable on WebGPU) and without timestamps.
 	quran: { id: "nael239/tasme3-whisper-base-ar-quran-web", revision: "de82316c38fe2a9f03217aad7eb5865877cc0899", wasm: "q8", gpu: null, timestamps: false, lang: "ar" }
@@ -4472,10 +4475,10 @@ const DEV = { webgpu: false, f16: false, mobile: false, mem: 8, threads: 1, gpuI
 const S = { asr: null, forceWasm: false, items: [], activeId: null, recent: [], crashedModel: null };
 const ASR_LANGS = ["ar", "en", "fr", "pt", "es", "de", "it", "tr", "ru", "zh", "ja", "ko", "hi", "ur", "fa", "nl", "id", "sw"];
 const LANG_NAMES = { ar: "العربية", en: "English", fr: "Français", pt: "Português", es: "Español", de: "Deutsch", it: "Italiano", tr: "Türkçe", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", hi: "हिन्दी", ur: "اردو", fa: "فارسی", nl: "Nederlands", id: "Bahasa Indonesia", sw: "Kiswahili", he: "עברית" };
-// turbo's "gpu" figure is an estimate for the fp32 encoder now in use (previously duplicated the fp16
-// number here since only fp16 had ever been used on GPU for this model) \u2014 expect a bigger one-time
-// download than before if the fp16 version was already cached.
-const MODEL_MB = { tiny: { wasm: 41, gpu: 120, gpu16: 104 }, base: { wasm: 77, gpu: 206, gpu16: 165 }, small: { wasm: 249, gpu: 586, gpu16: 410 }, turbo: { wasm: 1085, gpu: 805, gpu16: 564 }, quran: { wasm: 104, gpu: 104, gpu16: 104 } };
+// turbo's "gpu" figure: q8 encoder (shared with the wasm download \u2014 roughly 636 MB) + q4 decoder
+// (roughly half the size of the q8 decoder baked into the 1085 MB wasm total) \u2014 a rough estimate,
+// not an exact measurement, but in the right range and nowhere near the ~2.5 GB the fp32 attempt cost.
+const MODEL_MB = { tiny: { wasm: 41, gpu: 120, gpu16: 104 }, base: { wasm: 77, gpu: 206, gpu16: 165 }, small: { wasm: 249, gpu: 586, gpu16: 410 }, turbo: { wasm: 1085, gpu: 860, gpu16: 860 }, quran: { wasm: 104, gpu: 104, gpu16: 104 } };
 /** "ar-quran" is a pseudo-language: Arabic + the Quran recitation model. */
 function splitLang(v) {
 	if (v === "ar-quran") return { lang: "ar", quran: true };
@@ -4505,6 +4508,7 @@ const Overlay = {
 		$("dl-num").textContent = "";
 		$("dl-cancel").hidden = !cancel;
 		$("dl-cancel").onclick = cancel || null;
+		this._cancelFn = cancel || null;
 		this.active = true;
 		this._resetStage();
 		this.timer = setTimeout(() => { $("dl-overlay").hidden = false; }, 350);
@@ -4516,6 +4520,32 @@ const Overlay = {
 		clearInterval(this._tick); this._tick = null; this._stage = "";
 		$("dl-overlay").querySelector(".prog")?.classList.remove("busy");
 		$("dl-alt").hidden = true; $("dl-alt").onclick = null;
+		this._autoFellBack = false;
+	},
+	/** Starts the same "running slow" clock used for the post-download prepare/warmup stage.
+	 * Also called from progress() once a download sits at ~100% with no stage event \u2014 the
+	 * gap where a huge file can silently fail to finish caching and hang forever with no
+	 * feedback or way out. Reusing one clock keeps both paths consistent and self-healing:
+	 * at 60s it offers "use the processor" (existing behavior); past 90s with no response it
+	 * falls back on its own instead of leaving the user stuck. */
+	_startClock() {
+		if (this._tick) return;
+		this._t0 = Date.now();
+		this._tick = setInterval(() => {
+			const s = Math.round((Date.now() - this._t0) / 1000);
+			$("dl-num").textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}${s >= 40 ? ` · ${t("stgSlow")}` : ""}`;
+			if (s >= 60 && this.ctx?.gpu && $("dl-alt").hidden) {
+				$("dl-alt").textContent = t("stgUseCpu");
+				$("dl-alt").hidden = false;
+				$("dl-alt").onclick = () => { $("dl-alt").disabled = true; this.ctx?.onCpu?.(); };
+			}
+			if (s >= 90 && this.ctx?.gpu && !this._autoFellBack) {
+				this._autoFellBack = true;
+				console.warn("[HMstudio Voice] GPU load/download stalled for 90s \u2014 falling back to the processor automatically");
+				toast(t("gpuSlowFallback"), "err");
+				this.ctx.onCpu?.();
+			}
+		}, 1000);
 	},
 	stage(m) {
 		const st = m.stage;
@@ -4524,24 +4554,18 @@ const Overlay = {
 			: this.ctx?.gpu ? t("stgPrepareGpu") : t("stgPrepare");
 		$("dl-sub").textContent = sub;
 		$("dl-overlay").querySelector(".prog")?.classList.add("busy");
-		if (!this._tick) {
-			this._t0 = Date.now();
-			this._tick = setInterval(() => {
-				const s = Math.round((Date.now() - this._t0) / 1000);
-				$("dl-num").textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}${s >= 40 ? ` · ${t("stgSlow")}` : ""}`;
-				if (s >= 60 && this.ctx?.gpu && $("dl-alt").hidden) {
-					$("dl-alt").textContent = t("stgUseCpu");
-					$("dl-alt").hidden = false;
-					$("dl-alt").onclick = () => { $("dl-alt").disabled = true; this.ctx?.onCpu?.(); };
-				}
-			}, 1000);
-		}
+		this._startClock();
 		this._stage = st;
 	},
 	progress(m) {
 		const pct = Math.max(0, Math.min(100, m.pct ?? 0));
 		$("dl-bar").style.width = `${pct}%`;
 		$("dl-num").textContent = m.total ? `${pct.toFixed(0)}% · ${(m.loaded / 1048576).toFixed(1)} / ${(m.total / 1048576).toFixed(1)} MB` : `${pct.toFixed(0)}%`;
+		// the gap this closes: once every byte is reported loaded, the library still has to write
+		// it into Cache Storage and hand off to the next stage \u2014 a huge file (e.g. a ~GB encoder)
+		// can fail that silently and sit here forever with the bar frozen at 100% and no clock
+		// running, since stage() was never called to start one.
+		if (pct >= 99.5 && m.total) this._startClock();
 	},
 	hide() { clearTimeout(this.timer); this.active = false; this._resetStage(); this.ctx = null; $("dl-alt").disabled = false; $("dl-overlay").hidden = true; }
 };
