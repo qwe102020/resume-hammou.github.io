@@ -1,0 +1,13 @@
+{
+  "name": "EEC Load Schedule Suite",
+  "short_name": "EEC Loads",
+  "description": "LV load schedules, cable sizing, short circuit, SLD and riser to IEC 60364 - Eng. Mohammed Bayoumi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9edf2",
+  "theme_color": "#1f5fbf",
+  "icons": [
+    { "src": "favicon.ico", "sizes": "256x256", "type": "image/x-icon" }
+  ]
+}
