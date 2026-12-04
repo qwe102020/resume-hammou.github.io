@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>SolidCraft</title>
+  <meta name="description" content="Open-source parametric CAD built in Rust. Desktop, browser, and MCP for AI agents.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://solidcraft.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolidCraft">
+  <meta property="og:title" content="SolidCraft: try it in your browser">
+  <meta property="og:description" content="Open-source parametric CAD built in Rust. Desktop, browser, and MCP for AI agents.">
+  <meta property="og:url" content="https://app.solidcraft.io/">
+  <meta property="og:image" content="https://docs.solidcraft.io/og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="SolidCraft: open-source parametric CAD built in Rust">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SolidCraft: try it in your browser">
+  <meta name="twitter:description" content="Open-source parametric CAD built in Rust. Desktop, browser, and MCP for AI agents.">
+  <meta name="twitter:image" content="https://docs.solidcraft.io/og.png">
+  <meta name="twitter:image:alt" content="SolidCraft: open-source parametric CAD built in Rust">
+  
+<script type="module">
+import init, * as bindings from './solidcraft-web-c034561340f0e98f.js';
+const wasm = await (async () => {
+  const parts = ['./solidcraft-web-c034561340f0e98f_bg.wasm.a', './solidcraft-web-c034561340f0e98f_bg.wasm.b', './solidcraft-web-c034561340f0e98f_bg.wasm.c', './solidcraft-web-c034561340f0e98f_bg.wasm.d', './solidcraft-web-c034561340f0e98f_bg.wasm.e', './solidcraft-web-c034561340f0e98f_bg.wasm.f', './solidcraft-web-c034561340f0e98f_bg.wasm.g', './solidcraft-web-c034561340f0e98f_bg.wasm.h', './solidcraft-web-c034561340f0e98f_bg.wasm.i', './solidcraft-web-c034561340f0e98f_bg.wasm.j', './solidcraft-web-c034561340f0e98f_bg.wasm.k', './solidcraft-web-c034561340f0e98f_bg.wasm.l', './solidcraft-web-c034561340f0e98f_bg.wasm.m'];
+  const bufs = await Promise.all(parts.map(p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.arrayBuffer(); })));
+  const total = bufs.reduce((n, b) => n + b.byteLength, 0);
+  const full = new Uint8Array(total);
+  let off = 0; for (const b of bufs) { full.set(new Uint8Array(b), off); off += b.byteLength; }
+  return init({ module_or_path: await WebAssembly.compile(full) });
+})();
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <!-- The Forms compute worker runs the app's own wasm (src/compute_worker.rs). -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- A drawing's Arabic, Korean and Chinese text: each fetched once, when a drawing needs it. -->
+  
+  
+  
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="./loading-634fa0b5b7122e99.css" integrity="sha384-EuibwuGPY0hN3v3JEwr5AseW2i3a78Qnn9XWAvrEjKKBcXZUC9na1ByzS/deLc21"/>
+  
+  <!-- Installable as an app (manifest.webmanifest); the icons are the Linux exports of the app mark. -->
+  <meta name="theme-color" content="#343840">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/32x32/io.tangencylabs.solidcraft.png">
+  <link rel="apple-touch-icon" href="icons/256x256/io.tangencylabs.solidcraft.png">
+  
+  
+  
+  
+  
+<link rel="modulepreload" href="./solidcraft-web-c034561340f0e98f.js" crossorigin="anonymous" integrity="sha384-s7yDQbxCb4PkfkwI5MDW0pG7z+yfmewFmYSwZj5ou9Va1T6dEa6iQSGfajra0xmA"><link rel="preload" href="./solidcraft-web-c034561340f0e98f_bg.wasm" crossorigin="anonymous" integrity="sha384-p7lIlyIMaG9jt+M4RyKJf6xeg57KdB5RMP+w/6q5aw349l+wmeEi1Zs6bmN/jqOQ" as="fetch" type="application/wasm"></head>
+<body>
+  <canvas id="solidcraft_canvas"></canvas>
+  <div id="solidcraft_loading" role="status"><img src="loading-logo.svg" alt=""><span class="sr-only">Loading SolidCraft&hellip;</span></div>
+  <script>
+    // Offline use and updates (sw.js; written into release builds by `cargo xtask web-offline`).
+    if ("serviceWorker" in navigator) {
+      // A first visit keeps its own download of the app's wasm for the worker, which keeps what its
+      // build's cache already holds (sw.js `keep()`), so the app isn't downloaded twice when the
+      // browser's HTTP cache can't hold it. Only bytes with the SHA-256 that build.json lists go into
+      // that build's cache; on any error the worker downloads them itself.
+      const fetchFirst = window.fetch, keeping = [];
+      const keepForWorker = async (response) => {
+        const base = new URL("./", location.href), file = response.url.slice(base.href.length);
+        const [build, body] = await Promise.all([fetchFirst("build.json", { cache: "no-store" }).then((r) => r.json()), response.arrayBuffer()]);
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", body));
+        const sha256 = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
+        if (!response.url.startsWith(base.href) || !build.files.some((f) => f.file === file && f.sha256 === sha256)) return;
+        const cache = await caches.open(`solidcraft-app ${base.pathname} ${build.version}`);
+        await cache.put(response.url, new Response(body, { headers: response.headers }));
+      };
+      if (!navigator.serviceWorker.controller) {
+        window.fetch = (...args) => {
+          const response = fetchFirst(...args);
+          keeping.push(response.then((r) => r.ok && r.url.endsWith(".wasm") && keepForWorker(r.clone())).catch(() => {}));
+          return response;
+        };
+      }
+      addEventListener("load", () => {
+        window.fetch = fetchFirst;
+        Promise.all(keeping).then(() => navigator.serviceWorker.register("sw.js")).catch(() => {});
+      });
+    }
+    // Install as an app: the browser's offer can come before the app runs, so it is kept here for
+    // the app's File ▸ Install app… item (src/install.rs). Installed, the browser makes no more offers.
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.solidcraftInstall = e; });
+    addEventListener("appinstalled", () => { window.solidcraftInstall = null; });
+  </script>
+</body>
+</html>
