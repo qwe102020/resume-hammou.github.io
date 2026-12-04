@@ -103,7 +103,14 @@
       const wasmUrl = new URL("effectcraft_web_bg.wasm", location.href);
       let module;
       try {
-        module = await WebAssembly.compileStreaming(fetch(wasmUrl));
+        module = await WebAssembly.compileStreaming((async () => {
+          const parts = ["effectcraft_web_bg.wasm.a", "effectcraft_web_bg.wasm.b", "effectcraft_web_bg.wasm.c", "effectcraft_web_bg.wasm.d", "effectcraft_web_bg.wasm.e", "effectcraft_web_bg.wasm.f"];
+          const bufs = await Promise.all(parts.map(p => fetch(new URL(p, location.href)).then(r => { if (!r.ok) throw new Error(p); return r.arrayBuffer(); })));
+          const total = bufs.reduce((n, b) => n + b.byteLength, 0);
+          const full = new Uint8Array(total);
+          let off = 0; for (const b of bufs) { full.set(new Uint8Array(b), off); off += b.byteLength; }
+          return new Response(full, { headers: { "content-type": "application/wasm" } });
+        })());
       } catch {
         module = await WebAssembly.compile(await (await fetch(wasmUrl)).arrayBuffer());
       }

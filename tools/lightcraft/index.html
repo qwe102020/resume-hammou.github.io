@@ -31,7 +31,14 @@
         .catch(() => new Uint8Array());
       // Compile once; the render workers (worker.js) instantiate the same compiled module.
       const [module, font] = await Promise.all([
-        WebAssembly.compileStreaming(fetch("./lightcraft_web_bg.wasm")),
+        WebAssembly.compileStreaming((async () => {
+        const parts = ["./lightcraft_web_bg.wasm.a", "./lightcraft_web_bg.wasm.b", "./lightcraft_web_bg.wasm.c"];
+        const bufs = await Promise.all(parts.map(p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.arrayBuffer(); })));
+        const total = bufs.reduce((n, b) => n + b.byteLength, 0);
+        const full = new Uint8Array(total);
+        let off = 0; for (const b of bufs) { full.set(new Uint8Array(b), off); off += b.byteLength; }
+        return new Response(full, { headers: { "content-type": "application/wasm" } });
+      })())),
         chineseFont,
       ]);
       globalThis.lightcraftModule = module;
