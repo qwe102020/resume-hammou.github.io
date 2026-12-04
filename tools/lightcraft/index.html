@@ -38,7 +38,7 @@
         const full = new Uint8Array(total);
         let off = 0; for (const b of bufs) { full.set(new Uint8Array(b), off); off += b.byteLength; }
         return new Response(full, { headers: { "content-type": "application/wasm" } });
-      })())),
+      })()),
         chineseFont,
       ]);
       globalThis.lightcraftModule = module;
