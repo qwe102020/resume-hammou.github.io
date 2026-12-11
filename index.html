@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hammou.net/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0f18'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%23ffb224' stroke-width='2.4'/%3E%3Cpath d='M22.6 10.5 13.4 22.2h5.4l-1.4 8.4 9.2-12.4h-5.4z' fill='%23ffb224'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hammou Abdelkader","alternateName":"profilio","jobTitle":"Freelance Electrical & Automation Engineer","url":"https://hammou.net/","email":"aek@hammou.net","telephone":"+213658454991","worksFor":{"@type":"Organization","name":"KAPACHIM S.A."},"sameAs":["https://www.linkedin.com/in/abdelkader-hammou"],"address":{"@type":"PostalAddress","addressLocality":"Oran","addressCountry":"Algeria"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hammou Abdelkader","alternateName":"profilio","jobTitle":"Freelance Electrical & Automation Engineer","url":"https://hammou.net/","email":"aek@hammou.net","worksFor":{"@type":"Organization","name":"KAPACHIM S.A."},"sameAs":["https://www.linkedin.com/in/abdelkader-hammou"],"address":{"@type":"PostalAddress","addressLocality":"Oran","addressCountry":"Algeria"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -363,6 +363,7 @@ html[dir="rtl"] .steps::before{transform-origin:right}
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);align-items:start}
 .ccards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ccards .ccard:last-child{grid-column:1/-1}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.25s;position:relative}
 .ccard:hover{border-color:color-mix(in srgb,var(--amber) 50%,transparent);transform:translateY(-3px)}
 .ccard .iconbox{width:38px;height:38px;border-radius:10px;margin-bottom:12px}
@@ -511,7 +512,6 @@ try{
     <symbol id="i-tex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0M3 7c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m15.8 15.8 5 5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 7 9-7"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5L8 9.5a13 13 0 0 0 6.5 6.5l1.5-2.5 5 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.2v.1M12 16.5v-4a2 2 0 0 1 4 0v4"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 1 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.5v-2h-12v12h2"/></symbol>
@@ -1010,11 +1010,6 @@ try{
         <b data-i18n="c.email">EMAIL</b><a href="mailto:aek@hammou.net">aek@hammou.net</a>
       </div>
       <div class="ccard">
-        <button type="button" class="copy" data-copy="+213658454991" data-i18n-aria="c.copy" aria-label="Copy phone number"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <div class="iconbox c"><svg aria-hidden="true"><use href="#i-phone"/></svg></div>
-        <b data-i18n="c.mobile">MOBILE</b><a href="tel:+213658454991" dir="ltr">0658 45 49 91</a>
-      </div>
-      <div class="ccard">
         <div class="iconbox v"><svg aria-hidden="true"><use href="#i-link"/></svg></div>
         <b data-i18n="c.linkedin">LINKEDIN</b><a href="https://www.linkedin.com/in/abdelkader-hammou" target="_blank" rel="noopener noreferrer">abdelkader-hammou</a>
       </div>
@@ -1146,7 +1141,7 @@ en:{
  tool19d:'PBR texture and material painting, based on TextureCraft.',
  'contact.kicker':'CONTACT','contact.title':"Let's wire something up",
  'contact.lead':'Tell me about your plant, your panel or your problem — I reply within 24 hours, in Arabic, French or English.',
- 'c.email':'EMAIL','c.mobile':'MOBILE','c.linkedin':'LINKEDIN','c.loc':'LOCATION','c.copy':'Copy','c.copied':'Copied to clipboard ✓',
+ 'c.email':'EMAIL','c.linkedin':'LINKEDIN','c.loc':'LOCATION','c.copy':'Copy','c.copied':'Copied to clipboard ✓',
  'form.name':'Your name','form.email':'Your email','form.msg':'Your message',
  'form.phName':'Your name','form.phEmail':'you@company.com','form.phMsg':'Plant, panel, problem — a few lines is enough.',
  'form.send':'Send message','form.note':'This form opens your email app with the message pre-filled — nothing is stored or sent to a third party.',
@@ -1230,7 +1225,7 @@ fr:{
  tool19d:'Peinture de textures PBR et matériaux, basée sur TextureCraft.',
  'contact.kicker':'CONTACT','contact.title':'Câblons quelque chose ensemble',
  'contact.lead':"Parlez-moi de votre usine, de votre tableau ou de votre problème — je réponds sous 24 h, en arabe, en français ou en anglais.",
- 'c.email':'EMAIL','c.mobile':'MOBILE','c.linkedin':'LINKEDIN','c.loc':'LOCALISATION','c.copy':'Copier','c.copied':'Copié ✓',
+ 'c.email':'EMAIL','c.linkedin':'LINKEDIN','c.loc':'LOCALISATION','c.copy':'Copier','c.copied':'Copié ✓',
  'form.name':'Votre nom','form.email':'Votre email','form.msg':'Votre message',
  'form.phName':'Votre nom','form.phEmail':'vous@entreprise.com','form.phMsg':'Usine, tableau, problème — quelques lignes suffisent.',
  'form.send':'Envoyer','form.note':"Ce formulaire ouvre votre application email avec le message pré-rempli — rien n'est stocké ni envoyé à un tiers.",
@@ -1314,7 +1309,7 @@ ar:{
  tool19d:'رسم خامات PBR ومواد، مبني على TextureCraft.',
  'contact.kicker':'اتصال','contact.title':'لنوصّل شيئاً معاً',
  'contact.lead':'حدثني عن مصنعك أو لوحتك أو مشكلتك — أرد خلال 24 ساعة، بالعربية أو الفرنسية أو الإنجليزية.',
- 'c.email':'البريد','c.mobile':'الهاتف','c.linkedin':'لينكدإن','c.loc':'الموقع','c.copy':'نسخ','c.copied':'تم النسخ ✓',
+ 'c.email':'البريد','c.linkedin':'لينكدإن','c.loc':'الموقع','c.copy':'نسخ','c.copied':'تم النسخ ✓',
  'form.name':'اسمك','form.email':'بريدك الإلكتروني','form.msg':'رسالتك',
  'form.phName':'اسمك','form.phEmail':'you@company.com','form.phMsg':'المصنع، اللوحة، المشكلة — بضعة أسطر تكفي.',
  'form.send':'أرسل الرسالة','form.note':'هذا النموذج يفتح تطبيق البريد لديك والرسالة جاهزة — لا يُخزَّن شيء ولا يُرسل إلى أي طرف ثالث.',
