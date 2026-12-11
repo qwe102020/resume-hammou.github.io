@@ -71,13 +71,13 @@ a{color:var(--cyan)}
 #bg{position:fixed;inset:0;z-index:-2}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain-o);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
-.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;will-change:transform;
   background:
     radial-gradient(38% 34% at 18% 12%,var(--glow-a),transparent 70%),
     radial-gradient(34% 30% at 86% 30%,var(--glow-c),transparent 70%),
-    radial-gradient(30% 28% at 55% 95%,var(--glow-g),transparent 70%);
-  animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(3%,2%) rotate(1.5deg)}}
+    radial-gradient(30% 28% at 55% 95%,var(--glow-g),transparent 70%)}
+.beam{position:fixed;inset:-40%;z-index:-2;pointer-events:none;will-change:transform;
+  background:linear-gradient(115deg,transparent 42%,color-mix(in srgb,var(--cyan) 7%,transparent) 50%,transparent 58%)}
 
 .skip{position:fixed;inset-inline-start:-9999px;top:calc(var(--nav-h) + 8px);z-index:999;padding:.6rem 1.1rem;
   background:var(--surface);color:var(--amber);border:1px solid var(--amber);border-radius:10px;font-weight:700;text-decoration:none}
@@ -117,7 +117,17 @@ nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.22)}
 
 /* hero */
 main{position:relative}
-section{padding:96px clamp(18px,6vw,84px);scroll-margin-top:calc(var(--nav-h) + 14px);max-width:1440px;margin:0 auto}
+section{padding:96px clamp(18px,6vw,84px);scroll-margin-top:calc(var(--nav-h) + 14px);max-width:1440px;margin:0 auto;position:relative;--sec:var(--amber)}
+#services{--sec:var(--cyan)}#process{--sec:var(--green)}#experience{--sec:var(--cyan)}
+#skills{--sec:var(--violet)}#contact{--sec:var(--green)}
+section + section{background-image:radial-gradient(62% 42% at 50% 0%,color-mix(in srgb,var(--sec) 5%,transparent),transparent 72%)}
+section + section::before{content:'';position:absolute;top:0;inset-inline:clamp(18px,6vw,84px);height:1px;
+  background:linear-gradient(90deg,transparent,var(--line2) 14%,var(--line2) 86%,transparent)}
+section + section::after{content:'';position:absolute;top:-2px;inset-inline-start:clamp(18px,6vw,84px);width:46px;height:5px;
+  border-radius:3px;background:var(--sec);filter:drop-shadow(0 0 8px var(--sec));opacity:0;animation:bus 7.5s linear infinite}
+@keyframes bus{0%{inset-inline-start:clamp(18px,6vw,84px);opacity:0}
+  10%{opacity:.9}88%{opacity:.9}
+  100%{inset-inline-start:calc(100% - clamp(18px,6vw,84px) - 46px);opacity:0}}
 .hero{min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(28px,4vw,64px);
   padding-top:calc(var(--nav-h) + 48px);padding-bottom:48px}
 .hero>*{min-width:0}
@@ -462,6 +472,7 @@ try{
 <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1497,6 +1508,7 @@ $('#contactForm').addEventListener('submit',e=>{
 
 /* ===== live rendering: background circuits + HMI panel ===== */
 const bg=$('#bg'),bctx=bg.getContext('2d');
+const aurora=$('.aurora'),beam=$('.beam');
 const spark=$('#spark'),sctx=spark.getContext('2d');
 const DPR=Math.min(devicePixelRatio||1,1.5);
 let palette={trace:'rgba(148,164,186,.075)',pulses:['#ffb224','#38c8f2','#3ddc84'],spark:'#38c8f2',sparkFill:'rgba(56,200,242,.14)',grid:'rgba(148,164,186,.12)',ink:'#e9f0fa'};
@@ -1663,12 +1675,19 @@ function tiltStep(){
 
 /* master loop */
 let rafId=null,lastT=0;
+function parallax(t){
+  const y=window.scrollY||0;
+  const dx=Math.sin(t/9000)*14,dy=Math.cos(t/11000)*10;
+  aurora.style.transform='translate3d('+dx+'px,'+(dy-y*0.04)+'px,0) rotate('+(dx*0.05)+'deg)';
+  beam.style.transform='translate3d('+(Math.sin(t/7000)*40)+'px,'+(-y*0.08)+'px,0)';
+}
 function frame(t){
   rafId=requestAnimationFrame(frame);
   if(document.hidden)return;
   const dt=Math.min(100,t-lastT);lastT=t;
   drawBg(t);
   drawGauges(t);
+  parallax(t);
   textAcc+=dt;sampleAcc+=dt;
   if(textAcc>250){textAcc=0;updateGaugeText();}
   if(sampleAcc>1000){sampleAcc=0;pushSample();drawSpark();}
@@ -1676,7 +1695,7 @@ function frame(t){
 }
 function startLoop(){if(rafId==null&&!RM.matches){lastT=performance.now();rafId=requestAnimationFrame(frame);}}
 function stopLoop(){if(rafId!=null){cancelAnimationFrame(rafId);rafId=null;}}
-function renderStatic(){drawBgOnce();drawGauges(0);updateGaugeText();drawSpark();}
+function renderStatic(){drawBgOnce();drawGauges(0);updateGaugeText();drawSpark();aurora.style.transform='';beam.style.transform='';}
 
 let resizeTimer;
 addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{sizeCanvases();if(RM.matches)renderStatic();else drawSpark();},150);});
