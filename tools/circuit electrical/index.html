@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n="meta.title">Circuit Studio — محاكي دوائر التحكم | Windows · Android · Web</title>
+  <meta name="description" id="meta-desc" content="Circuit Studio — محاكي دوائر التحكم الصناعية: ارسم الدائرة، شغّل التيار، وشاهد النتيجة لحظة بلحظة. حمّل نسخة Windows أو Android أو افتح النسخة Web مباشرة." />
+  <meta name="theme-color" content="#0b1009" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #0b1009;
+      --bg-soft: #10170d;
+      --panel: #151e10;
+      --panel-2: #1a2714;
+      --line: #26351b;
+      --btn-line: #5c7a2e;
+      --ink: #eef2e4;
+      --muted: #b6c3a6;
+      --accent: #c8e06a;
+      --accent-2: #94cf31;
+      --on-accent: #10160a;
+      --radius: 18px;
+      --radius-sm: 11px;
+      --pad-x: clamp(1.15rem, 4vw, 4.5rem);
+      --font-body: "Segoe UI", "Noto Sans Arabic", Tahoma, "Helvetica Neue", sans-serif;
+      --font-display: "Bahnschrift", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+      --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(55% 46% at 88% -4%, rgba(148, 207, 49, .17), transparent 62%),
+        radial-gradient(46% 38% at 0% 22%, rgba(200, 224, 106, .08), transparent 58%),
+        radial-gradient(60% 50% at 50% 110%, rgba(63, 82, 32, .28), transparent 65%),
+        linear-gradient(rgba(238, 242, 228, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(238, 242, 228, .035) 1px, transparent 1px);
+      background-size: auto, auto, auto, 38px 38px, 38px 38px;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 1rem;
+      top: .75rem;
+      z-index: 100;
+      padding: .65rem 1.1rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-220%);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 9, .78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(238, 242, 228, .08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #edf2e2;
+      box-shadow: 0 0 0 1px rgba(11, 16, 9, .25) inset;
+      flex: none;
+    }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name b {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+    .brand-name span {
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      margin-inline-start: auto;
+      font-size: .92rem;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: .35rem 0;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .nav a:hover { color: var(--ink); border-color: var(--accent); }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      flex: none;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 30, 16, .72);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      line-height: 1;
+      padding: .5rem .55rem;
+      min-width: 34px;
+      min-height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .ver-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .3rem .7rem;
+      border: 1px solid var(--btn-line);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: .74rem;
+      color: var(--accent);
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .ver-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    /* ---------- reveal ---------- */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .8s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: center;
+      padding-block: clamp(2.2rem, 5vw, 4.6rem) clamp(2.4rem, 5vw, 4.2rem);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: .74rem;
+      letter-spacing: .12em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent-2);
+      flex: none;
+    }
+    h1 {
+      font-size: clamp(1.95rem, 4vw, 3.4rem);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+    h1 .accent {
+      color: var(--accent);
+      position: relative;
+    }
+    h1 .accent::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -.12em;
+      height: .09em;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: .75;
+    }
+    .lede {
+      max-width: 46ch;
+      margin-top: 1.25rem;
+      font-size: clamp(1rem, 1.25vw, 1.14rem);
+      color: var(--muted);
+    }
+    .ticks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem .65rem;
+      margin-top: 1.35rem;
+    }
+    .ticks li {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      padding: .28rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 30, 16, .6);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .ticks li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- download deck: the 3 buttons ---------- */
+    .deck {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+      margin-top: 1.9rem;
+    }
+    .dl-card { display: flex; flex-direction: column; min-width: 0; }
+    .dl-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      flex: 1;
+      min-height: 190px;
+      padding: 1rem 1rem .95rem;
+      border: 1px solid var(--btn-line);
+      border-radius: var(--radius);
+      background: linear-gradient(170deg, rgba(26, 39, 20, .95), rgba(14, 21, 11, .95));
+      color: var(--ink);
+      text-decoration: none;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform .28s var(--ease), border-color .25s ease, box-shadow .3s ease, background .25s ease;
+    }
+    .dl-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(120% 80% at 50% -20%, rgba(200, 224, 106, .20), transparent 62%);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .dl-btn:hover, .dl-btn:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 38px -16px rgba(200, 224, 106, .38);
+    }
+    .dl-btn:hover::before, .dl-btn:focus-visible::before { opacity: 1; }
+    .dl-btn:active { transform: translateY(-1px); }
+
+    .dl-btn--win {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .dl-btn--win::before { display: none; }
+    .dl-btn--win:hover, .dl-btn--win:focus-visible {
+      background: #d4ea7c;
+      box-shadow: 0 18px 40px -14px rgba(200, 224, 106, .55);
+    }
+    .dl-btn--win .dl-kicker,
+    .dl-btn--win .dl-file,
+    .dl-btn--win .dl-meta { color: rgba(16, 22, 10, .78); }
+    .dl-btn--win .dl-icon { background: var(--on-accent); color: var(--accent); }
+    .dl-btn--win .dl-led { background: var(--on-accent); box-shadow: none; }
+    .dl-btn--win .dl-arrow { background: var(--on-accent); color: var(--accent); }
+
+    .dl-top { display: flex; align-items: center; justify-content: space-between; }
+    .dl-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--btn-line);
+      color: var(--accent);
+    }
+    .dl-icon svg { width: 21px; height: 21px; }
+    .dl-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 224, 106, .14), 0 0 12px rgba(200, 224, 106, .7);
+    }
+    .dl-kicker {
+      margin-top: .35rem;
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .14em;
+      color: var(--accent-2);
+    }
+    .dl-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .dl-file {
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      line-height: 1.5;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .dl-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-top: auto;
+      padding-top: .55rem;
+      border-top: 1px solid rgba(200, 224, 106, .22);
+    }
+    .dl-btn--win .dl-foot { border-top-color: rgba(16, 22, 10, .22); }
+    .dl-meta {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent);
+    }
+    .dl-arrow {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(200, 224, 106, .12);
+      border: 1px solid rgba(200, 224, 106, .45);
+      color: var(--accent);
+      transition: transform .25s var(--ease), background .25s ease;
+    }
+    .dl-arrow svg { width: 15px; height: 15px; }
+    .dl-btn:hover .dl-arrow, .dl-btn:focus-visible .dl-arrow {
+      background: var(--accent);
+      color: var(--on-accent);
+      transform: translateX(-4px);
+    }
+    .dl-btn--win:hover .dl-arrow, .dl-btn--win:focus-visible .dl-arrow {
+      background: var(--on-accent);
+      color: var(--accent);
+    }
+    html[dir="ltr"] .dl-arrow svg { transform: scaleX(-1); }
+    html[dir="ltr"] .dl-btn:hover .dl-arrow,
+    html[dir="ltr"] .dl-btn:focus-visible .dl-arrow { transform: translateX(4px); }
+    .dl-sub {
+      margin-top: .55rem;
+      padding-inline: .15rem;
+      font-size: .74rem;
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .dl-inline {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .deck-note {
+      margin-top: 1.1rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .deck-note code {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--accent);
+      background: rgba(200, 224, 106, .08);
+      border: 1px solid rgba(200, 224, 106, .2);
+      border-radius: 6px;
+      padding: .05rem .35rem;
+    }
+
+    /* ---------- schematic visual ---------- */
+    .hero-visual { perspective: 1200px; min-width: 0; }
+    .schematic {
+      --rx: 0deg;
+      --ry: 0deg;
+      position: relative;
+      border: 1px solid var(--btn-line);
+      border-radius: 22px;
+      background:
+        linear-gradient(165deg, rgba(26, 39, 20, .96), rgba(10, 15, 8, .98));
+      box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(200, 224, 106, .05) inset;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .25s ease-out;
+      will-change: transform;
+      overflow: hidden;
+    }
+    .schematic::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: .7;
+    }
+    .schematic-bar {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .75rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 9, .5);
+    }
+    .dots { display: inline-flex; gap: .35rem; }
+    .dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--btn-line);
+    }
+    .dots i:nth-child(2) { background: #6f8a3e; }
+    .dots i:nth-child(3) { background: var(--accent); }
+    .schematic-name {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-inline-start: auto;
+      padding: .2rem .6rem;
+      border: 1px solid rgba(200, 224, 106, .35);
+      border-radius: 999px;
+      background: rgba(200, 224, 106, .08);
+      font-size: .7rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .live-chip .led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    .ckt-wrap { padding: .6rem .8rem .2rem; }
+    .ckt { width: 100%; height: auto; }
+    .ckt .gridbg { fill: none; }
+    .ckt .wire {
+      fill: none;
+      stroke: #b9c9a0;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ckt .rail line { stroke: #e6ecd8; stroke-width: 3; stroke-linecap: round; }
+    .ckt .sym {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ckt .comp-path { fill: rgba(11, 16, 9, .92); }
+    .ckt .dot { fill: #eef2e4; }
+    .ckt .lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: #a9b79a;
+      letter-spacing: .04em;
+    }
+    .ckt .lbl-accent { fill: var(--accent); }
+    .ckt .big {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      fill: #f2f6e8;
+      letter-spacing: .02em;
+    }
+    .ckt .small {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      fill: #a9b79a;
+    }
+    .ckt .pulse {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 6 38;
+      animation: flow 2.4s linear infinite;
+    }
+    .ckt .p2 { animation-delay: -1.2s; }
+    .ckt .coil-ring { animation: coil 2.4s ease-in-out infinite; }
+    .ckt .rotor {
+      transform-origin: 378px 268px;
+      transform-box: view-box;
+      animation: spin 4.5s linear infinite;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-dasharray: 5 9;
+      opacity: .9;
+    }
+    .schematic-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem .5rem;
+      justify-content: space-between;
+      padding: .7rem 1rem .95rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .schematic-foot span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+    .schematic-foot i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(200, 224, 106, .8);
+    }
+
+    /* ---------- sections shared ---------- */
+    section { scroll-margin-top: 88px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+    .section-note {
+      max-width: 38ch;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    /* ---------- features bento ---------- */
+    .features { padding-block: clamp(2.4rem, 5vw, 4.4rem); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .fcard {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      padding: clamp(1.25rem, 2.4vw, 1.9rem);
+      background: linear-gradient(170deg, rgba(22, 32, 16, .98), rgba(13, 19, 10, .98));
+      min-width: 0;
+      transition: background .3s ease;
+    }
+    .fcard:hover { background: linear-gradient(170deg, rgba(27, 40, 20, .98), rgba(14, 21, 11, .98)); }
+    .fcard--wide { grid-column: span 3; }
+    .fcard--third { grid-column: span 2; }
+    .fnum {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      color: var(--accent-2);
+    }
+    .fcard h3 {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .fcard h3 svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+    .fcard p {
+      font-size: .92rem;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+    .fcard p b { color: var(--ink); font-weight: 600; }
+
+    .sym-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+    .sym-chip {
+      flex: 1 1 96px;
+      min-width: 0;
+      padding: .5rem .55rem .4rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(11, 16, 9, .55);
+    }
+    .sym-chip svg { width: 100%; height: 42px; }
+    .sym-chip svg .s { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sym-chip svg .w { fill: none; stroke: #b9c9a0; stroke-width: 1.6; stroke-linecap: round; }
+    .sym-chip svg .d { fill: #eef2e4; }
+    .sym-chip span {
+      display: block;
+      margin-top: .25rem;
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      text-align: center;
+    }
+    .wave-box {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+    .wave-box svg { width: 100%; height: 62px; }
+    .wave-box .wv { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 2.6s var(--ease) forwards; }
+    .wave-box .wv2 { fill: none; stroke: rgba(200, 224, 106, .35); stroke-width: 1.4; stroke-dasharray: 4 6; }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(16, 23, 13, .65);
+    }
+    .spec-strip div {
+      padding: .95rem 1.1rem;
+      border-inline-start: 1px solid var(--line);
+    }
+    .spec-strip div:first-child { border-inline-start: 0; }
+    .spec-strip dt, .spec-strip .k {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .13em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+    .spec-strip dd, .spec-strip .v {
+      margin: .25rem 0 0;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+
+    /* ---------- steps ---------- */
+    .steps { padding-block: clamp(1.8rem, 4vw, 3.6rem) clamp(2.6rem, 5vw, 4.6rem); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .step {
+      padding: 1.3rem 1.3rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(175deg, rgba(21, 30, 16, .9), rgba(12, 18, 9, .9));
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .85rem;
+    }
+    .step-head svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+    .step-head h3 { font-size: 1.02rem; font-weight: 700; }
+    .step-head .tag {
+      margin-inline-start: auto;
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      letter-spacing: .12em;
+      color: var(--accent-2);
+      direction: ltr;
+      white-space: nowrap;
+    }
+    .step ol { counter-reset: st; display: grid; gap: .55rem; }
+    .step li {
+      position: relative;
+      padding-inline-start: 2rem;
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .step li::before {
+      counter-increment: st;
+      content: counter(st);
+      position: absolute;
+      inset-inline-start: 0;
+      top: .05rem;
+      display: grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 6px;
+      border: 1px solid var(--btn-line);
+      background: rgba(200, 224, 106, .07);
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      color: var(--accent);
+    }
+    .step li b { color: var(--ink); font-weight: 600; }
+    .step-note {
+      margin-top: .9rem;
+      padding-top: .75rem;
+      border-top: 1px dashed var(--line);
+      font-size: .76rem;
+      color: var(--muted);
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid rgba(238, 242, 228, .08);
+      padding-block: 1.5rem 2rem;
+    }
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .foot-brand { display: inline-flex; align-items: center; gap: .6rem; }
+    .foot-brand img { width: 28px; height: 28px; border-radius: 7px; background: #edf2e2; padding: 2px; }
+    .foot-brand b { color: var(--ink); font-family: var(--font-display); }
+    .foot-meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+    .foot-meta span { white-space: nowrap; }
+    .foot-meta .mono { font-family: var(--font-mono); font-size: .7rem; direction: ltr; }
+
+    /* ---------- animations ---------- */
+    @keyframes flow { to { stroke-dashoffset: -88; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes coil { 0%, 100% { stroke: #c8e06a; } 50% { stroke: #f0f7c8; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-copy { max-width: 780px; }
+      .hero-visual { max-width: 640px; width: 100%; margin-inline: auto; }
+      .lede { max-width: 60ch; }
+    }
+    @media (max-width: 960px) {
+      .ver-chip { display: none; }
+    }
+    @media (max-width: 860px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fcard--wide, .fcard--third { grid-column: span 1; }
+      .fcard--wide { grid-column: span 2; }
+      .fcard--third:nth-of-type(5) { grid-column: span 2; }
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-strip div:nth-child(3) { border-inline-start: 0; }
+      .spec-strip div:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .steps-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .top-actions { margin-inline-start: auto; }
+      .deck { grid-template-columns: minmax(0, 1fr); }
+      .dl-btn { min-height: 0; }
+      h1 .accent::after { display: none; }
+    }
+    @media (max-width: 620px) {
+      .features-grid { grid-template-columns: minmax(0, 1fr); }
+      .fcard--wide, .fcard--third, .fcard--third:nth-of-type(5) { grid-column: auto; }
+      .hero { padding-top: 1.6rem; }
+      .dl-top { align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .brand-name span { display: none; }
+    }
+    @media (max-width: 360px) {
+      :root { --pad-x: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .ckt .pulse, .ckt .coil-ring, .ckt .rotor, .live-chip .led, .ver-chip::before, .wave-box .wv { animation: none; }
+      .wave-box .wv { stroke-dashoffset: 0; }
+      .schematic { transition: none; }
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#downloads" data-i18n="skip">تخطَّ إلى روابط التحميل</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Circuit Studio — الصفحة الرئيسية" data-i18n-aria="aria.home">
+        <span class="brand-mark"><img src="assets/logo.png" width="34" height="34" alt="" /></span>
+        <span class="brand-name">
+          <b>Circuit Studio</b>
+          <span>Control Circuit Simulator</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي" data-i18n-aria="aria.nav">
+        <a href="#downloads" data-i18n="nav.download">التحميل</a>
+        <a href="#features" data-i18n="nav.features">المزايا</a>
+        <a href="#start" data-i18n="nav.start">طريقة التشغيل</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="true" lang="ar" aria-label="العربية">AR</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+        </div>
+        <span class="ver-chip" dir="ltr" aria-label="الإصدار 1.4.9" data-i18n-aria="aria.ver">v1.4.9 · PRO</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">محاكي دوائر التحكم الصناعية</p>
+        <h1 id="hero-title" class="reveal" style="--d:70ms">
+          <span data-i18n="hero.h1a">لوحتك الكهربائية،</span><br />
+          <span class="accent" data-i18n="hero.h1b">من الفكرة إلى التشغيل.</span>
+        </h1>
+        <p class="lede reveal" style="--d:140ms" data-i18n="hero.lede">
+          ارسم دوائر التحكم، جرّب منطق التشغيل والتلامسات، وشاهد التيار يتحرك في الزمن الحقيقي —
+          على Windows أو Android أو مباشرةً من المتصفح.
+        </p>
+        <ul class="ticks reveal" style="--d:190ms" aria-label="خصائص سريعة" data-i18n-aria="aria.ticks">
+          <li data-i18n="hero.t1">3 منصات</li>
+          <li data-i18n="hero.t2">4 لغات</li>
+          <li data-i18n="hero.t3">يعمل دون إنترنت</li>
+          <li data-i18n="hero.t4">Pro كامل</li>
+        </ul>
+
+        <div id="downloads" class="deck reveal" style="--d:250ms" role="group" aria-label="روابط التحميل والتشغيل" data-i18n-aria="aria.deck">
+          <!-- 1) Windows EXE -->
+          <div class="dl-card">
+            <a class="dl-btn dl-btn--win" href="downloads/Control-Circuit-Simulator-1.4.9-Setup.exe" download aria-label="تحميل نسخة Windows — EXE بحجم 2.73 ميجابايت" data-i18n-aria="card.win.aria">
+              <span class="dl-top">
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                    <path d="M2.5 4.4 10.6 3.3v7.8H2.5V4.4Zm9 0L21.5 2.4v8.7h-10V4.4ZM2.5 12.1h8.1v7.8L2.5 18.8v-6.7Zm9 0h10v8.7l-10-1.1v-7.6Z"/>
+                  </svg>
+                </span>
+                <span class="dl-led" aria-hidden="true"></span>
+              </span>
+              <span class="dl-kicker" lang="en">WINDOWS · x64</span>
+              <strong class="dl-title" data-i18n="card.win.title">تحميل نسخة Windows</strong>
+              <span class="dl-file" lang="en">Control-Circuit-Simulator-1.4.9-Setup.exe</span>
+              <span class="dl-foot">
+                <span class="dl-meta" lang="en">EXE · 2.73 MB</span>
+                <span class="dl-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                </span>
+              </span>
+            </a>
+            <p class="dl-sub" data-i18n="card.win.sub">مثبّت NSIS لويندوز 10/11 — يتطلب WebView2 (مثبَّت على أغلب الأجهزة).</p>
+          </div>
+
+          <!-- 2) Android APK -->
+          <div class="dl-card">
+            <a class="dl-btn" href="downloads/Circuit-Studio-1.4.9-Android.apk" download aria-label="تحميل تطبيق Android APK — 8.27 ميجابايت" data-i18n-aria="card.apk.aria">
+              <span class="dl-top">
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M7 10.5a5 5 0 0 1 10 0v6.2a1.8 1.8 0 0 1-1.8 1.8H8.8A1.8 1.8 0 0 1 7 16.7v-6.2Z"/>
+                    <path d="M8.6 6.1 7.2 4.2M15.4 6.1l1.4-1.9"/>
+                    <circle cx="9.7" cy="10.7" r=".7" fill="currentColor" stroke="none"/>
+                    <circle cx="14.3" cy="10.7" r=".7" fill="currentColor" stroke="none"/>
+                    <path d="M9.5 20.5v1.3M14.5 20.5v1.3"/>
+                  </svg>
+                </span>
+                <span class="dl-led" aria-hidden="true"></span>
+              </span>
+              <span class="dl-kicker" lang="en">ANDROID · ARM64</span>
+              <strong class="dl-title" data-i18n="card.apk.title">تحميل APK</strong>
+              <span class="dl-file" lang="en">Circuit-Studio-1.4.9-Android.apk</span>
+              <span class="dl-foot">
+                <span class="dl-meta" lang="en">APK · 8.27 MB</span>
+                <span class="dl-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                </span>
+              </span>
+            </a>
+            <p class="dl-sub" data-i18n="card.apk.sub">أندرويد 7.0 فأحدث — فعّل «تثبيت من مصادر غير معروفة» إذا طُلب منك.</p>
+          </div>
+
+          <!-- 3) Web version -->
+          <div class="dl-card">
+            <a class="dl-btn" href="web/index.html" target="_blank" rel="noopener" aria-label="افتح النسخة Web في تبويب جديد" data-i18n-aria="card.web.aria">
+              <span class="dl-top">
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3.4 9.5h17.2M3.4 14.5h17.2M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/>
+                  </svg>
+                </span>
+                <span class="dl-led" aria-hidden="true"></span>
+              </span>
+              <span class="dl-kicker" lang="en">WEB · BROWSER</span>
+              <strong class="dl-title" data-i18n="card.web.title">افتح النسخة Web</strong>
+              <span class="dl-file" data-i18n="card.web.file">بدون تثبيت — يفتح في تبويب جديد</span>
+              <span class="dl-foot">
+                <span class="dl-meta" lang="en">HTML · READY NOW</span>
+                <span class="dl-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                </span>
+              </span>
+            </a>
+            <p class="dl-sub" data-i18n-html="card.web.sub">أو <a class="dl-inline" href="downloads/Circuit-Studio-1.4.9-Web.zip" download>نزّل ملف ZIP (1.27 MB)</a> للاستضافة الذاتية.</p>
+          </div>
+        </div>
+
+        <p class="deck-note reveal" style="--d:310ms" data-i18n-html="hero.note">
+          كل الملفات محلية وتعمل دون اتصال — لا حسابات ولا اشتراكات. الإصدار <code>1.4.9</code>.
+        </p>
+      </div>
+
+      <!-- Schematic visual -->
+      <div class="hero-visual reveal" style="--d:210ms">
+        <div class="schematic" id="schematic">
+          <div class="schematic-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="schematic-name" lang="en">control_circuit.kts</span>
+            <span class="live-chip"><i class="led" aria-hidden="true"></i> <span data-i18n="sim.live">محاكاة حية</span></span>
+          </div>
+          <div class="ckt-wrap">
+            <svg class="ckt" viewBox="0 0 560 440" role="img" aria-labelledby="ckt-title ckt-desc">
+              <title id="ckt-title" data-i18n="ckt.title">دائرة تحكم كلاسيكية لمحرك ثلاثي الأطوار</title>
+              <desc id="ckt-desc" data-i18n="ckt.desc">خط L وN، قاطع QF1، زر إيقاف، زر تشغيل مع تلامس تثبيت KM1، ملف كونتاكتور KM1، قاطع حراري F1، ومحرك M1.</desc>
+              <defs>
+                <pattern id="grid28" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0v28" fill="none" stroke="rgba(238,242,228,.055)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="560" height="440" fill="url(#grid28)"/>
+
+              <!-- rails -->
+              <g class="rail">
+                <line x1="72" y1="40" x2="72" y2="398"/>
+                <line x1="488" y1="40" x2="488" y2="398"/>
+              </g>
+              <text x="72" y="26" class="lbl lbl-accent" text-anchor="middle">L</text>
+              <text x="488" y="26" class="lbl lbl-accent" text-anchor="middle">N</text>
+
+              <!-- ============ rung 1 : control ============ -->
+              <path class="wire" d="M72 128H128"/>
+              <rect class="comp-path sym" x="128" y="116" width="38" height="24" rx="4"/>
+              <path class="sym" d="M136 133l22-10"/>
+              <text x="147" y="106" class="lbl" text-anchor="middle">QF1</text>
+              <path class="wire" d="M166 128H206"/>
+
+              <!-- STOP push button (NC) -->
+              <circle class="dot" cx="206" cy="128" r="3.2"/>
+              <path class="sym" d="M206 128l30-10"/>
+              <path class="sym" d="M221 108v10"/>
+              <path class="sym" d="M211 108h20"/>
+              <circle class="dot" cx="240" cy="128" r="3.2"/>
+              <text x="223" y="155" class="lbl" text-anchor="middle">STOP</text>
+              <path class="wire" d="M240 128H262"/>
+
+              <!-- START / hold parallel block -->
+              <path class="wire" d="M262 128V102M262 128v26M342 102v26M342 154v-26"/>
+              <path class="wire" d="M262 102H282"/>
+              <circle class="dot" cx="285" cy="102" r="3.2"/>
+              <path class="sym" d="M285 102l22-9"/>
+              <circle class="dot" cx="315" cy="102" r="3.2"/>
+              <path class="wire" d="M315 102H342"/>
+              <text x="300" y="83" class="lbl" text-anchor="middle">START</text>
+              <path class="wire" d="M262 154H282"/>
+              <circle class="dot" cx="285" cy="154" r="3.2"/>
+              <path class="sym" d="M285 154l22-9"/>
+              <circle class="dot" cx="315" cy="154" r="3.2"/>
+              <path class="wire" d="M315 154H342"/>
+              <text x="300" y="177" class="lbl" text-anchor="middle">KM1</text>
+              <path class="wire" d="M342 128H384"/>
+
+              <!-- coil KM1 -->
+              <circle class="comp-path sym coil-ring" cx="408" cy="128" r="24"/>
+              <text x="408" y="132" class="lbl lbl-accent" text-anchor="middle">KM1</text>
+              <path class="wire" d="M432 128H488"/>
+
+              <!-- ============ rung 2 : power ============ -->
+              <path class="wire" d="M72 268H150"/>
+              <circle class="dot" cx="153" cy="268" r="3.2"/>
+              <path class="sym" d="M153 268l24-10"/>
+              <circle class="dot" cx="185" cy="268" r="3.2"/>
+              <text x="169" y="247" class="lbl" text-anchor="middle">KM1</text>
+              <path class="wire" d="M185 268H246"/>
+
+              <!-- thermal overload F1 -->
+              <rect class="comp-path sym" x="246" y="256" width="42" height="24" rx="4"/>
+              <path class="sym" d="M254 274l26-12"/>
+              <text x="267" y="246" class="lbl" text-anchor="middle">F1</text>
+              <path class="wire" d="M288 268H342"/>
+
+              <!-- motor M1 -->
+              <circle class="comp-path sym" cx="378" cy="268" r="36"/>
+              <circle class="rotor" cx="378" cy="268" r="43"/>
+              <text x="378" y="266" class="big" text-anchor="middle">M</text>
+              <text x="378" y="283" class="small" text-anchor="middle">3~</text>
+              <text x="378" y="326" class="lbl" text-anchor="middle">M1</text>
+              <path class="wire" d="M414 268H488"/>
+
+              <!-- animated current pulses -->
+              <path class="pulse" d="M72 128H488"/>
+              <path class="pulse p2" d="M72 268H488"/>
+
+              <!-- footer annotations -->
+              <text x="72" y="424" class="lbl">220 V · 50 Hz</text>
+              <text x="488" y="424" class="lbl" text-anchor="end">LADDER / RUNG 1–2</text>
+            </svg>
+          </div>
+          <div class="schematic-foot" aria-hidden="true">
+            <span><i></i> KM1: ON</span>
+            <span>M1: 1430 rpm</span>
+            <span>I: 4.2 A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features wrap" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal" data-i18n="features.eyebrow">مواصفات</p>
+          <h2 id="features-title" class="reveal" style="--d:60ms" data-i18n="features.title">كل ما تحتاجه للوحة التحكم.</h2>
+        </div>
+        <p class="section-note reveal" style="--d:120ms" data-i18n="features.note">
+          محرك محاكاة كامل بأربع لغات — من أول سلك حتى تشغيل المحرك.
+        </p>
+      </div>
+
+      <div class="features-grid reveal" style="--d:100ms">
+        <article class="fcard fcard--wide">
+          <span class="fnum">01 / EDITOR</span>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="M13.5 7.5l3 3"/></svg>
+            <span data-i18n="f1.title">محرر دوائر مرسوم بدقة</span>
+          </h3>
+          <p data-i18n-html="f1.p">
+            أضف العناصر من المكتبة، وصّل الأسلاك، دوّر وانسخ، واضبط <b>الشبكة والالتقاط التلقائي</b>.
+            تراجع/إعادة كامل، لوحة خصائص لكل عنصر، وأدوات رسم متعددة الأسلاك والمستطيلات والنصوص.
+          </p>
+          <div class="sym-row" aria-hidden="true">
+            <div class="sym-chip">
+              <svg viewBox="0 0 96 42" focusable="false">
+                <path class="w" d="M6 21h22M68 21h22"/>
+                <circle class="d" cx="31" cy="21" r="2.6"/>
+                <path class="s" d="M31 21l28-11"/>
+                <circle class="d" cx="65" cy="21" r="2.6"/>
+              </svg>
+              <span data-i18n="sym.nc">تلامس NO</span>
+            </div>
+            <div class="sym-chip">
+              <svg viewBox="0 0 96 42" focusable="false">
+                <path class="w" d="M6 21h27M63 21h27"/>
+                <circle class="s" cx="48" cy="21" r="15"/>
+                <path class="s" d="M41 26c4.5-10 9.5-10 14 0"/>
+              </svg>
+              <span data-i18n="sym.coil">ملف KM1</span>
+            </div>
+            <div class="sym-chip">
+              <svg viewBox="0 0 96 42" focusable="false">
+                <path class="w" d="M6 21h27M63 21h27"/>
+                <circle class="s" cx="48" cy="21" r="15"/>
+                <path class="s" d="M39 12l18 18M57 12 39 30"/>
+              </svg>
+              <span data-i18n="sym.lamp">لمبة HL1</span>
+            </div>
+            <div class="sym-chip">
+              <svg viewBox="0 0 96 42" focusable="false">
+                <path class="w" d="M6 21h26M64 21h26"/>
+                <circle class="s" cx="48" cy="21" r="16"/>
+                <text x="48" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#c8e06a">M</text>
+              </svg>
+              <span data-i18n="sym.motor">محرك M1</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="fcard fcard--wide">
+          <span class="fnum">02 / SIMULATION</span>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h4l2.5-7 4.5 14 3-7h5"/></svg>
+            <span data-i18n="f2.title">محاكاة في الزمن الحقيقي</span>
+          </h3>
+          <p data-i18n-html="f2.p">
+            شغّل الدائرة وشاهد <b>التيار يسري عبر الأسلاك</b>، وحالات الكونتاكتورات واللمبات
+            والتايمرات لحظة بلحظة. جرّب منطق التشغيل والإيقاف والتلامس المتبادل قبل التوصيل الفعلي.
+          </p>
+          <div class="wave-box" aria-hidden="true">
+            <svg viewBox="0 0 360 62" preserveAspectRatio="none" focusable="false">
+              <path class="wv2" d="M2 40h356"/>
+              <path class="wv" d="M2 40h46V18h64v22h42V10h58v30h40V22h64v18h40"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="fcard fcard--third">
+          <span class="fnum">03 / PLC</span>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14M10 5v14M3 8h7M3 12h7M3 16h7"/><circle cx="17" cy="8" r="2"/><circle cx="17" cy="16" r="2"/><path d="M10 8h5M10 16h5"/></svg>
+            <span data-i18n="f3.title">PLC Program</span>
+          </h3>
+          <p data-i18n-html="f3.p">ابنِ برنامج التحكم المنطقي وسلّط الضوء على الخطوات النشطة وحالات الخطأ.</p>
+        </article>
+
+        <article class="fcard fcard--third">
+          <span class="fnum">04 / REALISTIC</span>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/></svg>
+            <span data-i18n="f4.title">Realistic View</span>
+          </h3>
+          <p data-i18n-html="f4.p">نافذة عرض واقعية للوحة والمكوّنات بأسلوب SVG خفيف داخل نافذة مستقلة.</p>
+        </article>
+
+        <article class="fcard fcard--third">
+          <span class="fnum">05 / LIBRARY</span>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+            <span data-i18n="f5.title">مكتبة عناصر وأمثلة</span>
+          </h3>
+          <p data-i18n-html="f5.p">مكوّنات جاهزة للمنازل والصناعة، أمثلة تبدأ بها في ثانية، وزر Explain لشرح الدائرة.</p>
+        </article>
+      </div>
+
+      <dl class="spec-strip reveal" style="--d:150ms">
+        <div>
+          <dt class="k" data-i18n="spec.k1">الإصدار</dt>
+          <dd class="v" lang="en" dir="ltr">v1.4.9</dd>
+        </div>
+        <div>
+          <dt class="k" data-i18n="spec.k2">اللغات</dt>
+          <dd class="v" data-i18n="spec.v2">العربية · English · Français · Svenska</dd>
+        </div>
+        <div>
+          <dt class="k" data-i18n="spec.k3">التصدير</dt>
+          <dd class="v" data-i18n="spec.v3">تقارير PDF + صور PNG</dd>
+        </div>
+        <div>
+          <dt class="k" data-i18n="spec.k4">الاتصال</dt>
+          <dd class="v" data-i18n="spec.v4">غير مطلوب — يعمل دون إنترنت</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= STEPS ================= -->
+    <section class="steps wrap" id="start" aria-labelledby="steps-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal" data-i18n="steps.eyebrow">طريقة التشغيل</p>
+          <h2 id="steps-title" class="reveal" style="--d:60ms" data-i18n="steps.title">ثلاث خطوات وتبدأ الرسم.</h2>
+        </div>
+        <p class="section-note reveal" style="--d:120ms" data-i18n="steps.note">اختر منصتك — كل نسخة تعمل بذاتها دون إنترنت.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step reveal" style="--d:80ms">
+          <div class="step-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M8 20h8M12 17v3"/></svg>
+            <h3>Windows</h3>
+            <span class="tag" lang="en">EXE · x64</span>
+          </div>
+          <ol>
+            <li data-i18n-html="steps.win1">نزّل <b>Setup.exe</b> من الزر أعلاه.</li>
+            <li data-i18n-html="steps.win2">شغّله واتبع خطوات التثبيت (NSIS).</li>
+            <li data-i18n-html="steps.win3">افتح <b>Control Circuit Simulator</b> من قائمة ابدأ.</li>
+          </ol>
+          <p class="step-note" data-i18n="steps.win-note">قد يعرض SmartScreen تحذيرًا لأن المثبّت غير موقّع — اختر «مزيد من المعلومات ← تشغيل على أي حال».</p>
+        </article>
+
+        <article class="step reveal" style="--d:140ms">
+          <div class="step-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 5.5h3M11 18.5h2"/></svg>
+            <h3>Android</h3>
+            <span class="tag" lang="en">APK · ARM64</span>
+          </div>
+          <ol>
+            <li data-i18n-html="steps.apk1">نزّل ملف <b>APK</b> على الهاتف.</li>
+            <li data-i18n-html="steps.apk2">فعّل «تثبيت تطبيقات غير معروفة» للمتصفح أو مدير الملفات.</li>
+            <li data-i18n-html="steps.apk3">ثبّت التطبيق ثم افتحه — أندرويد 7.0 فأحدث.</li>
+          </ol>
+          <p class="step-note" data-i18n="steps.apk-note">النسخة موقّعة v2 ومبنية لمعمارية arm64-v8a (أغلب الهواتف الحديثة).</p>
+        </article>
+
+        <article class="step reveal" style="--d:200ms">
+          <div class="step-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            <h3>Web</h3>
+            <span class="tag" lang="en">HTML · NO INSTALL</span>
+          </div>
+          <ol>
+            <li data-i18n-html="steps.web1">اضغط <b>«افتح النسخة Web»</b> — يفتح التطبيق مباشرة في تبويب جديد.</li>
+            <li data-i18n-html="steps.web2">لا يحتاج تثبيتًا ولا اتصالًا بالإنترنت بعد فتحه.</li>
+            <li data-i18n-html="steps.web3">للاستضافة الذاتية: نزّل ZIP وفكّه على أي خادم ملفات ثابت.</li>
+          </ol>
+          <p class="step-note" data-i18n-html="steps.web-note">يعمل أيضًا بفتح <b>web/index.html</b> بالنقر المزدوج بعد فك الـ ZIP.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <img src="assets/logo.png" width="28" height="28" alt="" />
+        <span><b>Circuit Studio</b> · <span data-i18n="footer.tag">محاكي دوائر التحكم</span> — <span lang="en">v1.4.9</span></span>
+      </div>
+      <div class="foot-meta">
+        <span>Windows 10/11</span>
+        <span>Android 7+ · arm64</span>
+        <span data-i18n="footer.browser">أي متصفح حديث</span>
+        <span class="mono" lang="en">CONTROL CIRCUIT SIMULATOR</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      doc.classList.add('js');
+
+      var I18N = {
+        ar: {
+          "meta.title": `Circuit Studio — محاكي دوائر التحكم | Windows · Android · Web`,
+          "meta.desc": `Circuit Studio — محاكي دوائر التحكم الصناعية: ارسم الدائرة، شغّل التيار، وشاهد النتيجة لحظة بلحظة. حمّل نسخة Windows أو Android أو افتح النسخة Web مباشرة.`,
+          "aria.home": `Circuit Studio — الصفحة الرئيسية`,
+          "aria.nav": `التنقل الرئيسي`,
+          "aria.ver": `الإصدار 1.4.9`,
+          "aria.ticks": `خصائص سريعة`,
+          "aria.deck": `روابط التحميل والتشغيل`,
+          "skip": `تخطَّ إلى روابط التحميل`,
+          "nav.download": `التحميل`,
+          "nav.features": `المزايا`,
+          "nav.start": `طريقة التشغيل`,
+          "hero.eyebrow": `محاكي دوائر التحكم الصناعية`,
+          "hero.h1a": `لوحتك الكهربائية،`,
+          "hero.h1b": `من الفكرة إلى التشغيل.`,
+          "hero.lede": `ارسم دوائر التحكم، جرّب منطق التشغيل والتلامسات، وشاهد التيار يتحرك في الزمن الحقيقي — على Windows أو Android أو مباشرةً من المتصفح.`,
+          "hero.t1": `3 منصات`,
+          "hero.t2": `4 لغات`,
+          "hero.t3": `يعمل دون إنترنت`,
+          "hero.t4": `Pro كامل`,
+          "hero.note": `كل الملفات محلية وتعمل دون اتصال — لا حسابات ولا اشتراكات. الإصدار <code>1.4.9</code>.`,
+          "card.win.aria": `تحميل نسخة Windows — EXE بحجم 2.73 ميجابايت`,
+          "card.win.title": `تحميل نسخة Windows`,
+          "card.win.sub": `مثبّت NSIS لويندوز 10/11 — يتطلب WebView2 (مثبَّت على أغلب الأجهزة).`,
+          "card.apk.aria": `تحميل تطبيق Android APK — 8.27 ميجابايت`,
+          "card.apk.title": `تحميل APK`,
+          "card.apk.sub": `أندرويد 7.0 فأحدث — فعّل «تثبيت من مصادر غير معروفة» إذا طُلب منك.`,
+          "card.web.aria": `افتح النسخة Web في تبويب جديد`,
+          "card.web.title": `افتح النسخة Web`,
+          "card.web.file": `بدون تثبيت — يفتح في تبويب جديد`,
+          "card.web.sub": `أو <a class="dl-inline" href="downloads/Circuit-Studio-1.4.9-Web.zip" download>نزّل ملف ZIP (1.27 MB)</a> للاستضافة الذاتية.`,
+          "sim.live": `محاكاة حية`,
+          "ckt.title": `دائرة تحكم كلاسيكية لمحرك ثلاثي الأطوار`,
+          "ckt.desc": `خط L وN، قاطع QF1، زر إيقاف، زر تشغيل مع تلامس تثبيت KM1، ملف كونتاكتور KM1، قاطع حراري F1، ومحرك M1.`,
+          "features.eyebrow": `مواصفات`,
+          "features.title": `كل ما تحتاجه للوحة التحكم.`,
+          "features.note": `محرك محاكاة كامل بأربع لغات — من أول سلك حتى تشغيل المحرك.`,
+          "f1.title": `محرر دوائر مرسوم بدقة`,
+          "f1.p": `أضف العناصر من المكتبة، وصّل الأسلاك، دوّر وانسخ، واضبط <b>الشبكة والالتقاط التلقائي</b>. تراجع/إعادة كامل، لوحة خصائص لكل عنصر، وأدوات رسم متعددة الأسلاك والمستطيلات والنصوص.`,
+          "f2.title": `محاكاة في الزمن الحقيقي`,
+          "f2.p": `شغّل الدائرة وشاهد <b>التيار يسري عبر الأسلاك</b>، وحالات الكونتاكتورات واللمبات والتايمرات لحظة بلحظة. جرّب منطق التشغيل والإيقاف والتلامس المتبادل قبل التوصيل الفعلي.`,
+          "f3.title": `PLC Program`,
+          "f3.p": `ابنِ برنامج التحكم المنطقي وسلّط الضوء على الخطوات النشطة وحالات الخطأ.`,
+          "f4.title": `Realistic View`,
+          "f4.p": `نافذة عرض واقعية للوحة والمكوّنات بأسلوب SVG خفيف داخل نافذة مستقلة.`,
+          "f5.title": `مكتبة عناصر وأمثلة`,
+          "f5.p": `مكوّنات جاهزة للمنازل والصناعة، أمثلة تبدأ بها في ثانية، وزر Explain لشرح الدائرة.`,
+          "sym.nc": `تلامس NO`,
+          "sym.coil": `ملف KM1`,
+          "sym.lamp": `لمبة HL1`,
+          "sym.motor": `محرك M1`,
+          "spec.k1": `الإصدار`,
+          "spec.k2": `اللغات`,
+          "spec.k3": `التصدير`,
+          "spec.k4": `الاتصال`,
+          "spec.v2": `العربية · English · Français · Svenska`,
+          "spec.v3": `تقارير PDF + صور PNG`,
+          "spec.v4": `غير مطلوب — يعمل دون إنترنت`,
+          "steps.eyebrow": `طريقة التشغيل`,
+          "steps.title": `ثلاث خطوات وتبدأ الرسم.`,
+          "steps.note": `اختر منصتك — كل نسخة تعمل بذاتها دون إنترنت.`,
+          "steps.win1": `نزّل <b>Setup.exe</b> من الزر أعلاه.`,
+          "steps.win2": `شغّله واتبع خطوات التثبيت (NSIS).`,
+          "steps.win3": `افتح <b>Control Circuit Simulator</b> من قائمة ابدأ.`,
+          "steps.win-note": `قد يعرض SmartScreen تحذيرًا لأن المثبّت غير موقّع — اختر «مزيد من المعلومات ← تشغيل على أي حال».`,
+          "steps.apk1": `نزّل ملف <b>APK</b> على الهاتف.`,
+          "steps.apk2": `فعّل «تثبيت تطبيقات غير معروفة» للمتصفح أو مدير الملفات.`,
+          "steps.apk3": `ثبّت التطبيق ثم افتحه — أندرويد 7.0 فأحدث.`,
+          "steps.apk-note": `النسخة موقّعة v2 ومبنية لمعمارية arm64-v8a (أغلب الهواتف الحديثة).`,
+          "steps.web1": `اضغط <b>«افتح النسخة Web»</b> — يفتح التطبيق مباشرة في تبويب جديد.`,
+          "steps.web2": `لا يحتاج تثبيتًا ولا اتصالًا بالإنترنت بعد فتحه.`,
+          "steps.web3": `للاستضافة الذاتية: نزّل ZIP وفكّه على أي خادم ملفات ثابت.`,
+          "steps.web-note": `يعمل أيضًا بفتح <b>web/index.html</b> بالنقر المزدوج بعد فك الـ ZIP.`,
+          "footer.tag": `محاكي دوائر التحكم`,
+          "footer.browser": `أي متصفح حديث`
+        },
+        fr: {
+          "meta.title": `Circuit Studio — Simulateur de circuits de commande | Windows · Android · Web`,
+          "meta.desc": `Circuit Studio — simulateur de circuits de commande industrielle : dessinez, mettez sous tension et observez en temps réel. Téléchargez pour Windows ou Android, ou ouvrez directement la version Web.`,
+          "aria.home": `Circuit Studio — Accueil`,
+          "aria.nav": `Navigation principale`,
+          "aria.ver": `Version 1.4.9`,
+          "aria.ticks": `Points clés`,
+          "aria.deck": `Liens de téléchargement et de lancement`,
+          "skip": `Aller aux téléchargements`,
+          "nav.download": `Télécharger`,
+          "nav.features": `Fonctionnalités`,
+          "nav.start": `Démarrage`,
+          "hero.eyebrow": `Simulateur de circuits de commande industrielle`,
+          "hero.h1a": `Votre tableau électrique,`,
+          "hero.h1b": `de l'idée à la mise en service.`,
+          "hero.lede": `Dessinez vos circuits de commande, testez la logique de marche/arrêt et des contacts, et regardez le courant circuler en temps réel — sur Windows, Android ou directement dans votre navigateur.`,
+          "hero.t1": `3 plateformes`,
+          "hero.t2": `4 langues`,
+          "hero.t3": `Fonctionne hors ligne`,
+          "hero.t4": `Pro complet`,
+          "hero.note": `Tous les fichiers sont locaux et fonctionnent hors ligne — aucun compte, aucun abonnement. Version <code>1.4.9</code>.`,
+          "card.win.aria": `Télécharger la version Windows — EXE 2,73 Mo`,
+          "card.win.title": `Télécharger pour Windows`,
+          "card.win.sub": `Installateur NSIS pour Windows 10/11 — nécessite WebView2 (généralement déjà installé).`,
+          "card.apk.aria": `Télécharger l'application Android APK — 8,27 Mo`,
+          "card.apk.title": `Télécharger l'APK`,
+          "card.apk.sub": `Android 7.0 ou plus récent — activez « Installer des applications inconnues » si demandé.`,
+          "card.web.aria": `Ouvrir la version Web dans un nouvel onglet`,
+          "card.web.title": `Ouvrir la version Web`,
+          "card.web.file": `Sans installation — s'ouvre dans un nouvel onglet`,
+          "card.web.sub": `Ou <a class="dl-inline" href="downloads/Circuit-Studio-1.4.9-Web.zip" download>téléchargez le ZIP (1,27 Mo)</a> pour un hébergement autonome.`,
+          "sim.live": `Simulation en direct`,
+          "ckt.title": `Circuit de commande classique d'un moteur triphasé`,
+          "ckt.desc": `Rails L et N, disjoncteur QF1, bouton d'arrêt, bouton de marche avec contact d'auto-maintien KM1, bobine du contacteur KM1, relais thermique F1 et moteur M1.`,
+          "features.eyebrow": `CARACTÉRISTIQUES`,
+          "features.title": `Tout ce qu'il faut pour votre tableau de commande.`,
+          "features.note": `Un moteur de simulation complet en quatre langues — du premier fil au démarrage du moteur.`,
+          "f1.title": `Éditeur de circuits précis`,
+          "f1.p": `Ajoutez des composants depuis la bibliothèque, câblez, faites pivoter et dupliquez, réglez la <b>grille et l'aimantation</b>. Annuler/Rétablir complet, panneau de propriétés par élément, outils de câblage multiple, rectangles et textes.`,
+          "f2.title": `Simulation en temps réel`,
+          "f2.p": `Lancez le circuit et regardez <b>le courant circuler dans les fils</b>, avec l'état des contacteurs, lampes et temporisateurs à chaque instant. Testez la logique de marche/arrêt et les contacts avant le câblage réel.`,
+          "f3.title": `Programme PLC`,
+          "f3.p": `Écrivez le programme d'automatisme et mettez en évidence les étapes actives et les états de défaut.`,
+          "f4.title": `Vue réaliste`,
+          "f4.p": `Vue réaliste du tableau et des composants en SVG léger dans une fenêtre dédiée.`,
+          "f5.title": `Bibliothèque et exemples`,
+          "f5.p": `Composants prêts pour le domestique et l'industrie, exemples de démarrage immédiat et bouton Explain pour décrire le circuit.`,
+          "sym.nc": `CONTACT NO`,
+          "sym.coil": `BOBINE KM1`,
+          "sym.lamp": `LAMPE HL1`,
+          "sym.motor": `MOTEUR M1`,
+          "spec.k1": `VERSION`,
+          "spec.k2": `LANGUES`,
+          "spec.k3": `EXPORT`,
+          "spec.k4": `CONNEXION`,
+          "spec.v2": `Arabe · Anglais · Français · Suédois`,
+          "spec.v3": `Rapports PDF + images PNG`,
+          "spec.v4": `Non requise — fonctionne hors ligne`,
+          "steps.eyebrow": `DÉMARRAGE`,
+          "steps.title": `Trois étapes et vous dessinez.`,
+          "steps.note": `Choisissez votre plateforme — chaque version fonctionne seule, hors ligne.`,
+          "steps.win1": `Téléchargez <b>Setup.exe</b> avec le bouton ci-dessus.`,
+          "steps.win2": `Lancez-le et suivez les étapes d'installation (NSIS).`,
+          "steps.win3": `Ouvrez <b>Control Circuit Simulator</b> depuis le menu Démarrer.`,
+          "steps.win-note": `SmartScreen peut afficher un avertissement car l'installateur n'est pas signé — choisissez « Informations complémentaires → Exécuter quand même ».`,
+          "steps.apk1": `Téléchargez le fichier <b>APK</b> sur votre téléphone.`,
+          "steps.apk2": `Activez « Installer des applications inconnues » pour le navigateur ou le gestionnaire de fichiers.`,
+          "steps.apk3": `Installez l'application puis ouvrez-la — Android 7.0 minimum.`,
+          "steps.apk-note": `La version est signée v2 et compilée pour arm64-v8a (la plupart des téléphones récents).`,
+          "steps.web1": `Cliquez sur <b>« Ouvrir la version Web »</b> — l'application s'ouvre directement dans un nouvel onglet.`,
+          "steps.web2": `Aucune installation ni connexion Internet n'est nécessaire ensuite.`,
+          "steps.web3": `Pour l'auto-hébergement : téléchargez le ZIP et décompressez-le sur n'importe quel serveur de fichiers statique.`,
+          "steps.web-note": `Fonctionne aussi en ouvrant <b>web/index.html</b> par double-clic après extraction du ZIP.`,
+          "footer.tag": `Simulateur de circuits de commande`,
+          "footer.browser": `Tout navigateur moderne`
+        },
+        en: {
+          "meta.title": `Circuit Studio — Control Circuit Simulator | Windows · Android · Web`,
+          "meta.desc": `Circuit Studio — industrial control circuit simulator: draw the circuit, power it up and watch it run in real time. Download for Windows or Android, or open the Web version straight from your browser.`,
+          "aria.home": `Circuit Studio — Home`,
+          "aria.nav": `Main navigation`,
+          "aria.ver": `Version 1.4.9`,
+          "aria.ticks": `Quick facts`,
+          "aria.deck": `Download and launch links`,
+          "skip": `Skip to downloads`,
+          "nav.download": `Download`,
+          "nav.features": `Features`,
+          "nav.start": `How to start`,
+          "hero.eyebrow": `Industrial control circuit simulator`,
+          "hero.h1a": `Your electrical panel,`,
+          "hero.h1b": `from idea to live operation.`,
+          "hero.lede": `Draw control circuits, test switching logic and contacts, and watch current flow in real time — on Windows, Android, or straight from your browser.`,
+          "hero.t1": `3 platforms`,
+          "hero.t2": `4 languages`,
+          "hero.t3": `Works offline`,
+          "hero.t4": `Full Pro`,
+          "hero.note": `All files are local and work offline — no accounts, no subscriptions. Version <code>1.4.9</code>.`,
+          "card.win.aria": `Download the Windows version — EXE 2.73 MB`,
+          "card.win.title": `Download for Windows`,
+          "card.win.sub": `NSIS installer for Windows 10/11 — requires WebView2 (usually already installed).`,
+          "card.apk.aria": `Download the Android APK — 8.27 MB`,
+          "card.apk.title": `Download APK`,
+          "card.apk.sub": `Android 7.0 and newer — enable “Install from unknown sources” if prompted.`,
+          "card.web.aria": `Open the Web version in a new tab`,
+          "card.web.title": `Open the Web version`,
+          "card.web.file": `No install — opens in a new tab`,
+          "card.web.sub": `Or <a class="dl-inline" href="downloads/Circuit-Studio-1.4.9-Web.zip" download>download the ZIP (1.27 MB)</a> for self-hosting.`,
+          "sim.live": `Live simulation`,
+          "ckt.title": `Classic three-phase motor control circuit`,
+          "ckt.desc": `L and N rails, breaker QF1, stop button, start button with KM1 holding contact, KM1 contactor coil, thermal overload F1, and motor M1.`,
+          "features.eyebrow": `SPECIFICATIONS`,
+          "features.title": `Everything you need for your control panel.`,
+          "features.note": `A full simulation engine in four languages — from the first wire to running the motor.`,
+          "f1.title": `Precision circuit editor`,
+          "f1.p": `Add components from the library, wire them up, rotate and duplicate, and tune the <b>grid and snap-to-grid</b>. Full Undo/Redo, per-element property panel, and multi-wire, rectangle and text drawing tools.`,
+          "f2.title": `Real-time simulation`,
+          "f2.p": `Start the circuit and watch <b>current flow through the wires</b>, with contactors, lamps and timers updating moment by moment. Test start/stop logic and contacts before real wiring.`,
+          "f3.title": `PLC Program`,
+          "f3.p": `Write the control logic program and highlight active steps and fault states.`,
+          "f4.title": `Realistic View`,
+          "f4.p": `Realistic view of the panel and components in lightweight SVG inside a separate window.`,
+          "f5.title": `Library and examples`,
+          "f5.p": `Ready-made components for home and industry, examples to get started in a second, and an Explain button that describes the circuit.`,
+          "sym.nc": `NO CONTACT`,
+          "sym.coil": `COIL KM1`,
+          "sym.lamp": `LAMP HL1`,
+          "sym.motor": `MOTOR M1`,
+          "spec.k1": `VERSION`,
+          "spec.k2": `LANGUAGES`,
+          "spec.k3": `EXPORT`,
+          "spec.k4": `CONNECTIVITY`,
+          "spec.v2": `Arabic · English · French · Swedish`,
+          "spec.v3": `PDF reports + PNG images`,
+          "spec.v4": `Not required — works offline`,
+          "steps.eyebrow": `GETTING STARTED`,
+          "steps.title": `Three steps and you're drawing.`,
+          "steps.note": `Pick your platform — each build runs on its own, offline.`,
+          "steps.win1": `Download <b>Setup.exe</b> from the button above.`,
+          "steps.win2": `Run it and follow the installer (NSIS).`,
+          "steps.win3": `Open <b>Control Circuit Simulator</b> from the Start menu.`,
+          "steps.win-note": `SmartScreen may warn because the installer is unsigned — choose “More info → Run anyway”.`,
+          "steps.apk1": `Download the <b>APK</b> file on your phone.`,
+          "steps.apk2": `Enable “Install unknown apps” for your browser or file manager.`,
+          "steps.apk3": `Install the app and open it — Android 7.0 or newer.`,
+          "steps.apk-note": `The build is v2-signed and built for arm64-v8a (most modern phones).`,
+          "steps.web1": `Click <b>“Open the Web version”</b> — the app opens directly in a new tab.`,
+          "steps.web2": `No install or Internet connection needed after that.`,
+          "steps.web3": `For self-hosting: download the ZIP and unpack it on any static file server.`,
+          "steps.web-note": `Also works by opening <b>web/index.html</b> with a double-click after unzipping.`,
+          "footer.tag": `Control Circuit Simulator`,
+          "footer.browser": `Any modern browser`
+        }
+      };
+
+      var metaDesc = document.getElementById('meta-desc');
+      function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+      function setLang(lang, persist) {
+        if (!I18N[lang]) lang = 'ar';
+        var d = I18N[lang];
+        doc.lang = lang;
+        doc.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        all('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (d[k] != null) el.textContent = d[k];
+        });
+        all('[data-i18n-html]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n-html');
+          if (d[k] != null) el.innerHTML = d[k];
+        });
+        all('[data-i18n-aria]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n-aria');
+          if (d[k] != null) el.setAttribute('aria-label', d[k]);
+        });
+        if (d['meta.title']) document.title = d['meta.title'];
+        if (metaDesc && d['meta.desc']) metaDesc.setAttribute('content', d['meta.desc']);
+        all('.lang-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+        });
+        if (persist) {
+          try { localStorage.setItem('ccs-landing-lang', lang); } catch (e) {}
+        }
+      }
+
+      all('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          setLang(b.getAttribute('data-lang'), true);
+        });
+      });
+
+      var qlang = null;
+      try { qlang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      var saved = null;
+      try { saved = localStorage.getItem('ccs-landing-lang'); } catch (e) {}
+      var nav = (navigator.language || 'en').toLowerCase();
+      var initial = (qlang && I18N[qlang]) ? qlang
+        : ((saved && I18N[saved]) ? saved
+          : (nav.indexOf('ar') === 0 ? 'ar' : (nav.indexOf('fr') === 0 ? 'fr' : 'en')));
+      setLang(initial, false);
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = all('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      // gentle pointer tilt on the schematic (desktop, motion allowed)
+      var visual = document.querySelector('.hero-visual');
+      var schematic = document.getElementById('schematic');
+      var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+      if (visual && schematic && canHover && !reduce) {
+        visual.addEventListener('pointermove', function (e) {
+          var r = visual.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          schematic.style.setProperty('--ry', (-px * 5).toFixed(2) + 'deg');
+          schematic.style.setProperty('--rx', (py * 4).toFixed(2) + 'deg');
+        });
+        visual.addEventListener('pointerleave', function () {
+          schematic.style.setProperty('--ry', '0deg');
+          schematic.style.setProperty('--rx', '0deg');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
